@@ -949,6 +949,109 @@
       box-shadow: 0 10px 26px rgba(0,0,0,0.22);
     }
     .counter-circle:active { transform: scale(0.95); }
+
+    /* ---- SEAMLESS PORTAL CARD & DUA ADMIN CONTROLS ---- */
+    .portal-lookup-card.seamless {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin-bottom: 0;
+    }
+    .dua-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .dua-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .dua-meaning {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.55;
+      margin-top: 4px;
+      white-space: pre-line;
+    }
+    .passbook-slip-tbl td,
+    .passbook-slip-tbl th {
+      white-space: nowrap;
+    }
+
+
+    /* ---- NUSUK PERMIT STATUS BOX & LIVE SAR CONVERTER ---- */
+    .nusuk-status-card {
+      border-radius: 14px;
+      padding: 13px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .nusuk-status-card.approved {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #059669;
+    }
+    .nusuk-status-card.pending {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+    }
+    .nusuk-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .nusuk-slot-pill {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .nusuk-slot-pill small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .nusuk-slot-pill strong {
+      font-size: 13px;
+      color: #064e3b;
+    }
+    .rate-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .rate-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rate-chip:active { background: var(--primary-light); border-color: var(--primary); }
+    .live-rate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #065f46;
+      font-weight: 700;
+    }
+
     .dua-box {
       background: #f8fafc;
       border-left: 4px solid var(--primary);
@@ -1733,8 +1836,8 @@
 
     <!-- ==================== 7. PILGRIM PORTAL ==================== -->
     <section id="sec-portal" class="section">
-      <div class="card">
-        <div class="toolbar">
+      <div class="card portal-lookup-card" id="portalLookupCard">
+        <div class="toolbar" id="portalLookupBar">
           <h3>🕋 തീർത്ഥാടക പോർട്ടൽ (Pilgrim Self-Service)</h3>
           <div style="display:flex;flex-wrap:wrap;gap:6px;flex:1;max-width:480px;justify-content:flex-end;">
             <input id="portalLookupInput" type="text" class="form-control" style="flex:1;min-width:150px;" placeholder="മൊബൈൽ / ഫണ്ട് A/C No..." />
@@ -1778,56 +1881,52 @@
           </div>
         </div>
 
-        <!-- SAR to INR + Nusuk + Prayer Guide -->
-        <div class="card">
-          <h3 style="margin-bottom:10px;">💱 റിയാൽ - രൂപ കൺവെർട്ടർ (SAR ↔ INR)</h3>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div class="form-group" style="margin:0;">
-              <label class="form-label">സൗദി റിയാൽ (SAR)</label>
-              <input id="convSar" type="number" class="form-control" value="100" oninput="convertCurrency('SAR')" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label class="form-label">ഇന്ത്യൻ രൂപ (INR ₹)</label>
-              <input id="convInr" type="number" class="form-control" oninput="convertCurrency('INR')" />
-            </div>
-          </div>
-          <small style="color:var(--muted);">1 SAR = ₹<span id="convRateDisplay">22.50</span> (സെറ്റിംഗ്സിൽ മാറ്റാം)</small>
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-          <h3 style="margin-bottom:8px;">🕌 നുസുക് (Nusuk) റൗള പെർമിറ്റ് ഓർമ്മപ്പെടുത്തൽ</h3>
-          <div class="helper-banner" style="margin-bottom:8px;">
-            മദീനയിലെ റൗള ശരീഫ് സിയാറത്തിന് <strong>Nusuk App</strong> വഴി മുൻകൂട്ടി പെർമിറ്റ് ബുക്ക് ചെയ്യണം. പാസ്‌പോർട്ട് നമ്പറും വിസ നമ്പറും കയ്യിൽ കരുതുക.
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
-            <input type="checkbox" id="nusukDoneChk" onchange="localStorage.setItem('bakkah_nusuk_done', this.checked?'1':'0')" />
-            എന്റെ നുസുക് റൗള പെർമിറ്റ് ബുക്ക് ചെയ്തു കഴിഞ്ഞു ✅
-          </label>
+        <!-- Dynamic Nusuk Rawdah Permit Notification Box -->
+        <div class="card" id="nusukPortalCard">
+          <h3 style="margin-bottom:10px;">🕌 നുസുക് (Nusuk) റൗള പെർമിറ്റ് വിവരം</h3>
+          <div id="nusukPortalBox"></div>
         </div>
       </div>
 
-      <!-- Umrah Step-by-Step Guide & Duas -->
+      <!-- Auto-Updating Live SAR <-> INR Currency Converter -->
       <div class="card">
-        <h3 style="margin-bottom:10px;">📖 ഉംറ കർമ്മങ്ങളുടെ ഗൈഡും പ്രധാന ദുആകളും</h3>
-        <div class="dua-box">
-          <strong>1. ഇഹ്‌റാമും തൽബിയത്തും (മീഖാത്തിൽ നിന്ന്):</strong>
-          <div class="arabic-txt">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</div>
-          <small>അല്ലാഹുവേ, നിന്റെ വിളിക്ക് ഞാൻ ഉത്തരം നൽകിയിരിക്കുന്നു. നിനക്ക് യാതൊരു പങ്കുകാരനുമില്ല. എല്ലാ സ്തുതിയും അനുഗ്രഹവും ആധിപത്യവും നിനക്കാണ്.</small>
+        <div class="toolbar" style="margin-bottom:10px;">
+          <h3>💱 റിയാൽ - രൂപ കൺവെർട്ടർ (SAR ↔ INR)</h3>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="sarLiveBadge" class="badge badge-green">🟢 Live</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="fetchLiveSarRate(true)" title="റേറ്റ് അപ്‌ഡേറ്റ് ചെയ്യുക">🔄 അപ്‌ഡേറ്റ്</button>
+          </div>
         </div>
-        <div class="dua-box">
-          <strong>2. പള്ളിയിൽ പ്രവേശിക്കുമ്പോൾ:</strong>
-          <div class="arabic-txt">بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</div>
-          <small>അല്ലാഹുവേ, നിന്റെ കാരുണ്യത്തിന്റെ കവാടങ്ങൾ എനിക്ക് നീ തുറന്നു തരേണമേ.</small>
+        <div class="grid-2" style="margin-bottom:6px;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">സൗദി റിയാൽ (SAR)</label>
+            <input id="convSar" type="number" inputmode="decimal" class="form-control" value="100" oninput="convertCurrency('SAR')" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">ഇന്ത്യൻ രൂപ (INR ₹)</label>
+            <input id="convInr" type="number" inputmode="decimal" class="form-control" oninput="convertCurrency('INR')" />
+          </div>
         </div>
-        <div class="dua-box">
-          <strong>3. ത്വവാഫിൽ (റുക്നുൽ യമാനിക്കും ഹജറുൽ അസ്‌വദിനുമിടയിൽ):</strong>
-          <div class="arabic-txt">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
-          <small>ഞങ്ങളുടെ രക്ഷിതാവേ, ഞങ്ങൾക്ക് ഇഹലോകത്തും പരലോകത്തും നന്മ നൽകുകയും നരകശിക്ഷയിൽ നിന്ന് ഞങ്ങളെ കാക്കുകയും ചെയ്യേണമേ.</small>
+        <div class="rate-chip-row">
+          <button type="button" class="rate-chip" onclick="setQuickSar(10)">10 SAR</button>
+          <button type="button" class="rate-chip" onclick="setQuickSar(50)">50 SAR</button>
+          <button type="button" class="rate-chip" onclick="setQuickSar(100)">100 SAR</button>
+          <button type="button" class="rate-chip" onclick="setQuickSar(500)">500 SAR</button>
+          <button type="button" class="rate-chip" onclick="setQuickSar(1000)">1000 SAR</button>
         </div>
-        <div class="dua-box">
-          <strong>4. സഅ്‌യ് (സഫ-മർവ 7 നടപ്പ്) & മുടി മുറിക്കൽ (ഹൽഖ്/തഖ്സീർ):</strong>
-          <div class="arabic-txt">إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ</div>
-          <small>സഫയിൽ നിന്ന് തുടങ്ങി മർവയിൽ 7-ാം നടപ്പ് അവസാനിപ്പിച്ച ശേഷം പുരുഷന്മാർ തല മുണ്ഡനം ചെയ്യുകയോ മുടി വെട്ടുകയോ, സ്ത്രീകൾ വിരൽത്തുമ്പിന്റെ അളവിൽ മുടി വെട്ടുകയോ ചെയ്യുന്നതോടെ ഉംറ പൂർത്തിയാകുന്നു.</small>
+        <div class="live-rate-bar">
+          <span>1 SAR = ₹<span id="convRateDisplay">22.50</span></span>
+          <small id="convRateUpdated" style="color:#047857;font-weight:600;">തനിയെ അപ്‌ഡേറ്റ് ആകുന്നത്</small>
         </div>
+      </div>
+
+      <!-- Umrah Step-by-Step Guide & Duas (Admin editable!) -->
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:10px;">
+          <h3>📖 ഉംറ കർമ്മങ്ങളുടെ ഗൈഡും പ്രധാന ദുആകളും</h3>
+          <button id="addDuaBtn" class="btn btn-primary btn-xs" style="display:none;" onclick="openDuaModal()">+ പുതിയ ദുആ / ഗൈഡ്</button>
+        </div>
+        <div id="duasListContainer"></div>
       </div>
 
       <!-- Packing Checklist -->
@@ -1874,7 +1973,7 @@
               <input id="setHeadOffice" class="form-control" />
             </div>
           </div>
-          <div class="grid-3">
+          <div class="grid-2">
             <div class="form-group">
               <label class="form-label">Next Package Receipt No</label>
               <input id="setNextReceipt" type="number" class="form-control" />
@@ -1882,10 +1981,6 @@
             <div class="form-group">
               <label class="form-label">Next Fund Slip No (UF-)</label>
               <input id="setNextSlip" type="number" class="form-control" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">SAR to INR Rate (₹)</label>
-              <input id="setSarRate" type="number" step="0.01" class="form-control" />
             </div>
           </div>
           <div class="form-group">
@@ -2124,6 +2219,37 @@ let currentReceiptData = null;
 let counterMode = 'TAWAF';
 let counterVal = 0;
 
+const DEFAULT_DUAS = [
+  {
+    duaId: 'DUA_1',
+    orderNo: 1,
+    title: 'ഇഹ്‌റാമും തൽബിയത്തും (മീഖാത്തിൽ നിന്ന്):',
+    arabic: 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
+    meaning: 'അല്ലാഹുവേ, നിന്റെ വിളിക്ക് ഞാൻ ഉത്തരം നൽകിയിരിക്കുന്നു. നിനക്ക് യാതൊരു പങ്കുകാരനുമില്ല. എല്ലാ സ്തുതിയും അനുഗ്രഹവും ആധിപത്യവും നിനക്കാണ്.'
+  },
+  {
+    duaId: 'DUA_2',
+    orderNo: 2,
+    title: 'പള്ളിയിൽ പ്രവേശിക്കുമ്പോൾ:',
+    arabic: 'بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
+    meaning: 'അല്ലാഹുവേ, നിന്റെ കാരുണ്യത്തിന്റെ കവാടങ്ങൾ എനിക്ക് നീ തുറന്നു തരേണമേ.'
+  },
+  {
+    duaId: 'DUA_3',
+    orderNo: 3,
+    title: 'ത്വവാഫിൽ (റുക്നുൽ യമാനിക്കും ഹജറുൽ അസ്‌വദിനുമിടയിൽ):',
+    arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+    meaning: 'ഞങ്ങളുടെ രക്ഷിതാവേ, ഞങ്ങൾക്ക് ഇഹലോകത്തും പരലോകത്തും നന്മ നൽകുകയും നരകശിക്ഷയിൽ നിന്ന് ഞങ്ങളെ കാക്കുകയും ചെയ്യേണമേ.'
+  },
+  {
+    duaId: 'DUA_4',
+    orderNo: 4,
+    title: 'സഅ്‌യ് (സഫ-മർവ 7 നടപ്പ്) & മുടി മുറിക്കൽ (ഹൽഖ്/തഖ്സീർ):',
+    arabic: 'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ',
+    meaning: 'സഫയിൽ നിന്ന് തുടങ്ങി മർവയിൽ 7-ാം നടപ്പ് അവസാനിപ്പിച്ച ശേഷം പുരുഷന്മാർ തല മുണ്ഡനം ചെയ്യുകയോ മുടി വെട്ടുകയോ, സ്ത്രീകൾ വിരൽത്തുമ്പിന്റെ അളവിൽ മുടി വെട്ടുകയോ ചെയ്യുന്നതോടെ ഉംറ പൂർത്തിയാകുന്നു.'
+  }
+];
+
 const PACKING_ITEMS = [
   'ഇഹ്‌റാം വസ്ത്രം (2 സെറ്റ്)', 'ബെൽറ്റ് / സേഫ്റ്റി പിൻ', 'പാസ്‌പോർട്ട്, വിസ, ടിക്കറ്റ് കോപ്പി',
   'വാക്സിൻ സർട്ടിഫിക്കറ്റ്', 'സ്ഥിരം കഴിക്കുന്ന മരുന്നുകൾ (Prescription സഹിതം)',
@@ -2167,7 +2293,7 @@ function getDefaultState() {
       { batchId:'BCH_1', title:'UMRAH 2026 OCTOBER 29', type:'UMRAH', tier:'Semi-Deluxe', departDate:'2026-10-29', returnDate:'2026-11-12', price:85000, totalSeats:45, makkahHotel:'Al Kiswah Towers (Ibrahim Al Khalil Rd)', makkahMap:'https://maps.google.com/?q=Masjid+al-Haram+Makkah', madinahHotel:'Dallah Taibah Hotel', madinahMap:'https://maps.google.com/?q=Al-Masjid+an-Nabawi+Madinah', flightInfo:'CCJ - JED (Saudia SV-747)', ameerName:'Usthad Ameer', ameerPhone:'8086986704', status:'OPEN' }
     ],
     pilgrims: [
-      { pilgrimId:'PLG_1', batchId:'BCH_1', batchTitle:'UMRAH 2026 OCTOBER 29', name:'KAMBRAN ABUBAKKAR', place:'POOKKATTIRI', mobile:'9497267704', emergencyName:'Family Contact', emergencyPhone:'8086986704', passportNo:'Z4581290', passportExpiry:'2028-06-15', aadhaar:'', visaStatus:'Approved', ticketStatus:'Issued', vaccineStatus:'Done', makkahRoom:'402', madinahRoom:'210', busNo:'Bus 1', familyGroup:'Family A', medicalNotes:'BP tablet daily', docUrl:'', packageFee:85000, fundTransferred:0, paidAmount:20000, balance:65000, linkedFundAcc:'', agentId:'', portalPin:'5294' }
+      { pilgrimId:'PLG_1', batchId:'BCH_1', batchTitle:'UMRAH 2026 OCTOBER 29', name:'KAMBRAN ABUBAKKAR', place:'POOKKATTIRI', mobile:'9497267704', emergencyName:'Family Contact', emergencyPhone:'8086986704', passportNo:'Z4581290', passportExpiry:'2028-06-15', aadhaar:'', visaStatus:'Approved', ticketStatus:'Issued', vaccineStatus:'Done', makkahRoom:'402', madinahRoom:'210', busNo:'Bus 1', familyGroup:'Family A', medicalNotes:'BP tablet daily', docUrl:'', packageFee:85000, fundTransferred:0, paidAmount:20000, balance:65000, linkedFundAcc:'', agentId:'', portalPin:'5294', nusukStatus:'Pending', nusukDate:'', nusukTime:'', nusukNote:'' }
     ],
     packagePayments: [
       { payId:'PPAY_1', receiptNo:'0043', pilgrimId:'PLG_1', pilgrimName:'KAMBRAN ABUBAKKAR', batchId:'BCH_1', batchTitle:'UMRAH 2026 OCTOBER 29', date:'2026-10-14', amount:20000, mode:'CASH', towards:'UMRAH 2026 OCTOBER 29', note:'Advance' }
@@ -2187,7 +2313,8 @@ function getDefaultState() {
       { annId:'ANN_1', batchId:'ALL', date:'2026-12-29', title:'സ്വാഗതം - Bakkah Hajj Umrah', message:'അടുത്ത ഉംറ ബാച്ചിലേക്കുള്ള രജിസ്‌ട്രേഷൻ ആരംഭിച്ചിരിക്കുന്നു. പാസ്‌പോർട്ട് കാലാവധി 6 മാസം ഉണ്ടെന്ന് ഉറപ്പുവരുത്തുക.', postedBy:'ADMIN', sourceType:'OFFICE', audience:'BOTH', postedByName:'Bakkah Office' },
       { annId:'ANN_2', batchId:'BCH_1', date:'2026-12-29', title:'എയർപോർട്ട് റിപ്പോർട്ടിംഗ് സമയം', message:'എല്ലാ തീർത്ഥാടകരും യാത്രാ ദിവസം രാവിലെ 7 മണിക്ക് കരിപ്പൂർ എയർപോർട്ടിൽ എത്തിച്ചേരണം.', postedBy:'AMEER', sourceType:'AMEER', audience:'PILGRIM', postedByName:'Usthad Ameer' }
     ],
-    attendance: []
+    attendance: [],
+    duas: DEFAULT_DUAS.map(d => Object.assign({}, d))
   };
 }
 
@@ -2437,6 +2564,7 @@ function mergeServerState(srv) {
   state.itinerary = srv.itinerary || [];
   state.announcements = srv.announcements || [];
   state.attendance = srv.attendance || [];
+  if (Array.isArray(srv.duas)) state.duas = srv.duas;
   saveLocalState();
   applyBranding();
 }
@@ -2494,7 +2622,7 @@ function updateSyncBadge(mode) {
   btn.textContent = '☁️ Synced';
 }
 
-window.addEventListener('online', () => { updateSyncBadge(); flushOfflineQueue(); });
+window.addEventListener('online', () => { updateSyncBadge(); flushOfflineQueue(); fetchLiveSarRate(false); });
 window.addEventListener('offline', () => updateSyncBadge());
 
 
@@ -2928,6 +3056,7 @@ async function handlePilgrimLogin(toolsOnly) {
     activePortalSession = null;
     enterApp();
     document.getElementById('portalPersonalArea').innerHTML = '';
+    loadPublicGuideFromServer();
     return;
   }
   const q = document.getElementById('pilgrimLoginQuery').value.trim();
@@ -2946,12 +3075,39 @@ async function handlePilgrimLogin(toolsOnly) {
   }
 }
 
+
+function updatePortalLookupVisibility() {
+  const card = document.getElementById('portalLookupCard');
+  const bar = document.getElementById('portalLookupBar');
+  const pinInput = document.getElementById('portalLookupPin');
+  if (!card || !bar) return;
+
+  if (currentRole === 'AMEER') {
+    // Ameer only needs Guide & SOS — never show Pilgrim Self-Service login box
+    card.style.display = 'none';
+    card.classList.remove('seamless');
+    return;
+  }
+
+  card.style.display = 'block';
+  if (currentRole === 'PILGRIM' && activePortalSession) {
+    // Already logged in as a Pilgrim -> hide Mobile/A/C + PIN lookup form!
+    bar.style.display = 'none';
+    card.classList.add('seamless');
+    return;
+  }
+
+  // ADMIN Preview Mode OR Pilgrim "Tools Only (PIN ഇല്ലാതെ)"
+  bar.style.display = 'flex';
+  card.classList.remove('seamless');
+  if (pinInput) pinInput.style.display = currentRole === 'ADMIN' ? 'none' : 'block';
+}
+
 function enterApp() {
   showAuthError('');
   document.getElementById('authScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
-  const pinInput = document.getElementById('portalLookupPin');
-  if (pinInput) pinInput.style.display = currentRole === 'ADMIN' ? 'none' : 'block';
+  updatePortalLookupVisibility();
   applyBranding();
   buildBottomNav();
   if (currentRole === 'ADMIN') switchSection('dashboard');
@@ -3082,8 +3238,7 @@ function applyBranding() {
   document.getElementById('topAgencyName').textContent = state.settings.agencyName || 'BAKKAH HAJJ UMRAH SERVICE';
   const roleMap = { ADMIN: 'Admin Office Panel • Pookkattiri', AMEER: (currentAmeer ? `🚩 ${currentAmeer.name} • ${currentAmeer.batchTitle || 'All Batches'}` : 'Ameer Panel'), PILGRIM: 'Pilgrim Portal • Bakkah' };
   document.getElementById('topRoleLabel').textContent = roleMap[currentRole] || 'Bakkah Hajj Umrah';
-  document.getElementById('convRateDisplay').textContent = state.settings.sarRate || '22.50';
-  convertCurrency('SAR');
+
 }
 
 function buildBottomNav() {
@@ -3140,6 +3295,10 @@ function renderAll() {
   renderPilgrimsSection();
   renderAccountsSection();
   renderAmeerSection();
+  renderNusukPortalBox();
+  renderDuasSection();
+  renderNusukPortalBox();
+  fetchLiveSarRate(false);
   renderPackingChecklist();
   renderSettingsFields();
 }
@@ -3858,6 +4017,10 @@ function executeLocalFundTransfer(accNo, batchId, extra = {}) {
     visaStatus: extra.visaStatus || 'Pending',
     ticketStatus: extra.ticketStatus || 'Pending',
     vaccineStatus: extra.vaccineStatus || 'Pending',
+    nusukStatus: extra.nusukStatus || 'Pending',
+    nusukDate: extra.nusukDate || '',
+    nusukTime: extra.nusukTime || '',
+    nusukNote: extra.nusukNote || '',
     makkahRoom: extra.makkahRoom || '',
     madinahRoom: extra.madinahRoom || '',
     busNo: extra.busNo || '',
@@ -4187,6 +4350,7 @@ function renderPilgrimsSection() {
         <span class="badge ${expWarn?'badge-red':'badge-gray'}">🛂 ${esc(p.passportNo||'No PP')} ${p.passportExpiry?('('+fmtDisplayDate(p.passportExpiry)+')'):''} ${expWarn?'⚠️ <6M!':''}</span>
         <span class="badge ${p.visaStatus==='Approved'?'badge-green':'badge-amber'}">Visa: ${esc(p.visaStatus)}</span>
         <span class="badge ${p.ticketStatus==='Issued'?'badge-green':'badge-amber'}">Ticket: ${esc(p.ticketStatus)}</span>
+        <span class="badge ${p.nusukStatus==='Approved'?'badge-green':'badge-amber'}">🕌 Nusuk: ${p.nusukStatus==='Approved'?'Approved ✅':'Pending'}${p.nusukStatus==='Approved' && p.nusukDate ? ' ('+fmtDisplayDate(p.nusukDate)+')' : ''}</span>
         ${p.makkahRoom ? `<span class="badge badge-blue">🕋 Room ${esc(p.makkahRoom)}</span>` : ''}
         ${p.madinahRoom ? `<span class="badge badge-blue">🌴 Room ${esc(p.madinahRoom)}</span>` : ''}
         ${p.busNo ? `<span class="badge badge-gray">🚌 ${esc(p.busNo)}</span>` : ''}
@@ -4205,16 +4369,22 @@ function renderPilgrimsSection() {
             <button class="btn btn-soft" onclick="openPilgrimPaymentsModal('${esc(p.pilgrimId)}')">🧾 Receipts</button>
           </div>
           <div class="mc-btn-grid-2">
+            <button class="btn ${p.nusukStatus==='Approved'?'btn-soft':'btn-gold'}" onclick="openNusukModal('${esc(p.pilgrimId)}')">🕌 Nusuk ${p.nusukStatus==='Approved'?'✅':'അടയാളപ്പെടുത്തുക'}</button>
             <button class="btn btn-blue" onclick="openDigitalIdModal('${esc(p.pilgrimId)}')">🪪 Digital ID Card</button>
-            <button class="btn btn-wa" onclick="sendPilgrimReminderWA('${esc(p.pilgrimId)}')">💬 Reminder</button>
           </div>
-          <div class="mc-btn-grid-3">
+          <div class="mc-btn-grid-2">
+            <button class="btn btn-wa" onclick="sendPilgrimReminderWA('${esc(p.pilgrimId)}')">💬 Reminder</button>
             <button class="btn btn-outline" onclick="sendPilgrimPinWA('${esc(p.pilgrimId)}')">🔑 PIN WA</button>
+          </div>
+          <div class="mc-btn-grid-2">
             <button class="btn btn-outline" onclick="openPilgrimModal('${esc(p.pilgrimId)}')">✏️ Edit</button>
             <button class="btn btn-danger-soft" onclick="deletePilgrim('${esc(p.pilgrimId)}')">🗑️ Delete</button>
           </div>
         ` : `
-          <button class="btn btn-blue" onclick="openDigitalIdModal('${esc(p.pilgrimId)}')">🪪 Digital ID Card</button>
+          <div class="mc-btn-grid-2">
+            <button class="btn ${p.nusukStatus==='Approved'?'btn-soft':'btn-gold'}" onclick="openNusukModal('${esc(p.pilgrimId)}')">🕌 Nusuk ${p.nusukStatus==='Approved'?'✅ Approved':'അടയാളപ്പെടുത്തുക'}</button>
+            <button class="btn btn-blue" onclick="openDigitalIdModal('${esc(p.pilgrimId)}')">🪪 Digital ID Card</button>
+          </div>
         `}
       </div>
     </div>`;
@@ -4324,6 +4494,30 @@ function openPilgrimModal(pilgrimId) {
         </select>
       </div>
     </div>
+    <div style="background:#f0fdf4;border:1px solid #a7f3d0;border-radius:10px;padding:10px;margin-bottom:11px;">
+      <div style="font-size:12px;font-weight:800;color:#065f46;margin-bottom:6px;">🕌 നുസുക് (Nusuk) റൗള പെർമിറ്റ്</div>
+      <div class="grid-3">
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Status</label>
+          <select id="plNusukSt" class="form-control">
+            <option value="Pending" ${!p||p.nusukStatus!=='Approved'?'selected':''}>Pending</option>
+            <option value="Approved" ${p&&p.nusukStatus==='Approved'?'selected':''}>Approved ✅</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">തീയതി (Date)</label>
+          <input id="plNusukDate" type="date" class="form-control" value="${esc(p?p.nusukDate:'')}" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">സമയം (Time Slot)</label>
+          <input id="plNusukTime" class="form-control" value="${esc(p?p.nusukTime:'')}" placeholder="09:00 AM" />
+        </div>
+      </div>
+      <div class="form-group" style="margin:7px 0 0;">
+        <label class="form-label">കുറിപ്പ് / ഗേറ്റ് (Optional)</label>
+        <input id="plNusukNote" class="form-control" value="${esc(p?p.nusukNote:'')}" placeholder="ഉദാ: Gate 37 / Permit ready" />
+      </div>
+    </div>
     <div class="grid-4">
       <div class="form-group"><label class="form-label">മക്ക റൂം</label><input id="plMakR" class="form-control" value="${esc(p?p.makkahRoom:'')}" /></div>
       <div class="form-group"><label class="form-label">മദീന റൂം</label><input id="plMadR" class="form-control" value="${esc(p?p.madinahRoom:'')}" /></div>
@@ -4409,6 +4603,10 @@ async function submitPilgrim(pilgrimId) {
     visaStatus: document.getElementById('plVisa').value,
     ticketStatus: document.getElementById('plTicket').value,
     vaccineStatus: document.getElementById('plVac').value,
+    nusukStatus: document.getElementById('plNusukSt')?.value || 'Pending',
+    nusukDate: document.getElementById('plNusukDate')?.value || '',
+    nusukTime: (document.getElementById('plNusukTime')?.value || '').trim(),
+    nusukNote: (document.getElementById('plNusukNote')?.value || '').trim(),
     makkahRoom: document.getElementById('plMakR').value.trim(),
     madinahRoom: document.getElementById('plMadR').value.trim(),
     busNo: document.getElementById('plBus').value.trim(),
@@ -4997,21 +5195,28 @@ function renderAmeersManagement() {
   }
   el.innerHTML = list.map(a => {
     const isAct = String(a.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
-    return `<div class="member-card" style="padding:11px;">
-      <div class="member-head">
-        <div>
-          <strong style="font-size:14.5px;">🚩 ${esc(a.name)}</strong>
-          <span class="badge ${isAct?'badge-green':'badge-gray'}" style="margin-left:5px;">${esc(a.status||'ACTIVE')}</span>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">
-            ✈️ ബാച്ച്: <strong>${esc(a.batchId==='ALL' ? 'എല്ലാ ബാച്ചുകളും' : (a.batchTitle || getBatchTitleById(a.batchId)))}</strong>
-            ${a.mobile ? `&nbsp;•&nbsp; 📞 ${esc(a.mobile)}` : ''}
-            &nbsp;•&nbsp; <span class="badge badge-amber">🔐 PIN: ${esc(a.pin)}</span>
-          </div>
+    const bLabel = a.batchId === 'ALL' ? 'എല്ലാ ബാച്ചുകളും' : (a.batchTitle || getBatchTitleById(a.batchId));
+    return `<div class="member-card">
+      <div class="mc-top-row">
+        <div class="mc-title-group">
+          <span class="acc-badge" style="background:#0f766e;">🚩</span>
+          <div class="mc-name">${esc(a.name)}</div>
         </div>
-        <div class="action-row" style="margin-top:0;">
-          <button class="btn btn-wa btn-xs" onclick="sendAmeerPinWA('${esc(a.ameerId)}')">🔑 PIN WA</button>
-          <button class="btn btn-outline btn-xs" onclick="openAmeerModal('${esc(a.ameerId)}')">✏️ Edit</button>
-          <button class="btn btn-outline btn-xs" style="color:var(--danger);" onclick="deleteAmeer('${esc(a.ameerId)}')">🗑️</button>
+        <span class="badge ${isAct?'badge-green':'badge-gray'}" style="flex-shrink:0;">${esc(a.status||'ACTIVE')}</span>
+      </div>
+
+      <div class="mc-meta-row">
+        <span class="mc-meta-chip">✈️ ബാച്ച്: ${esc(bLabel)}</span>
+        ${a.mobile ? `<span class="mc-meta-chip">📞 ${esc(a.mobile)}</span>` : ''}
+        <span class="mc-meta-chip pin">🔐 PIN: ${esc(a.pin)}</span>
+      </div>
+      ${a.notes ? `<div class="mc-closed-note">ℹ️ ${esc(a.notes)}</div>` : ''}
+
+      <div class="mc-actions-wrap">
+        <div class="mc-btn-grid-3">
+          <button class="btn btn-wa" onclick="sendAmeerPinWA('${esc(a.ameerId)}')">🔑 PIN WA</button>
+          <button class="btn btn-outline" onclick="openAmeerModal('${esc(a.ameerId)}')">✏️ Edit</button>
+          <button class="btn btn-danger-soft" onclick="deleteAmeer('${esc(a.ameerId)}')">🗑️ Delete</button>
         </div>
       </div>
     </div>`;
@@ -5528,6 +5733,11 @@ async function lookupPilgrimPortal(fromLoginScreen = false, silentBackground = f
   data.fundTransactions = (data.fundTransactions || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
   data.packagePayments = (data.packagePayments || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
+  if (Array.isArray(data.duas)) {
+    state.duas = data.duas;
+    saveLocalState();
+    renderDuasSection();
+  }
   if (!isAdminPreview) {
     activePortalSession = { query: q, pin };
     saveActiveSession({ role: 'PILGRIM', query: q, pin, portalData: data });
@@ -5541,6 +5751,11 @@ function renderPortalData(data, isAdminPreview) {
   const area = document.getElementById('portalPersonalArea');
   if (!area || !data) return;
   window._portalCache = data;
+  updatePortalLookupVisibility();
+  if (Array.isArray(data.duas)) {
+    state.duas = data.duas;
+    renderDuasSection();
+  }
 
   let html = !isAdminPreview
     ? `<div class="helper-banner" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -5561,16 +5776,22 @@ function renderPortalData(data, isAdminPreview) {
     const badgeCls = st === 'ACTIVE' ? 'badge-green' : (st === 'TRANSFERRED' ? 'badge-blue' : 'badge-gray');
 
     html += `<div class="member-card" style="border-left:4px solid var(--primary);">
-      <div class="member-head">
-        <div>
+      <div class="mc-top-row">
+        <div class="mc-title-group">
           <span class="acc-badge">#${esc(m.accountNo)}</span>
-          <span class="badge ${badgeCls}" style="margin-left:5px;">${esc(st)}</span>
-          <div style="font-size:15.5px;font-weight:800;margin-top:4px;">💰 ഉംറ ഫണ്ട് — ${esc(m.name)}</div>
-          <small style="color:var(--muted);">📍 ${esc(m.place || '-')} • 📞 ${esc(m.mobile || '-')}</small>
-          ${m.closedReason ? `<div style="font-size:11.5px;color:#075985;margin-top:2px;">ℹ️ ${esc(m.closedReason)} (${fmtDisplayDate(m.closedDate)})</div>` : ''}
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11px;font-weight:700;color:var(--primary);">💰 ഉംറ ഫണ്ട് അക്കൗണ്ട്</div>
+            <div class="mc-name">${esc(m.name)}</div>
+          </div>
         </div>
-        <button class="btn btn-gold btn-xs" onclick="exportPortalPassbookPDF(${mIdx})">📄 പാസ്‌ബുക്ക് PDF</button>
+        <span class="badge ${badgeCls}" style="flex-shrink:0;">${esc(st)}</span>
       </div>
+
+      <div class="mc-meta-row">
+        <span class="mc-meta-chip">📍 ${esc(m.place || '-')}</span>
+        <span class="mc-meta-chip">📞 ${esc(m.mobile || '-')}</span>
+      </div>
+      ${m.closedReason ? `<div class="mc-closed-note">ℹ️ ${esc(m.closedReason)} (${fmtDisplayDate(m.closedDate)})</div>` : ''}
 
       <div class="money-strip">
         <div><small>CASH</small><strong>${money(m.cashTotal)}</strong></div>
@@ -5585,8 +5806,10 @@ function renderPortalData(data, isAdminPreview) {
         <div class="progress-bar" style="margin-bottom:8px;"><div class="progress-fill" style="width:${pct}%"></div></div>
       ` : ''}
 
-      <div style="font-size:12px;font-weight:700;color:#334155;margin:8px 0 5px;">🎫 അടച്ച തവണകളും സ്ലിപ്പുകളും (Installment Slips):</div>
-      <div class="table-wrap"><table>
+      <button class="btn btn-gold btn-block btn-sm" style="margin:8px 0 10px;" onclick="exportPortalPassbookPDF(${mIdx})">📄 പാസ്‌ബുക്ക് PDF ഡൗൺലോഡ്</button>
+
+      <div style="font-size:12px;font-weight:700;color:#334155;margin:4px 0 6px;">🎫 അടച്ച തവണകളും സ്ലിപ്പുകളും (Installment Slips):</div>
+      <div class="table-wrap"><table class="passbook-slip-tbl">
         <thead><tr><th>തീയതി</th><th>Slip No</th><th>Mode</th><th>അടച്ചത്</th><th>ആകെ</th><th>സ്ലിപ്പ്</th></tr></thead>
         <tbody>
           ${txs.length ? txs.map(({ t, idx }) => `<tr>
@@ -5611,18 +5834,30 @@ function renderPortalData(data, isAdminPreview) {
 
     if (b.ameerPhone) document.getElementById('sosCallBtn').href = 'tel:' + b.ameerPhone;
     html += `<div class="member-card" style="border-left:4px solid var(--accent);">
-      <div class="member-head">
-        <div>
-          <strong style="font-size:15.5px;">✈️ ${esc(p.name)} — ${esc(p.batchTitle)}</strong><br/>
-          <small style="color:var(--muted);">🕋 മക്ക: ${esc(b.makkahHotel||'-')} (Room ${esc(p.makkahRoom||'-')}) • 🌴 മദീന: ${esc(b.madinahHotel||'-')} (Room ${esc(p.madinahRoom||'-')}) • 🚌 ${esc(p.busNo||'-')}</small>
-          <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="badge ${p.visaStatus==='Approved'?'badge-green':'badge-amber'}">Visa: ${esc(p.visaStatus)}</span>
-            <span class="badge ${p.ticketStatus==='Issued'?'badge-green':'badge-amber'}">Ticket: ${esc(p.ticketStatus)}</span>
-            <span class="badge ${p.vaccineStatus==='Done'?'badge-green':'badge-amber'}">Vaccine: ${esc(p.vaccineStatus)}</span>
+      <div class="mc-top-row">
+        <div class="mc-title-group">
+          <span class="acc-badge" style="background:var(--accent);">✈️</span>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11px;font-weight:700;color:var(--accent);">${esc(p.batchTitle)}</div>
+            <div class="mc-name">${esc(p.name)}</div>
           </div>
         </div>
-        <button class="btn btn-blue btn-xs" onclick="openPortalIdCard(${pIdx})">🪪 ID Card</button>
       </div>
+
+      <div class="mc-meta-row">
+        <span class="mc-meta-chip">🕋 മക്ക: ${esc(b.makkahHotel||'-')} (${esc(p.makkahRoom||'-')})</span>
+        <span class="mc-meta-chip">🌴 മദീന: ${esc(b.madinahHotel||'-')} (${esc(p.madinahRoom||'-')})</span>
+        ${p.busNo ? `<span class="mc-meta-chip">🚌 ${esc(p.busNo)}</span>` : ''}
+      </div>
+
+      <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;">
+        <span class="badge ${p.visaStatus==='Approved'?'badge-green':'badge-amber'}">Visa: ${esc(p.visaStatus)}</span>
+        <span class="badge ${p.ticketStatus==='Issued'?'badge-green':'badge-amber'}">Ticket: ${esc(p.ticketStatus)}</span>
+        <span class="badge ${p.vaccineStatus==='Done'?'badge-green':'badge-amber'}">Vaccine: ${esc(p.vaccineStatus)}</span>
+        <span class="badge ${p.nusukStatus==='Approved'?'badge-green':'badge-amber'}">🕌 Nusuk: ${p.nusukStatus==='Approved'?'Approved ✅':'Pending'}</span>
+      </div>
+
+      <button class="btn btn-blue btn-block btn-sm" style="margin:9px 0 2px;" onclick="openPortalIdCard(${pIdx})">🪪 Digital ID Card കാണുക</button>
       <div class="money-strip">
         <div><small>പാക്കേജ് ഫീസ്</small><strong>${money(p.packageFee)}</strong></div>
         <div><small>അടച്ചത് ${Number(p.fundTransferred)>0?`(Fund: ${money(p.fundTransferred)})`:''}</small><strong style="color:var(--primary);">${money(p.paidAmount)}</strong></div>
@@ -5691,6 +5926,7 @@ function renderPortalData(data, isAdminPreview) {
       data.itinerary.map(it => `<div style="padding:6px 0;border-bottom:1px solid #f1f5f9;"><strong>Day ${esc(it.dayNo)}: ${esc(it.title)}</strong> (${fmtDisplayDate(it.date)} ${esc(it.time)})<br/><small>${esc(it.details)}</small></div>`).join('') + `</div>`;
   }
   area.innerHTML = html;
+  renderNusukPortalBox();
   return true;
 }
 
@@ -5804,15 +6040,428 @@ function updateCounterUI() {
   }
 }
 
-/* ---- CURRENCY CONVERTER & CHECKLIST ---- */
+/* ---- UMRAH GUIDE & DUAS (DYNAMIC + ADMIN CRUD) ---- */
+function getActiveDuasList() {
+  if (!Array.isArray(state.duas)) {
+    state.duas = DEFAULT_DUAS.map(d => Object.assign({}, d));
+  }
+  return state.duas.slice().sort((a, b) => (Number(a.orderNo) || 0) - (Number(b.orderNo) || 0));
+}
+
+function renderDuasSection() {
+  const el = document.getElementById('duasListContainer');
+  const addBtn = document.getElementById('addDuaBtn');
+  if (addBtn) addBtn.style.display = currentRole === 'ADMIN' ? 'inline-flex' : 'none';
+  if (!el) return;
+
+  const list = getActiveDuasList();
+  if (!list.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:13px;margin:0;">ദുആകളും ഗൈഡുകളും ഇതുവരെ ചേർത്തിട്ടില്ല.</p>';
+    return;
+  }
+
+  el.innerHTML = list.map((d, idx) => `
+    <div class="dua-box">
+      <div class="dua-head-row">
+        <strong>${esc(d.orderNo || (idx + 1))}. ${esc(d.title)}</strong>
+        ${currentRole === 'ADMIN' ? `
+          <div class="dua-actions">
+            <button type="button" class="btn btn-outline btn-xs" onclick="openDuaModal('${esc(d.duaId)}')">✏️ Edit</button>
+            <button type="button" class="btn btn-danger-soft btn-xs" onclick="deleteDua('${esc(d.duaId)}')">🗑️</button>
+          </div>
+        ` : ''}
+      </div>
+      ${d.arabic ? `<div class="arabic-txt">${esc(d.arabic)}</div>` : ''}
+      ${d.meaning ? `<div class="dua-meaning">${esc(d.meaning)}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+async function loadPublicGuideFromServer() {
+  const url = (cfg.scriptUrl || '').trim();
+  if (!url || !navigator.onLine) return;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'getPublicGuide', payload: {} })
+    });
+    const data = JSON.parse(await res.text());
+    if (data && data.ok) {
+      if (Array.isArray(data.duas)) {
+        state.duas = data.duas;
+        saveLocalState();
+        renderDuasSection();
+      }
+      if (data.sarRate && Number(data.sarRate) > 10) {
+        state.settings.sarRate = String(data.sarRate);
+        if (data.sarRateUpdated) state.settings.sarRateUpdated = String(data.sarRateUpdated);
+        applySarRateUI(Number(data.sarRate), state.settings.sarRateUpdated, 'live');
+      }
+    }
+  } catch (e) {}
+}
+
+function openDuaModal(duaId) {
+  const list = getActiveDuasList();
+  const existing = duaId ? list.find(d => String(d.duaId) === String(duaId)) : null;
+  const nextOrder = existing ? (Number(existing.orderNo) || 1) : (list.reduce((mx, d) => Math.max(mx, Number(d.orderNo) || 0), 0) + 1);
+
+  document.getElementById('formModalTitle').textContent = existing ? '✏️ ദുആ / ഗൈഡ് തിരുത്തുക' : '+ പുതിയ ദുആ / ഗൈഡ് ചേർക്കുക';
+  document.getElementById('formModalBody').innerHTML = `
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">ക്രമ നമ്പർ (Order No)</label>
+        <input id="duaOrder" type="number" class="form-control" value="${esc(nextOrder)}" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">തലക്കെട്ട് (Title) *</label>
+        <input id="duaTitle" class="form-control" value="${esc(existing ? existing.title : '')}" placeholder="ഉദാ: സംസം വെള്ളം കുടിക്കുമ്പോൾ:" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">അറബിക് ദുആ (Arabic Text — ഓപ്ഷണൽ)</label>
+      <textarea id="duaArabic" rows="3" class="form-control" dir="rtl" style="font-size:17px;" placeholder="أَللَّهُمَّ إِنِّي أَسْأَلُكَ...">${esc(existing ? existing.arabic : '')}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">അർത്ഥം / വിശദീകരണം (Malayalam)</label>
+      <textarea id="duaMeaning" rows="3" class="form-control" placeholder="ദുആയുടെ അർത്ഥവും നിർദ്ദേശങ്ങളും...">${esc(existing ? existing.meaning : '')}</textarea>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="submitDua('${esc(existing ? existing.duaId : '')}')">💾 സേവ് ചെയ്യുക</button>
+  `;
+  openModal('formModal');
+}
+
+async function submitDua(duaId) {
+  const title = (document.getElementById('duaTitle')?.value || '').trim();
+  if (!title) { toast('തലക്കെട്ട് നൽകുക'); return; }
+  const orderNo = Number(document.getElementById('duaOrder')?.value) || (getActiveDuasList().length + 1);
+  const arabic = (document.getElementById('duaArabic')?.value || '').trim();
+  const meaning = (document.getElementById('duaMeaning')?.value || '').trim();
+
+  if (!Array.isArray(state.duas)) state.duas = DEFAULT_DUAS.map(d => Object.assign({}, d));
+  const id = duaId || ('DUA_' + Date.now());
+  const obj = { duaId: id, orderNo, title, arabic, meaning };
+  const idx = state.duas.findIndex(d => String(d.duaId) === String(id));
+  if (idx >= 0) state.duas[idx] = obj;
+  else state.duas.push(obj);
+
+  saveLocalState();
+  closeModal('formModal');
+  renderDuasSection();
+  toast('✅ ദുആ / ഗൈഡ് സേവ് ചെയ്തു!');
+
+  const res = await apiCall('saveDua', obj, true);
+  if (res && res.ok) renderDuasSection();
+  else if (res && !res.ok && String(res.error || '').includes('Unknown action')) {
+    toast('⚠️ Apps Script-ൽ Code_v8.js അപ്‌ഡേറ്റ് ചെയ്താൽ Google Sheet-ലും സിങ്ക് ആകും.');
+  }
+}
+
+async function deleteDua(duaId) {
+  const list = getActiveDuasList();
+  const item = list.find(d => String(d.duaId) === String(duaId));
+  const ok = await showDeleteConfirm({
+    title: '⚠️ ഈ ദുആ / ഗൈഡ് ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: item ? `<strong>${esc(item.orderNo)}. ${esc(item.title)}</strong>` : 'തിരഞ്ഞെടുത്ത ഇനം'
+  });
+  if (!ok) return;
+
+  state.duas = (state.duas || []).filter(d => String(d.duaId) !== String(duaId));
+  saveLocalState();
+  renderDuasSection();
+  toast('🗑️ ഡിലീറ്റ് ചെയ്തു');
+  await apiCall('deleteDua', { duaId }, true);
+}
+
+
+/* ==================== NUSUK PERMIT MARKING (ADMIN & BATCH AMEER) ==================== */
+function openNusukModal(pilgrimId) {
+  const p = state.pilgrims.find(x => String(x.pilgrimId) === String(pilgrimId));
+  if (!p) { toast('തീർത്ഥാടകനെ കണ്ടെത്തിയില്ല'); return; }
+
+  const isApproved = String(p.nusukStatus || '').trim() === 'Approved';
+  document.getElementById('formModalTitle').textContent = '🕌 നുസുക് (Nusuk) റൗള പെർമിറ്റ്';
+  document.getElementById('formModalBody').innerHTML = `
+    <div class="helper-banner">
+      <strong>${esc(p.name)}</strong><br/>
+      ✈️ ${esc(p.batchTitle || '-')} ${p.mobile ? `• 📞 ${esc(p.mobile)}` : ''}
+    </div>
+    <div class="form-group">
+      <label class="form-label">നുസുക് പെർമിറ്റ് സ്റ്റാറ്റസ് *</label>
+      <select id="nkStatus" class="form-control">
+        <option value="Approved" ${isApproved ? 'selected' : ''}>✅ ലഭിച്ചു (Approved — തീർത്ഥാടകനെ അറിയിക്കുക)</option>
+        <option value="Pending" ${!isApproved ? 'selected' : ''}>⏳ ലഭിച്ചിട്ടില്ല (Pending)</option>
+      </select>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">📅 റൗള സന്ദർശന തീയതി (Date)</label>
+        <input id="nkDate" type="date" class="form-control" value="${esc(p.nusukDate || '')}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">⏰ സമയം / സ്ലോട്ട് (Time Slot)</label>
+        <input id="nkTime" class="form-control" value="${esc(p.nusukTime || '')}" placeholder="ഉദാ: 09:00 AM - 09:30 AM" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ℹ️ ഗേറ്റ് / കുറിപ്പ് (Gate / Permit Note - ഓപ്ഷണൽ)</label>
+      <input id="nkNote" class="form-control" value="${esc(p.nusukNote || '')}" placeholder="ഉദാ: Gate 37, QR കോഡ് അമീറിന്റെ കയ്യിലുണ്ട്" />
+    </div>
+    <button class="btn btn-primary btn-block" onclick="submitNusukStatus('${esc(p.pilgrimId)}')">💾 സേവ് ചെയ്ത് പോർട്ടലിൽ അപ്‌ഡേറ്റ് ചെയ്യുക</button>
+    ${p.mobile ? `<button type="button" class="btn btn-wa btn-block btn-sm" style="margin-top:8px;" onclick="shareNusukWA('${esc(p.pilgrimId)}')">💬 WhatsApp-ലും അറിയിക്കുക</button>` : ''}
+  `;
+  openModal('formModal');
+}
+
+async function submitNusukStatus(pilgrimId) {
+  const p = state.pilgrims.find(x => String(x.pilgrimId) === String(pilgrimId));
+  if (!p) return;
+
+  const nusukStatus = document.getElementById('nkStatus').value === 'Approved' ? 'Approved' : 'Pending';
+  const nusukDate = document.getElementById('nkDate').value || '';
+  const nusukTime = (document.getElementById('nkTime').value || '').trim();
+  const nusukNote = (document.getElementById('nkNote').value || '').trim();
+
+  p.nusukStatus = nusukStatus;
+  p.nusukDate = nusukDate;
+  p.nusukTime = nusukTime;
+  p.nusukNote = nusukNote;
+  saveLocalState();
+  closeModal('formModal');
+  renderAll();
+  toast(nusukStatus === 'Approved' ? '✅ നുസുക് പെർമിറ്റ് ലഭിച്ചതായി അടയാളപ്പെടുത്തി!' : '⏳ നുസുക് സ്റ്റാറ്റസ് Pending ആക്കി');
+
+  const res = await apiCall('updatePilgrimNusuk', { pilgrimId, nusukStatus, nusukDate, nusukTime, nusukNote }, true);
+  if (res && !res.ok) {
+    toast('⚠️ ' + (res.error || 'സെർവറിൽ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല (Code_v9.js അപ്‌ഡേറ്റ് ചെയ്യുക)'));
+  } else {
+    renderAll();
+  }
+}
+
+function shareNusukWA(pilgrimId) {
+  const p = state.pilgrims.find(x => String(x.pilgrimId) === String(pilgrimId));
+  if (!p) return;
+  const st = document.getElementById('nkStatus') ? document.getElementById('nkStatus').value : (p.nusukStatus || 'Pending');
+  const dt = document.getElementById('nkDate') ? document.getElementById('nkDate').value : (p.nusukDate || '');
+  const tm = document.getElementById('nkTime') ? document.getElementById('nkTime').value.trim() : (p.nusukTime || '');
+  const nt = document.getElementById('nkNote') ? document.getElementById('nkNote').value.trim() : (p.nusukNote || '');
+
+  let msg = `Assalamu Alaikum ${p.name},
+*${state.settings.agencyName}*
+
+`;
+  if (st === 'Approved') {
+    msg += `🕌 *നുസുക് (Nusuk) റൗള പെർമിറ്റ് ലഭിച്ചു!* ✅
+━━━━━━━━━━━━━━
+`;
+    if (dt) msg += `📅 തീയതി: *${fmtDisplayDate(dt)}*
+`;
+    if (tm) msg += `⏰ സമയം: *${tm}*
+`;
+    if (nt) msg += `ℹ️ വിവരങ്ങൾ: ${nt}
+`;
+    msg += `━━━━━━━━━━━━━━
+ദയവായി കൃത്യസമയത്ത് തന്നെ എത്താൻ ശ്രദ്ധിക്കുക.`;
+  } else {
+    msg += `🕌 നുസുക് (Nusuk) റൗള പെർമിറ്റ് പ്രോസസ്സിലാണ്. ലഭിച്ചാലുടൻ അറിയിക്കുന്നതാണ്.`;
+  }
+  window.open(`https://wa.me/${cleanPhone(p.mobile)}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function renderNusukPortalBox() {
+  const box = document.getElementById('nusukPortalBox');
+  if (!box) return;
+
+  // 1. If viewing a Pilgrim's personal portal (either logged-in Pilgrim or Admin Preview)
+  const portalData = window._portalCache;
+  if (portalData && Array.isArray(portalData.pilgrims) && portalData.pilgrims.length > 0) {
+    box.innerHTML = portalData.pilgrims.map(p => {
+      const ok = String(p.nusukStatus || '').trim() === 'Approved';
+      if (ok) {
+        return `<div class="nusuk-status-card approved" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="color:#065f46;font-size:14px;">✅ റൗള പെർമിറ്റ് ലഭിച്ചു!</strong>
+            <span class="badge badge-green">Approved</span>
+          </div>
+          <div style="font-size:12.5px;color:#064e3b;font-weight:700;margin-top:4px;">
+            ${esc(p.name)} ${p.batchTitle ? `• ${esc(p.batchTitle)}` : ''}
+          </div>
+          ${(p.nusukDate || p.nusukTime) ? `
+            <div class="nusuk-slot-grid">
+              <div class="nusuk-slot-pill">
+                <small>📅 തീയതി (Date)</small>
+                <strong>${p.nusukDate ? fmtDisplayDate(p.nusukDate) : '-'}</strong>
+              </div>
+              <div class="nusuk-slot-pill">
+                <small>⏰ സമയം (Time Slot)</small>
+                <strong>${esc(p.nusukTime || '-')}</strong>
+              </div>
+            </div>
+          ` : ''}
+          ${p.nusukNote ? `<div style="margin-top:8px;background:#ffffff;border:1px solid #a7f3d0;border-radius:9px;padding:7px 10px;font-size:12px;color:#064e3b;">ℹ️ ${esc(p.nusukNote)}</div>` : ''}
+          <div style="font-size:11.5px;color:#047857;margin-top:8px;">
+            മദീനയിലെ റൗള ശരീഫ് സന്ദർശനത്തിന് നിർദ്ദേശിച്ച സമയത്തിന് മുൻപായി തന്നെ എത്തുക.
+          </div>
+        </div>`;
+      }
+      return `<div class="nusuk-status-card pending" style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="color:#92400e;font-size:13.5px;">⏳ നുസുക് റൗള പെർമിറ്റ്: പ്രോസസ്സിലാണ്</strong>
+          <span class="badge badge-amber">Pending</span>
+        </div>
+        <div style="font-size:12px;color:#78350f;margin-top:5px;line-height:1.5;">
+          <strong>${esc(p.name)}</strong> — നിങ്ങളുടെ റൗള പെർമിറ്റ് ലഭിച്ചാലുടൻ ഓഫീസിൽ നിന്നോ അമീറിൽ നിന്നോ തീയതിയും സമയവും സഹിതം ഇവിടെ അറിയിപ്പ് വരുന്നതാണ്.
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  // 2. For ADMIN / AMEER (when not previewing a specific pilgrim): show quick batch summary & shortcut
+  if (currentRole === 'ADMIN' || currentRole === 'AMEER') {
+    const vis = getVisiblePilgrimsForRole();
+    const okCnt = vis.filter(p => String(p.nusukStatus || '').trim() === 'Approved').length;
+    const penCnt = Math.max(0, vis.length - okCnt);
+    box.innerHTML = `
+      <div class="nusuk-status-card">
+        <div style="font-size:12.8px;color:#334155;margin-bottom:8px;">
+          ${currentRole === 'AMEER' ? 'നിങ്ങളുടെ ബാച്ചിലെ' : 'നിലവിലെ'} തീർത്ഥാടകരുടെ നുസുക് റൗള പെർമിറ്റ് വിവരം:
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <span class="badge badge-green">✅ ലഭിച്ചവർ: ${okCnt}</span>
+          <span class="badge badge-amber">⏳ ബാക്കി: ${penCnt}</span>
+          <span class="badge badge-gray">ആകെ: ${vis.length}</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm btn-block" onclick="switchSection('pilgrims')">
+          👥 തീർത്ഥാടകരുടെ നുസുക് അടയാളപ്പെടുത്തുക
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  // 3. For Fund-only member or Tools-only visitor
+  box.innerHTML = `
+    <div class="nusuk-status-card">
+      <div style="font-size:12.8px;color:#334155;line-height:1.55;">
+        മദീനയിലെ റൗള ശരീഫ് സിയാറത്തിനുള്ള <strong>നുസുക് (Nusuk) പെർമിറ്റ്</strong> ലഭിച്ചാലുടൻ ഓഫീസിൽ നിന്നോ അമീറിൽ നിന്നോ ആ വിവരം (തീയതിയും സമയവും സഹിതം) ഇവിടെ ഈ ബോക്സിൽ തെളിയുന്നതാണ്.
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== AUTO-UPDATING LIVE SAR <-> INR CONVERTER ==================== */
+const SAR_CACHE_KEY = 'bakkah_live_sar_rate_v1';
+const SAR_TTL_MS = 6 * 60 * 60 * 1000; // Auto-refresh every 6 hours (or new day)
+
+function getLiveSarRateVal() {
+  try {
+    const raw = localStorage.getItem(SAR_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.rate > 10 && parsed.rate < 100) return parsed;
+    }
+  } catch (e) {}
+  const fallback = parseFloat(state.settings && state.settings.sarRate) || 22.5;
+  return { rate: fallback, updatedText: (state.settings && state.settings.sarRateUpdated) || '', ts: 0, day: '' };
+}
+
+function applySarRateUI(rate, updatedText, statusMode) {
+  const num = Number(rate) || 22.5;
+  const disp = document.getElementById('convRateDisplay');
+  const upd = document.getElementById('convRateUpdated');
+  const badge = document.getElementById('sarLiveBadge');
+  if (disp) disp.textContent = num.toFixed(2);
+  if (upd) upd.textContent = updatedText ? `അപ്‌ഡേറ്റ്: ${updatedText}` : 'തനിയെ അപ്‌ഡേറ്റ് ആകുന്നത്';
+  if (badge) {
+    if (statusMode === 'loading') {
+      badge.className = 'badge badge-amber';
+      badge.textContent = '⏳ അപ്‌ഡേറ്റ്...';
+    } else if (statusMode === 'live') {
+      badge.className = 'badge badge-green';
+      badge.textContent = '🟢 Live Auto';
+    } else {
+      badge.className = 'badge badge-blue';
+      badge.textContent = '☁️ Saved Rate';
+    }
+  }
+  convertCurrency('SAR');
+}
+
+function setQuickSar(val) {
+  const sarEl = document.getElementById('convSar');
+  if (!sarEl) return;
+  sarEl.value = val;
+  convertCurrency('SAR');
+}
+
 function convertCurrency(from) {
-  const rate = parseFloat(state.settings.sarRate) || 22.5;
+  const info = getLiveSarRateVal();
+  const rate = Number(info.rate) || 22.5;
   const sarEl = document.getElementById('convSar');
   const inrEl = document.getElementById('convInr');
   if (!sarEl || !inrEl) return;
-  if (from === 'SAR') inrEl.value = ((parseFloat(sarEl.value) || 0) * rate).toFixed(2);
-  else sarEl.value = ((parseFloat(inrEl.value) || 0) / rate).toFixed(2);
+  if (from === 'SAR') {
+    const v = parseFloat(sarEl.value);
+    inrEl.value = isNaN(v) ? '' : (v * rate).toFixed(2);
+  } else {
+    const v = parseFloat(inrEl.value);
+    sarEl.value = isNaN(v) ? '' : (v / rate).toFixed(2);
+  }
 }
+
+async function fetchLiveSarRate(force = false) {
+  const cached = getLiveSarRateVal();
+  const today = todayISO();
+  const isFresh = cached.ts && (Date.now() - cached.ts < SAR_TTL_MS) && cached.day === today;
+
+  if (!force && isFresh) {
+    applySarRateUI(cached.rate, cached.updatedText, 'live');
+    return;
+  }
+
+  applySarRateUI(cached.rate, cached.updatedText, navigator.onLine ? 'loading' : 'cached');
+  if (!navigator.onLine) return;
+
+  const endpoints = [
+    async () => {
+      const r = await fetch('https://open.er-api.com/v6/latest/SAR', { cache: 'no-store' });
+      const d = await r.json();
+      return (d && d.rates && d.rates.INR) ? Number(d.rates.INR) : 0;
+    },
+    async () => {
+      const r = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json', { cache: 'no-store' });
+      const d = await r.json();
+      return (d && d.sar && d.sar.inr) ? Number(d.sar.inr) : 0;
+    }
+  ];
+
+  let liveRate = 0;
+  for (let i = 0; i < endpoints.length; i++) {
+    try {
+      const r = await endpoints[i]();
+      if (r > 10 && r < 100) { liveRate = r; break; }
+    } catch (e) {}
+  }
+
+  if (liveRate > 0) {
+    const now = new Date();
+    const tStr = fmtDisplayDate(today) + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const rec = { rate: Number(liveRate.toFixed(4)), updatedText: tStr, ts: Date.now(), day: today };
+    try { localStorage.setItem(SAR_CACHE_KEY, JSON.stringify(rec)); } catch (e) {}
+    state.settings.sarRate = liveRate.toFixed(2);
+    state.settings.sarRateUpdated = tStr;
+    applySarRateUI(rec.rate, rec.updatedText, 'live');
+    if (force) toast(`✅ ഇന്നത്തെ നിരക്ക് അപ്‌ഡേറ്റ് ചെയ്തു: 1 SAR = ₹${liveRate.toFixed(2)}`);
+  } else {
+    applySarRateUI(cached.rate, cached.updatedText, 'cached');
+    if (force) toast('⚠️ ലൈവ് നിരക്ക് ലഭ്യമായില്ല — അവസാനം സേവ് ചെയ്ത നിരക്ക് കാണിക്കുന്നു');
+  }
+}
+
+/* ---- CHECKLIST ---- */
 
 function renderPackingChecklist() {
   const saved = JSON.parse(localStorage.getItem('bakkah_packing_v1') || '{}');
@@ -5824,8 +6473,7 @@ function renderPackingChecklist() {
       <span style="${saved[idx]?'text-decoration:line-through;color:var(--muted);':''}">${esc(item)}</span>
     </label>
   `).join('');
-  const nusuk = document.getElementById('nusukDoneChk');
-  if (nusuk) nusuk.checked = localStorage.getItem('bakkah_nusuk_done') === '1';
+
 }
 function togglePackItem(idx, checked) {
   const saved = JSON.parse(localStorage.getItem('bakkah_packing_v1') || '{}');
@@ -6769,7 +7417,6 @@ function renderSettingsFields() {
   setVal('setHeadOffice', s.headOffice);
   setVal('setNextReceipt', s.nextReceiptNo);
   setVal('setNextSlip', s.nextSlipNo || '1');
-  setVal('setSarRate', s.sarRate);
   setVal('setDefaultReceivedBy', s.defaultReceivedBy || '');
   const sigPrev = document.getElementById('setSigPreviewImg');
   if (sigPrev) sigPrev.src = getSigUrl();
@@ -7027,7 +7674,6 @@ async function saveAgencySettings() {
     headOffice: document.getElementById('setHeadOffice').value.trim(),
     nextReceiptNo: document.getElementById('setNextReceipt').value.trim() || '44',
     nextSlipNo: document.getElementById('setNextSlip').value.trim() || '1',
-    sarRate: document.getElementById('setSarRate').value.trim() || '22.50',
     defaultReceivedBy: (document.getElementById('setDefaultReceivedBy')?.value || '').trim(),
     logoDataUrl: state.settings.logoDataUrl || '',
     sigDataUrl: state.settings.sigDataUrl || ''
@@ -7222,6 +7868,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
+  renderDuasSection();
 
   // Stay logged in automatically for Admin, Ameer, and Pilgrims until they press the Lock button!
   const restored = tryAutoRestoreSession();

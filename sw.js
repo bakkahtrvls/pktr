@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bakkah-hajj-umrah-v20';
+const CACHE_NAME = 'bakkah-hajj-umrah-v22';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,7 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const url = event.request.url;
   // Never cache Google Apps Script live API calls or non-GET requests
-  if (event.request.method !== 'GET' || url.includes('script.google.com') || url.includes('script.googleusercontent.com')) {
+  if (event.request.method !== 'GET' || url.includes('script.google.com') || url.includes('script.googleusercontent.com') || url.includes('open.er-api.com') || url.includes('currency-api')) {
     return;
   }
   event.respondWith(
