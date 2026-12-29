@@ -434,11 +434,46 @@
     }
 
     /* ---- EXACT BAKKAH RECEIPT (Matches Uploaded Receipt 1000890012.jpg) ---- */
+    .receipt-scroll-hint {
+      display: none;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #075985;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+    }
     .receipt-scroll {
+      width: 100%;
       overflow-x: auto;
-      padding: 6px 0;
-      display: flex;
-      justify-content: center;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 8px;
+      display: block;
+    }
+    .receipt-scale-outer {
+      width: max-content;
+      min-width: 100%;
+      margin: 0 auto;
+      display: block;
+    }
+    .bakkah-receipt {
+      margin: 0 auto;
+    }
+    .rcp-received-by {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 2px;
+      letter-spacing: 0.1px;
+    }
+    .fslip-received-by {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 2px;
     }
     .bakkah-receipt {
       width: 660px;
@@ -607,12 +642,14 @@
       color: #111827;
     }
 
-    /* ---- DEDICATED UMRAH FUND PAYMENT SLIP (Vertical / Mobile-Friendly Card) ---- */
+    /* ---- DEDICATED UMRAH FUND PAYMENT SLIP (100% Responsive Mobile-Friendly Card) ---- */
     .fund-slip-card {
-      width: 410px;
-      min-width: 410px;
+      width: 100%;
+      max-width: 400px;
+      min-width: 0;
+      margin: 0 auto;
       background: #ffffff;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       border: 2px solid #065f46;
       color: #0f172a;
@@ -983,6 +1020,333 @@
       line-height: 1.55;
     }
 
+
+    /* ---- COMPACT UMRAH FUND TOOLBAR ---- */
+    .fund-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .fund-ctrl-row1 {
+      display: grid;
+      grid-template-columns: 1fr 152px;
+      gap: 8px;
+      align-items: center;
+    }
+    .fund-ctrl-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .fund-ctrl-row1 {
+        grid-template-columns: 1fr 132px;
+        gap: 6px;
+      }
+      .fund-ctrl-row1 .form-control {
+        padding: 8px 9px;
+        font-size: 12.5px;
+      }
+    }
+
+    /* ---- RESPONSIVE RECEIPT MODAL ON MOBILE ---- */
+    @media (max-width: 520px) {
+      #receiptModal { padding: 8px; }
+      #receiptModal .modal-box { padding: 12px 10px; border-radius: 16px; }
+      #receiptModal .modal-head { margin-bottom: 8px; padding-bottom: 8px; }
+      #receiptModal .modal-head h3 { font-size: 14px; }
+      .fslip-header { padding: 10px 12px 9px; }
+      .fslip-logo-pill img { max-height: 38px; }
+      .fslip-badge-bar { font-size: 10.5px; padding: 5px 10px; flex-wrap: wrap; gap: 3px; }
+      .fslip-body { padding: 10px 11px; }
+      .fslip-member-name { font-size: 14px; }
+      .fslip-paid-hero { padding: 9px; margin-bottom: 9px; }
+      .fslip-paid-amt { font-size: 24px; }
+      .fslip-summary-tbl { font-size: 11.5px; }
+      .fslip-summary-tbl td { padding: 5px 3px; word-break: break-word; }
+      .fslip-total-row td { font-size: 13px; padding: 7px 5px; }
+      .fslip-split-note { font-size: 10.5px; flex-wrap: wrap; gap: 6px; }
+      .fslip-footer { padding: 8px 11px 10px; gap: 8px; }
+      .fslip-foot-note { font-size: 9.5px; max-width: 175px; }
+    }
+
+    /* ---- RICH WARNING CONFIRM MODAL ---- */
+    #confirmModal { z-index: 160; }
+    .confirm-modal-card {
+      max-width: 410px !important;
+      padding: 20px 18px !important;
+      border-top: 5px solid var(--danger);
+    }
+    .confirm-icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+    .confirm-detail-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #0f172a;
+      margin: 10px 0;
+      text-align: left;
+      line-height: 1.5;
+    }
+    .confirm-warn-strip {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+
+    /* ---- QUICK ACTIONS BEAUTIFUL GRID ---- */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    @media (max-width: 640px) {
+      .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+    }
+    .qa-btn {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform .13s ease, box-shadow .13s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      min-height: 76px;
+    }
+    .qa-btn:active { transform: scale(0.97); }
+    .qa-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .qa-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .qa-green { border-color: #a7f3d0; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); }
+    .qa-green .qa-ico { background: #065f46; color: #fff; }
+    .qa-blue  { border-color: #bae6fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+    .qa-blue .qa-ico  { background: #0284c7; color: #fff; }
+    .qa-teal  { border-color: #99f6e4; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
+    .qa-teal .qa-ico  { background: #0f766e; color: #fff; }
+    .qa-gold  { border-color: #fde68a; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
+    .qa-gold .qa-ico  { background: #d97706; color: #fff; }
+    .qa-indigo { border-color: #c7d2fe; background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); }
+    .qa-indigo .qa-ico { background: #4f46e5; color: #fff; }
+    .qa-slate { border-color: #cbd5e1; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .qa-slate .qa-ico { background: #334155; color: #fff; }
+
+    /* ---- PILGRIM PHOTO AVATAR & ID CARD PORTRAIT ---- */
+    .pilgrim-photo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+    }
+    .pilgrim-photo-preview {
+      width: 66px;
+      height: 78px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      object-fit: cover;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #64748b;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .pilgrim-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pilgrim-avatar-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #cbd5e1;
+      flex-shrink: 0;
+      background: #f1f5f9;
+    }
+    .id-photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 8px;
+    }
+    .id-photo-frame {
+      width: 88px;
+      height: 106px;
+      border-radius: 12px;
+      border: 2.5px solid #065f46;
+      overflow: hidden;
+      background: #f1f5f9;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.16);
+    }
+    .id-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---- SIGNATURE EDITOR PAD ---- */
+    #sigModal, #receiptEditModal { z-index: 150; }
+    .sig-preview-card {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sig-preview-card img {
+      max-height: 44px;
+      max-width: 150px;
+      object-fit: contain;
+      background: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .sig-canvas-wrap {
+      background: #ffffff;
+      border: 2px dashed #065f46;
+      border-radius: 12px;
+      padding: 4px;
+      touch-action: none;
+      margin: 10px 0;
+      position: relative;
+    }
+    #sigPadCanvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+
+    /* ---- RECEIPT RECIPIENT WHATSAPP BAR & ACTION GRID ---- */
+    .rcp-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      margin-bottom: 8px;
+    }
+    .rcp-sync-pill.pending {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .rcp-wa-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-top: 10px;
+    }
+    .rcp-wa-bar label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #166534;
+      white-space: nowrap;
+    }
+    .rcp-wa-bar input {
+      flex: 1;
+      min-width: 140px;
+      padding: 6px 9px;
+      border: 1.5px solid #86efac;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+      color: #0f172a;
+      outline: none;
+    }
+    .rcp-wa-bar input:focus {
+      border-color: #16a34a;
+    }
+    .rcp-primary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .rcp-secondary-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    @media (max-width: 440px) {
+      .rcp-primary-actions { grid-template-columns: 1fr; }
+      .rcp-secondary-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receiptCaptureArea, #receiptCaptureArea * { visibility: visible; }
@@ -1028,7 +1392,7 @@
         <label class="form-label" id="pinLabel">Admin PIN (അഡ്മിൻ പിൻ)</label>
         <input id="loginPin" type="password" inputmode="numeric" maxlength="6" class="form-control" placeholder="PIN നൽകുക" />
       </div>
-      <button class="btn btn-primary btn-block" onclick="handleStaffLogin()" style="padding:12px;font-size:14.5px;">
+      <button id="staffLoginBtn" class="btn btn-primary btn-block" onclick="handleStaffLogin()" style="padding:12px;font-size:14.5px;">
         🔓 പ്രവേശിക്കുക (Login)
       </button>
     </div>
@@ -1084,15 +1448,34 @@
       <div class="grid-4" id="dashKpis" style="margin-bottom:12px;"></div>
 
       <div class="card">
-        <div class="toolbar" style="margin-bottom:8px;">
+        <div class="toolbar" style="margin-bottom:10px;">
           <h3>⚡ ക്വിക്ക് ആക്ഷൻസ് (Quick Actions)</h3>
         </div>
-        <div class="action-row">
-          <button class="btn btn-primary btn-sm" onclick="openFundMemberModal()">+ പുതിയ ഉംറ ഫണ്ട് അംഗം</button>
-          <button class="btn btn-blue btn-sm" onclick="openQuickFundPayModal()">💰 ഫണ്ട് തവണ അടയ്ക്കുക</button>
-          <button class="btn btn-gold btn-sm" onclick="exportUmrahFundListPDF('ALL')">📄 ഉംറ ഫണ്ട് ലിസ്റ്റ് PDF</button>
-          <button class="btn btn-soft btn-sm" onclick="openBatchModal()">✈️ പുതിയ ബാച്ച്</button>
-          <button class="btn btn-soft btn-sm" onclick="openPilgrimModal()">👤 തീർത്ഥാടക രജിസ്‌ട്രേഷൻ</button>
+        <div class="quick-actions-grid">
+          <button class="qa-btn qa-green" onclick="openFundMemberModal()">
+            <span class="qa-ico">➕</span>
+            <span class="qa-lbl">പുതിയ ഫണ്ട് അംഗം</span>
+          </button>
+          <button class="qa-btn qa-blue" onclick="openQuickFundPayModal()">
+            <span class="qa-ico">💰</span>
+            <span class="qa-lbl">ഫണ്ട് തവണ അടയ്ക്കുക</span>
+          </button>
+          <button class="qa-btn qa-teal" onclick="openQuickPackagePayModal()">
+            <span class="qa-ico">💳</span>
+            <span class="qa-lbl">പാക്കേജ് പണം അടയ്ക്കുക</span>
+          </button>
+          <button class="qa-btn qa-indigo" onclick="openPilgrimModal()">
+            <span class="qa-ico">👤</span>
+            <span class="qa-lbl">തീർത്ഥാടക രജിസ്‌ട്രേഷൻ</span>
+          </button>
+          <button class="qa-btn qa-slate" onclick="openBatchModal()">
+            <span class="qa-ico">✈️</span>
+            <span class="qa-lbl">പുതിയ ബാച്ച്</span>
+          </button>
+          <button class="qa-btn qa-gold" onclick="exportUmrahFundListPDF('ALL')">
+            <span class="qa-ico">📄</span>
+            <span class="qa-lbl">ഉംറ ഫണ്ട് ലിസ്റ്റ് PDF</span>
+          </button>
         </div>
       </div>
 
@@ -1113,17 +1496,17 @@
       <div class="grid-4" id="fundKpis" style="margin-bottom:12px;"></div>
 
       <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-left">
-            <input id="fundSearch" type="search" class="form-control" style="max-width:280px;" placeholder="🔍 പേര്, അക്കൗണ്ട് നമ്പർ, സ്ഥലം, മൊബൈൽ..." oninput="renderFundSection()" />
-            <div class="filter-pills">
-              <button class="pill active" onclick="setFundFilter('ALL', this)">എല്ലാം</button>
-              <button class="pill" onclick="setFundFilter('ACTIVE', this)">Active</button>
-              <button class="pill" onclick="setFundFilter('CLOSED', this)">Closed</button>
-              <button class="pill" onclick="setFundFilter('TRANSFERRED', this)">Package-ലേക്ക് മാറ്റിയവ</button>
-            </div>
+        <div class="fund-controls">
+          <div class="fund-ctrl-row1">
+            <input id="fundSearch" type="search" class="form-control" placeholder="🔍 പേര്, A/C No, സ്ഥലം, മൊബൈൽ..." oninput="renderFundSection()" />
+            <select id="fundFilterSelect" class="form-control" onchange="setFundFilter(this.value)" aria-label="Filter Umrah Fund Members">
+              <option value="ALL">എല്ലാം</option>
+              <option value="ACTIVE">✅ Active</option>
+              <option value="CLOSED">🔒 Closed</option>
+              <option value="TRANSFERRED">✈️ Package</option>
+            </select>
           </div>
-          <div class="action-row" style="margin-top:0;">
+          <div class="fund-ctrl-row2">
             <button class="btn btn-primary btn-sm" onclick="openFundMemberModal()">+ പുതിയ അംഗം</button>
             <button class="btn btn-gold btn-sm" onclick="exportUmrahFundListPDF(state.fundFilter)">📄 ലിസ്റ്റ് PDF</button>
           </div>
@@ -1364,6 +1747,7 @@
           </div>
           <div class="action-row" style="margin-bottom:12px;">
             <button class="btn btn-primary btn-sm" onclick="saveScriptUrlAndSync()">💾 URL സേവ് ചെയ്ത് സിങ്ക് ചെയ്യുക</button>
+            <button class="btn btn-wa btn-sm" onclick="openDatabaseSheet()">📊 ഡാറ്റാബേസ് Google Sheet തുറക്കുക</button>
             <button class="btn btn-blue btn-sm" onclick="importLegacySheetsNow()">📥 പഴയ Umrah Sheets (101-117) ഇംപോർട്ട് ചെയ്യുക</button>
           </div>
           <div id="syncQueueBox" class="helper-banner" style="margin-bottom:0;"></div>
@@ -1403,15 +1787,23 @@
               <input id="setSarRate" type="number" step="0.01" class="form-control" />
             </div>
           </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Change Logo (Optional)</label>
-              <input type="file" accept="image/*" class="form-control" onchange="handleAssetUpload(this, 'logoDataUrl')" />
+          <div class="form-group">
+            <label class="form-label">✍️ കൈപ്പറ്റിയ ആളുടെ സ്ഥിരം പേര് (Default Received By — ഓപ്ഷണൽ)</label>
+            <input id="setDefaultReceivedBy" class="form-control" placeholder="ഉദാ: Noushad / Office Staff (റസിപ്റ്റിൽ തനിയെ ചേരും)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">✍️ റസിപ്റ്റിലെ ഒപ്പ് (Receipt Signature)</label>
+            <div class="sig-preview-card">
+              <img id="setSigPreviewImg" alt="Signature Preview" />
+              <div class="action-row" style="margin:0;">
+                <button type="button" class="btn btn-primary btn-xs" onclick="openSignatureModal()">✍️ ഒപ്പ് എഡിറ്റ് / വരയ്ക്കുക</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="resetDefaultSignature()">🔄 ഡിഫോൾട്ട്</button>
+              </div>
             </div>
-            <div class="form-group">
-              <label class="form-label">Change Signature (Optional)</label>
-              <input type="file" accept="image/*" class="form-control" onchange="handleAssetUpload(this, 'sigDataUrl')" />
-            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Change Logo (Optional)</label>
+            <input type="file" accept="image/*" class="form-control" onchange="handleAssetUpload(this, 'logoDataUrl')" />
           </div>
           <button class="btn btn-primary btn-sm" onclick="saveAgencySettings()">💾 വിവരങ്ങൾ സേവ് ചെയ്യുക</button>
         </div>
@@ -1489,14 +1881,35 @@
       <h3 id="receiptModalTitle">🧾 Bakkah Official Receipt</h3>
       <button class="modal-close" onclick="closeModal('receiptModal')">&times;</button>
     </div>
-    <div class="receipt-scroll">
-      <div id="receiptCaptureArea"></div>
+    <div style="text-align:center;">
+      <span id="receiptSyncPill" class="rcp-sync-pill" style="display:none;"></span>
     </div>
-    <div class="action-row" style="justify-content:center;margin-top:14px;">
-      <button class="btn btn-primary btn-sm" onclick="downloadReceiptImage()">🖼️ Image (PNG) Download</button>
-      <button class="btn btn-gold btn-sm" onclick="downloadReceiptPDF()">📄 PDF Download</button>
-      <button class="btn btn-wa btn-sm" onclick="shareReceiptWhatsApp()">💬 WhatsApp-ൽ അയക്കുക</button>
+    <div id="receiptScrollHint" class="receipt-scroll-hint">
+      ← സൈഡിലേക്ക് നീക്കി മുഴുവൻ റസിപ്റ്റും കാണാം →
+    </div>
+    <div class="receipt-scroll" id="receiptScrollBox">
+      <div id="receiptScaleOuter" class="receipt-scale-outer">
+        <div id="receiptCaptureArea"></div>
+      </div>
+    </div>
+
+    <div class="rcp-wa-bar">
+      <label for="rcpWaNumberInput">📱 അയക്കേണ്ട നമ്പർ:</label>
+      <input id="rcpWaNumberInput" type="tel" inputmode="tel" placeholder="വാട്‌സാപ്പ് നമ്പർ നൽകുക" />
+    </div>
+
+    <div class="rcp-primary-actions">
+      <button class="btn btn-wa" onclick="shareReceiptWhatsApp()">💬 അയാളുടെ WhatsApp-ൽ അയക്കുക</button>
+      <button class="btn btn-primary" onclick="shareReceiptImageNative()">📤 സ്ലിപ്പ് / റസിപ്റ്റ് ഇമേജ് ഷെയർ</button>
+    </div>
+
+    <div class="rcp-secondary-actions">
+      <button class="btn btn-soft btn-sm" onclick="downloadReceiptImage()">🖼️ PNG ഡൗൺലോഡ്</button>
+      <button class="btn btn-gold btn-sm" onclick="downloadReceiptPDF()">📄 PDF ഡൗൺലോഡ്</button>
+      <button class="btn btn-blue btn-sm" onclick="shareReceiptPdfNative()">📨 PDF ഷെയർ</button>
+      <button id="receiptEditMetaBtn" class="btn btn-outline btn-sm" onclick="openReceiptEditModal()">✍️ ഒപ്പ് / കൈപ്പറ്റിയ ആൾ</button>
       <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('receiptModal')">← തിരികെ</button>
     </div>
   </div>
 </div>
@@ -1520,6 +1933,72 @@
   </div>
 </div>
 
+
+<!-- ==================== DELETE / ACTION WARNING CONFIRMATION MODAL ==================== -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box confirm-modal-card" style="text-align:center;">
+    <div class="confirm-icon-circle">⚠️</div>
+    <h3 id="confirmModalTitle" style="font-size:16.5px;color:#991b1b;margin-bottom:4px;">മുന്നറിയിപ്പ്!</h3>
+    <div id="confirmModalDetail" class="confirm-detail-box"></div>
+    <div id="confirmModalWarn" class="confirm-warn-strip">
+      ⚠️ ഒരിക്കൽ ഡിലീറ്റ് ചെയ്താൽ ഈ വിവരങ്ങൾ തിരിച്ചെടുക്കാൻ കഴിയില്ല!
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn btn-outline" onclick="resolveConfirmModal(false)">❌ റദ്ദാക്കുക</button>
+      <button type="button" class="btn btn-danger" id="confirmModalOkBtn" onclick="resolveConfirmModal(true)">🗑️ ഡിലീറ്റ് ചെയ്യുക</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== SIGNATURE EDITOR MODAL ==================== -->
+<div class="modal-backdrop" id="sigModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-head">
+      <h3>✍️ ഒപ്പ് എഡിറ്റ് ചെയ്യുക (Edit Signature)</h3>
+      <button class="modal-close" onclick="closeModal('sigModal')">&times;</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px;">
+      താഴെയുള്ള ബോക്സിൽ വിരൽ കൊണ്ടോ മൗസ് കൊണ്ടോ ഒപ്പിടുക, അല്ലെങ്കിൽ ഒപ്പിന്റെ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക.
+    </p>
+    <div class="sig-canvas-wrap">
+      <canvas id="sigPadCanvas" width="380" height="150"></canvas>
+    </div>
+    <div class="action-row" style="justify-content:space-between;margin-bottom:12px;">
+      <button type="button" class="btn btn-outline btn-xs" onclick="clearSigPad()">🧹 മായ്ക്കുക (Clear)</button>
+      <label class="btn btn-soft btn-xs" style="cursor:pointer;margin:0;">
+        🖼️ ഇമേജ് അപ്‌ലോഡ്
+        <input type="file" accept="image/*" style="display:none;" onchange="handleSigImageUploadFromModal(this)" />
+      </label>
+      <button type="button" class="btn btn-outline btn-xs" onclick="resetDefaultSignature(true)">🔄 ഡിഫോൾട്ട് ഒപ്പ്</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-block" onclick="saveDrawnSignature()">💾 പുതിയ ഒപ്പ് സേവ് ചെയ്യുക</button>
+  </div>
+</div>
+
+<!-- ==================== QUICK EDIT RECEIPT RECEIVER & SIGNATURE MODAL ==================== -->
+<div class="modal-backdrop" id="receiptEditModal">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <h3>✍️ ഒപ്പും കൈപ്പറ്റിയ ആളും</h3>
+      <button class="modal-close" onclick="closeModal('receiptEditModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">കൈപ്പറ്റിയ ആളുടെ പേര് (Received By)</label>
+      <input id="rcpEditReceivedBy" class="form-control" placeholder="ഉദാ: Noushad VP / Office Staff" />
+      <small style="color:var(--muted);font-size:11px;">ഒഴിച്ചിട്ടാൽ റസിപ്റ്റിൽ പേര് കാണിക്കില്ല.</small>
+    </div>
+    <div class="form-group">
+      <label class="form-label">നിലവിലെ ഒപ്പ് (Authorized Signatory)</label>
+      <div class="sig-preview-card">
+        <img id="rcpEditSigPreview" alt="Signature" />
+        <button type="button" class="btn btn-soft btn-xs" onclick="openSignatureModal()">✍️ ഒപ്പ് മാറ്റുക / വരയ്ക്കുക</button>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary btn-block" onclick="saveReceiptMetaEdit()">✅ റസിപ്റ്റിൽ അപ്‌ഡേറ്റ് ചെയ്യുക</button>
+  </div>
+</div>
+
 <script>
 /* ==================== EMBEDDED AUTHENTIC BAKKAH ASSETS ==================== */
 const DEFAULT_LOGO_B64 = "data:image/png;base64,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";
@@ -1527,6 +2006,7 @@ const DEFAULT_SIG_B64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF4AAAAiC
 
 /* ==================== APP STATE & DEMO SEED ==================== */
 const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw07kPnV40HXdcIvDXHg9LB0i3Wf4LLjCBwizEfeJPIup6Z7HzmgneifF3DSH_3xT-R/exec'; // Live Bakkah Hajj Umrah Apps Script Web App URL
+const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1QzxsRMlsUQ176Vtelrr-eApMsWCTKPCmbpEOq78bP_4/edit';
 const STORAGE_KEY_STATE = 'bakkah_app_state_v1';
 const STORAGE_KEY_QUEUE = 'bakkah_sync_queue_v1';
 const STORAGE_KEY_CFG   = 'bakkah_app_cfg_v1';
@@ -1562,6 +2042,7 @@ function getDefaultState() {
       nextReceiptNo: '44',
       nextSlipNo: '5',
       sarRate: '22.50',
+      defaultReceivedBy: '',
       logoDataUrl: '',
       sigDataUrl: ''
     },
@@ -1682,6 +2163,36 @@ function padReceipt(n) {
   const s = String(parseInt(n, 10) || 1);
   return s.length < 4 ? ('0000' + s).slice(-4) : s;
 }
+function compressImageFile(file, maxW, maxH, mime, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('File read error'));
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image'));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        const scale = Math.min(1, maxW / w, maxH / h);
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL(mime || 'image/jpeg', quality || 0.78));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function getLogoUrl() {
   return (state.settings && state.settings.logoDataUrl) ? state.settings.logoDataUrl : DEFAULT_LOGO_B64;
 }
@@ -1779,6 +2290,9 @@ async function apiCall(action, payload = {}, isMutation = true) {
 
 function mergeServerState(srv) {
   state.settings = Object.assign({}, state.settings, srv.settings || {});
+  if (srv.spreadsheetUrl) state.settings.spreadsheetUrl = srv.spreadsheetUrl;
+  state._syncedLive = true;
+  state._lastSyncedAt = Date.now();
   if (srv.ameers) state.ameers = srv.ameers;
   if (srv.currentAmeer) currentAmeer = srv.currentAmeer;
   state.fundMembers = srv.fundMembers || [];
@@ -1816,7 +2330,7 @@ async function manualSync() {
   if (syncQueue.length > 0) {
     await flushOfflineQueue();
   }
-  const res = await apiCall('getAll', {}, false);
+  const res = await apiCall('getAll', { forceFresh: true }, false);
   if (res && res.ok) {
     toast('✅ ഡാറ്റ സിങ്ക് പൂർത്തിയായി!');
     renderAll();
@@ -2063,7 +2577,51 @@ function selectAuthTab(tab, el) {
   if (tab !== 'PILGRIM') refreshStaffAuthUI(false);
 }
 
+let isLoggingIn = false;
+
+function setLoginBtnBusy(busy, label) {
+  const btn = document.getElementById('staffLoginBtn');
+  if (!btn) return;
+  btn.disabled = busy;
+  btn.style.opacity = busy ? '0.72' : '1';
+  btn.textContent = busy ? (label || '⏳ പരിശോധിക്കുന്നു...') : '🔓 പ്രവേശിക്കുക (Login)';
+}
+
+async function backgroundVerifyAndSync(expectedRole, prevSecret) {
+  if (!cfg.scriptUrl || !navigator.onLine) return;
+  updateSyncBadge('syncing');
+  const res = await apiCall('getAll', {}, false);
+  const srvRole = res && (res.role || (res.state && res.state.role));
+  const srvAmeer = res && (res.currentAmeer || (res.state && res.state.currentAmeer));
+
+  if (!res || !res.ok || srvRole !== expectedRole) {
+    // Only kick out on explicit auth rejection (ignore transient network glitches)
+    const errMsg = (res && res.error) ? String(res.error) : '';
+    const isNetworkErr = !errMsg || /network|failed to fetch|load failed|timeout/i.test(errMsg);
+    if (!isNetworkErr) {
+      if (expectedRole === 'ADMIN') cfg.secretKey = prevSecret;
+      saveCfg();
+      lockApp();
+      if (errMsg.indexOf('Secret Key') !== -1) showSecretKeyInput();
+      showAuthError(errMsg || 'സെർവർ പരിശോധന പരാജയപ്പെട്ടു. വീണ്ടും ലോഗിൻ ചെയ്യുക.');
+      toast('❌ ' + (errMsg || 'ലോഗിൻ അസാധുവാണ്'));
+    } else {
+      updateSyncBadge();
+    }
+    return;
+  }
+
+  if (expectedRole === 'AMEER' && srvAmeer) {
+    currentAmeer = srvAmeer;
+  }
+  applyBranding();
+  renderAll();
+  updateSyncBadge();
+  try { history.pushState({ bakkahLayer: 'app', sec: getHomeSectionForRole() }, ''); } catch (e) {}
+}
+
 async function handleStaffLogin() {
+  if (isLoggingIn) return;
   showAuthError('');
   const pin = document.getElementById('loginPin').value.trim();
   if (!cfg.scriptUrl && DEFAULT_SCRIPT_URL) cfg.scriptUrl = DEFAULT_SCRIPT_URL;
@@ -2075,9 +2633,27 @@ async function handleStaffLogin() {
     if (rlA.locked) { showAuthError(rlA.error); toast(rlA.error); return; }
 
     activeSessionPin = pin;
+
+    // FAST PATH: If this device already has synced Ameer data matching this PIN, open instantly & sync in background!
+    const cachedAmeer = state._syncedLive
+      ? (state.ameers || []).find(a => String(a.status || 'ACTIVE').toUpperCase() === 'ACTIVE' && String(a.pin || '').trim() === pin)
+      : null;
+    if (cachedAmeer && cfg.scriptUrl) {
+      clearLocalRateLimit('ameer', 'login');
+      currentRole = 'AMEER';
+      currentAmeer = { ameerId: cachedAmeer.ameerId, name: cachedAmeer.name, mobile: cachedAmeer.mobile, batchId: cachedAmeer.batchId || 'ALL', batchTitle: cachedAmeer.batchTitle || 'All Batches' };
+      enterApp();
+      backgroundVerifyAndSync('AMEER', cfg.secretKey || '');
+      return;
+    }
+
     if (cfg.scriptUrl && navigator.onLine) {
-      toast('അമീർ PIN പരിശോധിക്കുന്നു...');
+      isLoggingIn = true;
+      setLoginBtnBusy(true, '⏳ അമീർ PIN പരിശോധിക്കുന്നു...');
       const res = await apiCall('getAll', {}, false);
+      isLoggingIn = false;
+      setLoginBtnBusy(false);
+
       const srvRole = res && (res.role || (res.state && res.state.role));
       const srvAmeer = res && (res.currentAmeer || (res.state && res.state.currentAmeer));
       if (!res || !res.ok || srvRole !== 'AMEER') {
@@ -2132,9 +2708,27 @@ async function handleStaffLogin() {
   cfg.secretKey = secret;
   activeSessionPin = pin;
 
+  // FAST PATH (INSTANT UNLOCK): If this device already synced live & Secret Key + PIN match local verified settings,
+  // enter immediately (< 100ms) and refresh/verify live data silently in the background!
+  const cachedKey = String(state.settings.secretKey || '').trim();
+  const cachedAdminPin = String(state.settings.adminPin || '').trim();
+  if (cfg.scriptUrl && state._syncedLive && cachedKey && cachedAdminPin && secret === cachedKey && pin === cachedAdminPin) {
+    clearLocalRateLimit('staff', 'login');
+    saveCfg();
+    currentRole = 'ADMIN';
+    currentAmeer = null;
+    enterApp();
+    backgroundVerifyAndSync('ADMIN', prevSecret);
+    return;
+  }
+
   if (cfg.scriptUrl && navigator.onLine) {
-    toast('പരിശോധിക്കുന്നു...');
+    isLoggingIn = true;
+    setLoginBtnBusy(true, '⏳ ലോഗിൻ ചെയ്യുന്നു...');
     const res = await apiCall('getAll', {}, false);
+    isLoggingIn = false;
+    setLoginBtnBusy(false);
+
     const srvRole = res && (res.role || (res.state && res.state.role));
     if (!res || !res.ok || srvRole !== 'ADMIN') {
       activeSessionPin = '';
@@ -2244,9 +2838,12 @@ function lockApp() {
   currentRole = null;
   currentAmeer = null;
   clearSensitiveDomAndMemory();
-  closeModal('formModal');
-  closeModal('detailModal');
-  closeModal('receiptModal');
+  closeModal('confirmModal', true);
+  closeModal('sigModal', true);
+  closeModal('receiptEditModal', true);
+  closeModal('formModal', true);
+  closeModal('detailModal', true);
+  closeModal('receiptModal', true);
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('authScreen').style.display = 'flex';
   refreshStaffAuthUI(false);
@@ -2303,9 +2900,12 @@ function logoutApp(forceFullWipe = false) {
   currentRole = null;
   currentAmeer = null;
   clearSensitiveDomAndMemory();
-  closeModal('formModal');
-  closeModal('detailModal');
-  closeModal('receiptModal');
+  closeModal('confirmModal', true);
+  closeModal('sigModal', true);
+  closeModal('receiptEditModal', true);
+  closeModal('formModal', true);
+  closeModal('detailModal', true);
+  closeModal('receiptModal', true);
   if (document.getElementById('loginSecret')) document.getElementById('loginSecret').value = '';
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('authScreen').style.display = 'flex';
@@ -2366,6 +2966,7 @@ function switchSection(secId) {
     return;
   }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  _currentSectionId = secId;
   const target = document.getElementById('sec-' + secId);
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === secId));
@@ -2460,10 +3061,10 @@ function renderDashboard() {
 }
 
 /* ==================== 2. UMRAH FUND MODULE ==================== */
-function setFundFilter(f, btn) {
-  state.fundFilter = f;
-  document.querySelectorAll('#sec-fund .pill').forEach(p => p.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+function setFundFilter(f) {
+  state.fundFilter = f || 'ALL';
+  const sel = document.getElementById('fundFilterSelect');
+  if (sel && sel.value !== state.fundFilter) sel.value = state.fundFilter;
   renderFundSection();
 }
 
@@ -2502,6 +3103,16 @@ function renderFundSection() {
       <div class="kpi-sub">Closed: ${closed.length} • Package: ${trans.length}</div>
     </div>
   `;
+
+  // Keep filter dropdown labels updated with live member counts
+  const fSel = document.getElementById('fundFilterSelect');
+  if (fSel && fSel.options.length >= 4) {
+    fSel.options[0].textContent = `എല്ലാം (${all.length})`;
+    fSel.options[1].textContent = `✅ Active (${active.length})`;
+    fSel.options[2].textContent = `🔒 Closed (${closed.length})`;
+    fSel.options[3].textContent = `✈️ Package (${trans.length})`;
+    fSel.value = state.fundFilter || 'ALL';
+  }
 
   const q = (document.getElementById('fundSearch')?.value || '').trim().toLowerCase();
   const list = all.filter(m => {
@@ -2636,6 +3247,10 @@ function openFundMemberModal(accNo) {
           </select>
         </div>
       </div>
+      <div class="form-group">
+        <label class="form-label">✍️ കൈപ്പറ്റിയ ആൾ (Received By — ഓപ്ഷണൽ)</label>
+        <input id="fmReceivedBy" class="form-control" value="${esc(state.settings.defaultReceivedBy || '')}" placeholder="തുക കൈപ്പറ്റിയ ആളുടെ പേര്" />
+      </div>
     ` : ''}
     <div class="form-group">
       <label class="form-label">കുറിപ്പ് (Notes)</label>
@@ -2661,7 +3276,8 @@ async function submitFundMember(isEdit) {
     openedDate: document.getElementById('fmDate').value || todayISO(),
     notes: document.getElementById('fmNotes').value.trim(),
     initialAmount: !isEdit ? (Number(document.getElementById('fmInitAmt').value) || 0) : 0,
-    initialMode: !isEdit ? document.getElementById('fmInitMode').value : 'CASH'
+    initialMode: !isEdit ? document.getElementById('fmInitMode').value : 'CASH',
+    receivedBy: !isEdit ? (document.getElementById('fmReceivedBy')?.value.trim() || '') : ''
   };
 
   // Update locally immediately
@@ -2680,20 +3296,20 @@ async function submitFundMember(isEdit) {
 
   let localReceipt = null;
   if (!isEdit && payload.initialAmount > 0) {
-    localReceipt = addFundTxLocally(m, payload.openedDate, payload.initialAmount, payload.initialMode, 'Opening Installment');
+    localReceipt = addFundTxLocally(m, payload.openedDate, payload.initialAmount, payload.initialMode, 'Opening Installment', payload.receivedBy);
   }
   saveLocalState();
-  closeModal('formModal');
+  closeModal('formModal', Boolean(localReceipt));
   renderAll();
-
-  const res = await apiCall('saveFundMember', payload, true);
-  if (res && res.receipt) localReceipt = res.receipt;
-  renderAll();
-  toast('✅ ഉംറ ഫണ്ട് അംഗം സേവ് ചെയ്തു');
-  if (localReceipt) showReceiptModal(localReceipt);
+  toast(localReceipt ? '✅ അംഗത്തെ ചേർത്തു! ഫണ്ട് സ്ലിപ്പ് തയ്യാർ.' : '✅ ഉംറ ഫണ്ട് അംഗം സേവ് ചെയ്തു');
+  if (localReceipt) {
+    openReceiptInstantlyAndSync(localReceipt, 'saveFundMember', payload, 'UMRAH_FUND');
+  } else {
+    apiCall('saveFundMember', payload, true).then(() => renderAll());
+  }
 }
 
-function addFundTxLocally(member, date, amount, mode, note) {
+function addFundTxLocally(member, date, amount, mode, note, receivedBy) {
   const prevTotal = Number(member.totalAmount) || 0;
   const slipSeq = parseInt(state.settings.nextSlipNo || '1', 10) || 1;
   const sNo = 'UF-' + padReceipt(slipSeq);
@@ -2713,6 +3329,7 @@ function addFundTxLocally(member, date, amount, mode, note) {
     mode: String(mode).toUpperCase(),
     runningTotal: newTotal,
     note: note || '',
+    receivedBy: receivedBy !== undefined ? String(receivedBy || '').trim() : String(state.settings.defaultReceivedBy || '').trim(),
     previousTotal: prevTotal,
     totalAmount: newTotal,
     cashTotal: member.cashTotal,
@@ -2775,9 +3392,13 @@ function openFundPaymentModal(accNo, allowSelect) {
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">കുറിപ്പ് (Note - ഓപ്ഷണൽ)</label>
-        <input id="fpNote" class="form-control" placeholder="ഉദാ: December Installment" />
+        <label class="form-label">✍️ കൈപ്പറ്റിയ ആൾ (Received By)</label>
+        <input id="fpReceivedBy" class="form-control" value="${esc(state.settings.defaultReceivedBy || '')}" placeholder="തുക കൈപ്പറ്റിയ ആളുടെ പേര്" />
       </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">കുറിപ്പ് (Note - ഓപ്ഷണൽ)</label>
+      <input id="fpNote" class="form-control" placeholder="ഉദാ: December Installment" />
     </div>
     <button class="btn btn-primary btn-block" onclick="submitFundPayment()">✅ പണം രേഖപ്പെടുത്തി ഫണ്ട് സ്ലിപ്പ് എടുക്കുക</button>
   `;
@@ -2800,21 +3421,18 @@ async function submitFundPayment() {
   const date = document.getElementById('fpDate').value || todayISO();
   const mode = document.getElementById('fpMode').value;
   const note = document.getElementById('fpNote').value.trim();
+  const receivedBy = (document.getElementById('fpReceivedBy')?.value || '').trim();
 
   if (amount <= 0) { toast('കൃത്യമായ തുക നൽകുക'); return; }
   const member = state.fundMembers.find(m => String(m.accountNo) === String(accNo));
   if (!member) return;
 
-  let receipt = addFundTxLocally(member, date, amount, mode, note);
+  const receipt = addFundTxLocally(member, date, amount, mode, note, receivedBy);
   saveLocalState();
-  closeModal('formModal');
-  renderAll();
-
-  const res = await apiCall('addFundPayment', { accountNo: accNo, date, amount, mode, note, receiptNo: receipt.receiptNo }, true);
-  if (res && res.receipt) receipt = res.receipt;
+  closeModal('formModal', true);
   renderAll();
   toast('✅ തുക ചേർത്തു! ഉംറ ഫണ്ട് സ്ലിപ്പ് തയ്യാർ.');
-  showReceiptModal(receipt);
+  openReceiptInstantlyAndSync(receipt, 'addFundPayment', { accountNo: accNo, date, amount, mode, note, receivedBy, receiptNo: receipt.receiptNo }, 'UMRAH_FUND');
 }
 
 function openFundLedgerModal(accNo) {
@@ -2870,6 +3488,7 @@ function openSlipForFundTx(txId) {
   const runTot = Number(tx.runningTotal) || Number(tx.amount) || 0;
   showReceiptModal({
     type: 'UMRAH_FUND',
+    txId: tx.txId || '',
     receiptNo: tx.receiptNo,
     date: tx.date,
     accountNo: tx.accountNo,
@@ -2884,19 +3503,28 @@ function openSlipForFundTx(txId) {
     status: m.status || 'ACTIVE',
     place: m.place || '',
     mobile: m.mobile || '',
-    note: tx.note || ''
+    note: tx.note || '',
+    receivedBy: tx.receivedBy || ''
   });
 }
 
 async function deleteFundTx(txId, accNo) {
-  if (!confirm('ഈ പണമടവ് എൻട്രി ഡിലീറ്റ് ചെയ്യണോ?')) return;
+  const tx = state.fundTransactions.find(t => String(t.txId) === String(txId));
+  const ok = await showDeleteConfirm({
+    title: '⚠️ ഫണ്ട് തവണ ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: tx
+      ? `<strong>A/C #${esc(accNo)} — ${esc(tx.memberName || '')}</strong><br/>തീയതി: ${fmtDisplayDate(tx.date)} • Slip: ${esc(tx.receiptNo)}<br/>തുക: <strong style="color:#dc2626;">${money(tx.amount)}</strong> (${esc(tx.mode)})`
+      : 'തിരഞ്ഞെടുത്ത പണമടവ് എൻട്രി',
+    warnText: '⚠️ ഈ തവണ ഡിലീറ്റ് ചെയ്താൽ അംഗത്തിന്റെ ആകെ ബാലൻസിൽ നിന്ന് ഈ തുക കുറയും.'
+  });
+  if (!ok) return;
   state.fundTransactions = state.fundTransactions.filter(t => String(t.txId) !== String(txId));
   recalcLocalFundMember(accNo);
   saveLocalState();
   await apiCall('deleteFundPayment', { txId }, true);
   renderAll();
   openFundLedgerModal(accNo);
-  toast('എൻട്രി ഡിലീറ്റ് ചെയ്തു');
+  toast('🗑️ പണമടവ് എൻട്രി ഡിലീറ്റ് ചെയ്തു');
 }
 
 function recalcLocalFundMember(accNo) {
@@ -2937,13 +3565,23 @@ async function toggleCloseFund(accNo, reopen) {
 }
 
 async function deleteFundMember(accNo) {
-  if (!confirm(`അക്കൗണ്ട് #${accNo} പൂർണ്ണമായും ഡിലീറ്റ് ചെയ്യണോ?`)) return;
-  state.fundMembers = state.fundMembers.filter(m => String(m.accountNo) !== String(accNo));
+  const m = state.fundMembers.find(x => String(x.accountNo) === String(accNo));
+  const txCount = state.fundTransactions.filter(t => String(t.accountNo) === String(accNo)).length;
+  const ok = await showDeleteConfirm({
+    title: '⚠️ ഉംറ ഫണ്ട് അംഗത്തെ ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: m
+      ? `<strong>#${esc(m.accountNo)} — ${esc(m.name)}</strong><br/>സ്ഥലം: ${esc(m.place || '-')} • മൊബൈൽ: ${esc(m.mobile || '-')}<br/>ആകെ ഫണ്ട്: <strong style="color:#dc2626;">${money(m.totalAmount)}</strong> (${txCount} ഇടപാടുകൾ)`
+      : `<strong>അക്കൗണ്ട് #${esc(accNo)}</strong>`,
+    warnText: '⚠️ മുന്നറിയിപ്പ്: ഈ അംഗത്തിന്റെ മുഴുവൻ ഫണ്ട് വിവരങ്ങളും അടച്ച തവണകളും സ്ഥിരമായി ഡിലീറ്റ് ആകും! തിരിച്ചെടുക്കാൻ കഴിയില്ല.',
+    okLabel: '🗑️ സ്ഥിരമായി ഡിലീറ്റ് ചെയ്യുക'
+  });
+  if (!ok) return;
+  state.fundMembers = state.fundMembers.filter(x => String(x.accountNo) !== String(accNo));
   state.fundTransactions = state.fundTransactions.filter(t => String(t.accountNo) !== String(accNo));
   saveLocalState();
   renderAll();
   await apiCall('deleteFundMember', { accountNo: accNo }, true);
-  toast('അംഗത്തെ ഡിലീറ്റ് ചെയ്തു');
+  toast('🗑️ അംഗത്തെ സ്ഥിരമായി ഡിലീറ്റ് ചെയ്തു');
 }
 
 /* ---- AUTO-CLOSE FUND & TRANSFER TO PACKAGE ---- */
@@ -3015,16 +3653,15 @@ async function submitTransferFundToPackage(accNo) {
 
   const receipt = executeLocalFundTransfer(accNo, batchId, { packageFee, date, passportNo, passportExpiry, medicalNotes });
   saveLocalState();
-  closeModal('formModal');
-  renderAll();
-
-  const res = await apiCall('transferFundToPackage', {
-    accountNo: accNo, batchId, packageFee, date, passportNo, passportExpiry, medicalNotes
-  }, true);
+  closeModal('formModal', Boolean(receipt));
   renderAll();
   toast('🎉 ഉംറ ഫണ്ട് ക്ലോസ് ചെയ്ത് പാക്കേജിലേക്ക് തനിയെ മാറ്റി!');
-  if (res && res.receipt) showReceiptModal(Object.assign({}, res.receipt, { type: 'PACKAGE' }));
-  else if (receipt) showReceiptModal(receipt);
+  const trPayload = { accountNo: accNo, batchId, packageFee, date, passportNo, passportExpiry, medicalNotes };
+  if (receipt) {
+    openReceiptInstantlyAndSync(receipt, 'transferFundToPackage', trPayload, 'PACKAGE');
+  } else {
+    apiCall('transferFundToPackage', trPayload, true).then(() => renderAll());
+  }
 }
 
 function executeLocalFundTransfer(accNo, batchId, extra = {}) {
@@ -3062,7 +3699,8 @@ function executeLocalFundTransfer(accNo, batchId, extra = {}) {
     balance: fee - amt,
     linkedFundAcc: accNo,
     agentId: extra.agentId || '',
-    portalPin: extra.portalPin || m.portalPin || genRandomPin()
+    portalPin: extra.portalPin || m.portalPin || genRandomPin(),
+    photoDataUrl: extra.photoDataUrl || ''
   };
   state.pilgrims.push(pilgrim);
 
@@ -3082,6 +3720,7 @@ function executeLocalFundTransfer(accNo, batchId, extra = {}) {
       mode: 'UMRAH FUND TRANSFER',
       towards: `${b.title} (UMRAH FUND A/C ${accNo})`,
       note: `Auto-closed Fund A/C ${accNo}`,
+      receivedBy: extra.receivedBy || state.settings.defaultReceivedBy || '',
       type: 'PACKAGE',
       mobile: pilgrim.mobile,
       totalPaid: amt,
@@ -3230,7 +3869,13 @@ async function submitBatch(batchId) {
 }
 
 async function deleteBatch(batchId) {
-  if (!confirm('ഈ ബാച്ച് ഡിലീറ്റ് ചെയ്യണോ?')) return;
+  const b = state.batches.find(x => x.batchId === batchId);
+  const pCnt = state.pilgrims.filter(p => p.batchId === batchId).length;
+  const ok = await showDeleteConfirm({
+    title: '⚠️ ബാച്ച് ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: b ? `<strong>${esc(b.title)}</strong><br/>ചേർന്ന തീർത്ഥാടകർ: ${pCnt}` : 'തിരഞ്ഞെടുത്ത ബാച്ച്'
+  });
+  if (!ok) return;
   state.batches = state.batches.filter(b => b.batchId !== batchId);
   saveLocalState();
   renderAll();
@@ -3289,6 +3934,12 @@ async function addItineraryItem(batchId) {
 }
 
 async function deleteItineraryItem(itemId, batchId) {
+  const it = state.itinerary.find(i => i.itemId === itemId);
+  const ok = await showDeleteConfirm({
+    title: '⚠️ ഷെഡ്യൂൾ ഇനം ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: it ? `<strong>Day ${esc(it.dayNo)}: ${esc(it.title)}</strong>` : 'തിരഞ്ഞെടുത്ത ഷെഡ്യൂൾ'
+  });
+  if (!ok) return;
   state.itinerary = state.itinerary.filter(i => i.itemId !== itemId);
   saveLocalState();
   openBatchItineraryModal(batchId);
@@ -3345,7 +3996,9 @@ function renderPilgrimsSection() {
     const bal = Number(p.balance) || 0;
     return `<div class="member-card">
       <div class="member-head">
-        <div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          ${p.photoDataUrl ? `<img src="${p.photoDataUrl}" alt="${esc(p.name)}" class="pilgrim-avatar-sm" />` : ''}
+          <div>
           <div style="font-size:15px;font-weight:800;">
             ${esc(p.name)}
             ${p.linkedFundAcc ? `<span class="badge badge-blue">Fund #${esc(p.linkedFundAcc)} Transferred</span>` : ''}
@@ -3360,6 +4013,7 @@ function renderPilgrimsSection() {
             ${p.makkahRoom ? `<span class="badge badge-blue">🕋 Room ${esc(p.makkahRoom)}</span>` : ''}
             ${p.madinahRoom ? `<span class="badge badge-blue">🌴 Room ${esc(p.madinahRoom)}</span>` : ''}
             ${p.busNo ? `<span class="badge badge-gray">🚌 ${esc(p.busNo)}</span>` : ''}
+          </div>
           </div>
         </div>
       </div>
@@ -3387,13 +4041,58 @@ function renderPilgrimsSection() {
   }).join('');
 }
 
+let tempPilgrimPhoto = '';
+
+async function handlePilgrimPhotoUpload(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    toast('ഫോട്ടോ പ്രോസസ്സ് ചെയ്യുന്നു...');
+    tempPilgrimPhoto = await compressImageFile(file, 220, 260, 'image/jpeg', 0.74);
+    const prev = document.getElementById('plPhotoPreview');
+    if (prev) prev.innerHTML = `<img src="${tempPilgrimPhoto}" alt="Pilgrim Photo" />`;
+    const clr = document.getElementById('plPhotoClearBtn');
+    if (clr) clr.style.display = 'inline-flex';
+    toast('✅ ഫോട്ടോ ചേർത്തു — സേവ് ചെയ്യുമ്പോൾ ഐഡി കാർഡിൽ വരും');
+  } catch (err) {
+    toast('❌ ഫോട്ടോ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല');
+  }
+}
+
+function clearPilgrimPhoto() {
+  tempPilgrimPhoto = '';
+  const prev = document.getElementById('plPhotoPreview');
+  if (prev) prev.innerHTML = '👤';
+  const clr = document.getElementById('plPhotoClearBtn');
+  if (clr) clr.style.display = 'none';
+  const inp = document.getElementById('plPhotoInput');
+  if (inp) inp.value = '';
+}
+
 function openPilgrimModal(pilgrimId) {
   const p = pilgrimId ? state.pilgrims.find(x => x.pilgrimId === pilgrimId) : null;
   if (!state.batches.length) { toast('ആദ്യം ഒരു ബാച്ച് ഉണ്ടാക്കുക'); return; }
   const activeFunds = state.fundMembers.filter(m => String(m.status).toUpperCase() === 'ACTIVE');
+  tempPilgrimPhoto = (p && p.photoDataUrl) ? p.photoDataUrl : '';
 
   document.getElementById('formModalTitle').textContent = p ? 'തീർത്ഥാടക വിവരങ്ങൾ തിരുത്തുക' : '+ തീർത്ഥാടക രജിസ്‌ട്രേഷൻ';
   document.getElementById('formModalBody').innerHTML = `
+    <div class="pilgrim-photo-box">
+      <div id="plPhotoPreview" class="pilgrim-photo-preview">
+        ${tempPilgrimPhoto ? `<img src="${tempPilgrimPhoto}" alt="Photo" />` : '👤'}
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">📸 തീർത്ഥാടകന്റെ ഫോട്ടോ (ID Card Photo)</div>
+        <div class="action-row" style="margin:0;">
+          <label class="btn btn-soft btn-xs" style="cursor:pointer;margin:0;">
+            📷 ഫോട്ടോ തിരഞ്ഞെടുക്കുക
+            <input id="plPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handlePilgrimPhotoUpload(this)" />
+          </label>
+          <button id="plPhotoClearBtn" type="button" class="btn btn-outline btn-xs" style="color:var(--danger);display:${tempPilgrimPhoto?'inline-flex':'none'};" onclick="clearPilgrimPhoto()">🗑️ നീക്കുക</button>
+        </div>
+        <small style="color:var(--muted);font-size:11px;display:block;margin-top:3px;">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്താൽ ഡിജിറ്റൽ ID കാർഡിൽ തനിയെ തെളിയും.</small>
+      </div>
+    </div>
     ${!p && activeFunds.length ? `
       <div class="helper-banner">
         <label class="form-label" style="color:#065f46;">🔗 ഉംറ ഫണ്ട് അംഗമാണോ? (തിരഞ്ഞെടുത്താൽ ഫണ്ട് തനിയെ ക്ലോസ് ആയി പണം പാക്കേജിൽ ചേരും!)</label>
@@ -3475,9 +4174,15 @@ function openPilgrimModal(pilgrimId) {
       </div>
     </div>
     ${!p ? `
-      <div id="plInitPayWrap" class="grid-2" style="background:#f0fdf4;padding:10px;border-radius:10px;margin-bottom:11px;">
-        <div class="form-group" style="margin:0;"><label class="form-label">അഡ്വാൻസ് തുക (Booking Advance ₹)</label><input id="plInitPay" type="number" class="form-control" placeholder="0" /></div>
-        <div class="form-group" style="margin:0;"><label class="form-label">Mode</label><select id="plInitMode" class="form-control"><option>CASH</option><option>BANK</option><option>UPI</option></select></div>
+      <div id="plInitPayWrap" style="background:#f0fdf4;padding:10px;border-radius:10px;margin-bottom:11px;">
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">അഡ്വാൻസ് തുക (Booking Advance ₹)</label><input id="plInitPay" type="number" class="form-control" placeholder="0" /></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Mode</label><select id="plInitMode" class="form-control"><option>CASH</option><option>BANK</option><option>UPI</option></select></div>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">✍️ കൈപ്പറ്റിയ ആൾ (Received By)</label>
+          <input id="plReceivedBy" class="form-control" value="${esc(state.settings.defaultReceivedBy || '')}" placeholder="തുക കൈപ്പറ്റിയ ആളുടെ പേര്" />
+        </div>
       </div>
     ` : ''}
     <button class="btn btn-primary btn-block" onclick="submitPilgrim('${esc(pilgrimId||'')}')">💾 തീർത്ഥാടകനെ സേവ് ചെയ്യുക</button>
@@ -3488,7 +4193,7 @@ function openPilgrimModal(pilgrimId) {
 function autofillFromFund() {
   const acc = document.getElementById('plFundLink')?.value;
   const initWrap = document.getElementById('plInitPayWrap');
-  if (!acc) { if (initWrap) initWrap.style.display = 'grid'; return; }
+  if (!acc) { if (initWrap) initWrap.style.display = 'block'; return; }
   const m = state.fundMembers.find(x => String(x.accountNo) === String(acc));
   if (m) {
     document.getElementById('plName').value = m.name;
@@ -3534,6 +4239,8 @@ async function submitPilgrim(pilgrimId) {
     agentId: document.getElementById('plAgent').value,
     docUrl: document.getElementById('plDoc').value.trim(),
     portalPin: (document.getElementById('plPin')?.value || '').trim() || genRandomPin(),
+    photoDataUrl: tempPilgrimPhoto || '',
+    receivedBy: !pilgrimId ? (document.getElementById('plReceivedBy')?.value.trim() || '') : '',
     packageFee: Number(document.getElementById('plFee').value) || 0,
     linkedFundAcc,
     initialPayment: !pilgrimId && !linkedFundAcc ? (Number(document.getElementById('plInitPay')?.value) || 0) : 0,
@@ -3555,33 +4262,41 @@ async function submitPilgrim(pilgrimId) {
       const newP = Object.assign({}, payload, { pilgrimId: pid, fundTransferred: 0, paidAmount: 0, balance: payload.packageFee });
       state.pilgrims.push(newP);
       if (payload.initialPayment > 0) {
-        receipt = addPackagePayLocally(newP, todayISO(), payload.initialPayment, payload.initialMode, newP.batchTitle, 'Advance');
+        receipt = addPackagePayLocally(newP, todayISO(), payload.initialPayment, payload.initialMode, newP.batchTitle, 'Advance', payload.receivedBy);
       }
     }
     toast('✅ തീർത്ഥാടക വിവരങ്ങൾ സേവ് ചെയ്തു');
   }
 
   saveLocalState();
-  closeModal('formModal');
+  closeModal('formModal', Boolean(receipt));
   renderAll();
-
-  const res = await apiCall('savePilgrim', payload, true);
-  if (res && res.receipt) receipt = Object.assign({}, res.receipt, { type: 'PACKAGE' });
-  renderAll();
-  if (receipt) showReceiptModal(receipt);
+  if (receipt) {
+    openReceiptInstantlyAndSync(receipt, 'savePilgrim', payload, 'PACKAGE');
+  } else {
+    apiCall('savePilgrim', payload, true).then(() => renderAll());
+  }
 }
 
 async function deletePilgrim(pid) {
-  if (!confirm('ഈ തീർത്ഥാടകനെ ഡിലീറ്റ് ചെയ്യണോ?')) return;
-  state.pilgrims = state.pilgrims.filter(p => p.pilgrimId !== pid);
+  const p = state.pilgrims.find(x => x.pilgrimId === pid);
+  const ok = await showDeleteConfirm({
+    title: '⚠️ തീർത്ഥാടകനെ ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: p
+      ? `<strong>${esc(p.name)}</strong><br/>ബാച്ച്: ${esc(p.batchTitle || '-')}<br/>അടച്ച തുക: <strong style="color:#dc2626;">${money(p.paidAmount)}</strong>`
+      : 'തിരഞ്ഞെടുത്ത തീർത്ഥാടകൻ',
+    warnText: '⚠️ ഈ തീർത്ഥാടകന്റെ മുഴുവൻ വിവരങ്ങളും പാക്കേജ് റസിപ്റ്റുകളും സ്ഥിരമായി ഡിലീറ്റ് ആകും!'
+  });
+  if (!ok) return;
+  state.pilgrims = state.pilgrims.filter(x => x.pilgrimId !== pid);
   state.packagePayments = state.packagePayments.filter(pay => pay.pilgrimId !== pid);
   saveLocalState();
   renderAll();
   await apiCall('deletePilgrim', { pilgrimId: pid }, true);
-  toast('തീർത്ഥാടകനെ ഡിലീറ്റ് ചെയ്തു');
+  toast('🗑️ തീർത്ഥാടകനെ ഡിലീറ്റ് ചെയ്തു');
 }
 
-function addPackagePayLocally(pilgrim, date, amount, mode, towards, note) {
+function addPackagePayLocally(pilgrim, date, amount, mode, towards, note, receivedBy) {
   const rNo = padReceipt(state.settings.nextReceiptNo || 44);
   state.settings.nextReceiptNo = String((parseInt(state.settings.nextReceiptNo || 44, 10) || 44) + 1);
   pilgrim.paidAmount = (Number(pilgrim.paidAmount) || 0) + amount;
@@ -3598,6 +4313,7 @@ function addPackagePayLocally(pilgrim, date, amount, mode, towards, note) {
     mode: String(mode).toUpperCase(),
     towards: towards || pilgrim.batchTitle,
     note: note || '',
+    receivedBy: receivedBy !== undefined ? String(receivedBy || '').trim() : String(state.settings.defaultReceivedBy || '').trim(),
     type: 'PACKAGE',
     mobile: pilgrim.mobile,
     totalPaid: pilgrim.paidAmount,
@@ -3607,15 +4323,74 @@ function addPackagePayLocally(pilgrim, date, amount, mode, towards, note) {
   return pay;
 }
 
-function openPackagePayModal(pid) {
-  const p = state.pilgrims.find(x => x.pilgrimId === pid);
-  if (!p) return;
-  document.getElementById('formModalTitle').textContent = '💰 പാക്കേജ് പണമടവ്';
-  document.getElementById('formModalBody').innerHTML = `
-    <div class="helper-banner">
+function openQuickPackagePayModal() {
+  if (!state.pilgrims.length) {
+    toast('ആദ്യം ഒരു തീർത്ഥാടകനെ രജിസ്റ്റർ ചെയ്യുക!');
+    return;
+  }
+  openPackagePayModal(state.pilgrims[0].pilgrimId, true);
+}
+
+function filterQuickPkgPilgrims() {
+  const bId = document.getElementById('ppBatchSel')?.value || 'ALL';
+  const list = state.pilgrims.filter(x => bId === 'ALL' || x.batchId === bId);
+  const sel = document.getElementById('ppPilgrimSelect');
+  if (!sel) return;
+  sel.innerHTML = list.length
+    ? list.map(x => `<option value="${esc(x.pilgrimId)}">${esc(x.name)} — ${esc(x.batchTitle)} (ബാക്കി: ${money(x.balance)})</option>`).join('')
+    : '<option value="">ഈ ബാച്ചിൽ തീർത്ഥാടകർ ഇല്ല</option>';
+  updatePpPreview();
+}
+
+function updatePpPreview() {
+  const pid = document.getElementById('ppPilgrimSelect')?.value;
+  const p = state.pilgrims.find(x => String(x.pilgrimId) === String(pid));
+  const box = document.getElementById('ppPilgrimInfoBox');
+  if (!p) {
+    if (box) box.innerHTML = '<div class="warn-banner" style="margin:0;">തീർത്ഥാടകനെ തിരഞ്ഞെടുക്കുക</div>';
+    return;
+  }
+  if (box) {
+    box.innerHTML = `<div class="helper-banner" style="margin:0;">
       <strong>${esc(p.name)}</strong> (${esc(p.batchTitle)})<br/>
-      ഫീസ്: ${money(p.packageFee)} • അടച്ചത്: ${money(p.paidAmount)} • ബാക്കി: <strong>${money(p.balance)}</strong>
-    </div>
+      ഫീസ്: ${money(p.packageFee)} • അടച്ചത്: ${money(p.paidAmount)} • ബാക്കി: <strong style="color:${Number(p.balance)>0?'#dc2626':'#065f46'};">${money(p.balance)}</strong>
+    </div>`;
+  }
+  const amtEl = document.getElementById('ppAmt');
+  if (amtEl) amtEl.value = Math.max(0, Number(p.balance) || 0);
+  const towEl = document.getElementById('ppTowards');
+  if (towEl) towEl.value = p.batchTitle || '';
+}
+
+function openPackagePayModal(pid, allowSelect = false) {
+  const p = state.pilgrims.find(x => x.pilgrimId === pid) || state.pilgrims[0];
+  if (!p) { toast('തീർത്ഥാടകരെ കണ്ടെത്തിയില്ല'); return; }
+  document.getElementById('formModalTitle').textContent = '💳 പാക്കേജ് പണമടവ് (Package Payment)';
+  document.getElementById('formModalBody').innerHTML = `
+    ${allowSelect ? `
+      ${state.batches.length > 1 ? `
+        <div class="form-group">
+          <label class="form-label">ബാച്ച് ഫിൽട്ടർ (Batch)</label>
+          <select id="ppBatchSel" class="form-control" onchange="filterQuickPkgPilgrims()">
+            <option value="ALL">എല്ലാ ബാച്ചുകളും (${state.pilgrims.length})</option>
+            ${state.batches.map(b => `<option value="${esc(b.batchId)}">${esc(b.title)}</option>`).join('')}
+          </select>
+        </div>
+      ` : ''}
+      <div class="form-group">
+        <label class="form-label">തീർത്ഥാടകനെ തിരഞ്ഞെടുക്കുക *</label>
+        <select id="ppPilgrimSelect" class="form-control" onchange="updatePpPreview()">
+          ${state.pilgrims.map(x => `<option value="${esc(x.pilgrimId)}" ${x.pilgrimId===p.pilgrimId?'selected':''}>${esc(x.name)} — ${esc(x.batchTitle)} (ബാക്കി: ${money(x.balance)})</option>`).join('')}
+        </select>
+      </div>
+      <div id="ppPilgrimInfoBox" style="margin-bottom:11px;"></div>
+    ` : `
+      <input type="hidden" id="ppPilgrimSelect" value="${esc(p.pilgrimId)}" />
+      <div class="helper-banner">
+        <strong>${esc(p.name)}</strong> (${esc(p.batchTitle)})<br/>
+        ഫീസ്: ${money(p.packageFee)} • അടച്ചത്: ${money(p.paidAmount)} • ബാക്കി: <strong>${money(p.balance)}</strong>
+      </div>
+    `}
     <div class="grid-2">
       <div class="form-group"><label class="form-label">തീയതി</label><input id="ppDate" type="date" class="form-control" value="${todayISO()}" /></div>
       <div class="form-group"><label class="form-label">തുക (Amount ₹) *</label><input id="ppAmt" type="number" class="form-control" value="${Math.max(0, Number(p.balance)||0)}" /></div>
@@ -3628,30 +4403,37 @@ function openPackagePayModal(pid) {
         <input id="ppTowards" class="form-control" value="${esc(p.batchTitle)}" />
       </div>
     </div>
-    <div class="form-group"><label class="form-label">കുറിപ്പ് (Note)</label><input id="ppNote" class="form-control" /></div>
-    <button class="btn btn-primary btn-block" onclick="submitPackagePayment('${esc(pid)}')">✅ സേവ് ചെയ്ത് റസിപ്റ്റ് എടുക്കുക</button>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">✍️ കൈപ്പറ്റിയ ആൾ (Received By)</label>
+        <input id="ppReceivedBy" class="form-control" value="${esc(state.settings.defaultReceivedBy || '')}" placeholder="തുക കൈപ്പറ്റിയ ആളുടെ പേര്" />
+      </div>
+      <div class="form-group"><label class="form-label">കുറിപ്പ് (Note)</label><input id="ppNote" class="form-control" placeholder="ഓപ്ഷണൽ" /></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="submitPackagePayment('${allowSelect ? '' : esc(p.pilgrimId)}')">✅ സേവ് ചെയ്ത് റസിപ്റ്റ് എടുക്കുക</button>
   `;
   openModal('formModal');
+  if (allowSelect) updatePpPreview();
 }
 
-async function submitPackagePayment(pid) {
+async function submitPackagePayment(fixedPid) {
+  const pid = fixedPid || (document.getElementById('ppPilgrimSelect')?.value || '');
   const p = state.pilgrims.find(x => x.pilgrimId === pid);
-  if (!p) return;
+  if (!p) { toast('തീർത്ഥാടകനെ തിരഞ്ഞെടുക്കുക'); return; }
   const amount = Number(document.getElementById('ppAmt').value) || 0;
   if (amount <= 0) { toast('തുക നൽകുക'); return; }
   const date = document.getElementById('ppDate').value || todayISO();
   const mode = document.getElementById('ppMode').value;
   const towards = document.getElementById('ppTowards').value.trim() || p.batchTitle;
   const note = document.getElementById('ppNote').value.trim();
+  const receivedBy = (document.getElementById('ppReceivedBy')?.value || '').trim();
 
-  let receipt = addPackagePayLocally(p, date, amount, mode, towards, note);
+  const receipt = addPackagePayLocally(p, date, amount, mode, towards, note, receivedBy);
   saveLocalState();
-  closeModal('formModal');
+  closeModal('formModal', true);
   renderAll();
-  const res = await apiCall('addPackagePayment', { pilgrimId: pid, date, amount, mode, towards, note, receiptNo: receipt.receiptNo }, true);
-  if (res && res.receipt) receipt = Object.assign({}, res.receipt, { type: 'PACKAGE' });
-  renderAll();
-  showReceiptModal(receipt);
+  toast('✅ പാക്കേജ് പണമടവ് രേഖപ്പെടുത്തി! റസിപ്റ്റ് തയ്യാർ.');
+  openReceiptInstantlyAndSync(receipt, 'addPackagePayment', { pilgrimId: pid, date, amount, mode, towards, note, receivedBy, receiptNo: receipt.receiptNo }, 'PACKAGE');
 }
 
 function openPilgrimPaymentsModal(pid) {
@@ -3690,7 +4472,12 @@ function openSlipForPackagePay(payId) {
 }
 
 async function deletePackagePay(payId, pid) {
-  if (!confirm('ഈ റസിപ്റ്റ് ഡിലീറ്റ് ചെയ്യണോ?')) return;
+  const pay = state.packagePayments.find(x => x.payId === payId);
+  const ok = await showDeleteConfirm({
+    title: '⚠️ പാക്കേജ് റസിപ്റ്റ് ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: pay ? `<strong>Receipt #${esc(pay.receiptNo)}</strong> • ${esc(pay.pilgrimName)}<br/>തീയതി: ${fmtDisplayDate(pay.date)} • തുക: <strong style="color:#dc2626;">${money(pay.amount)}</strong>` : 'തിരഞ്ഞെടുത്ത റസിപ്റ്റ്'
+  });
+  if (!ok) return;
   state.packagePayments = state.packagePayments.filter(x => x.payId !== payId);
   const p = state.pilgrims.find(x => x.pilgrimId === pid);
   if (p) {
@@ -3923,7 +4710,12 @@ async function submitAccount() {
 }
 
 async function deleteAccount(accId) {
-  if (!confirm('ഡിലീറ്റ് ചെയ്യണോ?')) return;
+  const a = state.accounts.find(x => x.accId === accId);
+  const ok = await showDeleteConfirm({
+    title: '⚠️ അക്കൗണ്ട് എൻട്രി ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: a ? `<strong>${esc(a.type)} — ${esc(a.category)}</strong><br/>${esc(a.description || '-')} • <strong>${money(a.amount)}</strong>` : 'തിരഞ്ഞെടുത്ത എൻട്രി'
+  });
+  if (!ok) return;
   state.accounts = state.accounts.filter(a => a.accId !== accId);
   saveLocalState();
   renderAll();
@@ -3969,7 +4761,12 @@ async function submitAgent(agentId) {
 }
 
 async function deleteAgent(agentId) {
-  if (!confirm('ഡിലീറ്റ് ചെയ്യണോ?')) return;
+  const ag = state.agents.find(x => x.agentId === agentId);
+  const ok = await showDeleteConfirm({
+    title: '⚠️ ഏജന്റിനെ ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: ag ? `<strong>${esc(ag.name)}</strong> (${esc(ag.mobile || '-')})` : 'തിരഞ്ഞെടുത്ത ഏജന്റ്'
+  });
+  if (!ok) return;
   state.agents = state.agents.filter(a => a.agentId !== agentId);
   saveLocalState();
   renderAll();
@@ -4134,7 +4931,12 @@ async function submitAmeer(ameerId) {
 }
 
 async function deleteAmeer(ameerId) {
-  if (!confirm('ഈ അമീറിനെ ഡിലീറ്റ് ചെയ്യണോ?')) return;
+  const a = (state.ameers || []).find(x => String(x.ameerId) === String(ameerId));
+  const ok = await showDeleteConfirm({
+    title: '⚠️ അമീറിനെ ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: a ? `<strong>🚩 ${esc(a.name)}</strong><br/>ബാച്ച്: ${esc(a.batchTitle || 'All Batches')} • PIN: ${esc(a.pin)}` : 'തിരഞ്ഞെടുത്ത അമീർ'
+  });
+  if (!ok) return;
   state.ameers = (state.ameers || []).filter(a => String(a.ameerId) !== String(ameerId));
   saveLocalState();
   renderAll();
@@ -4408,10 +5210,17 @@ function shareAnnouncementWA(annId) {
 }
 
 async function deleteAnnouncement(annId) {
-  state.announcements = state.announcements.filter(a => a.annId !== annId);
+  const a = state.announcements.find(x => x.annId === annId);
+  const ok = await showDeleteConfirm({
+    title: '⚠️ അറിയിപ്പ് ഡിലീറ്റ് ചെയ്യണോ?',
+    detailHtml: a ? `<strong>${esc(a.title)}</strong><br/>${esc(a.message)}` : 'തിരഞ്ഞെടുത്ത അറിയിപ്പ്'
+  });
+  if (!ok) return;
+  state.announcements = state.announcements.filter(x => x.annId !== annId);
   saveLocalState();
   renderAmeerSection();
   await apiCall('deleteAnnouncement', { annId }, true);
+  toast('🗑️ അറിയിപ്പ് ഡിലീറ്റ് ചെയ്തു');
 }
 
 /* ==================== 7. PILGRIM PORTAL ==================== */
@@ -4690,6 +5499,7 @@ function openPortalFundSlip(txIdx) {
   const runTot = Number(tx.runningTotal) || Number(tx.amount) || 0;
   showReceiptModal({
     type: 'UMRAH_FUND',
+    txId: tx.txId || '',
     receiptNo: tx.receiptNo,
     date: tx.date,
     accountNo: tx.accountNo,
@@ -4704,7 +5514,8 @@ function openPortalFundSlip(txIdx) {
     status: m.status || 'ACTIVE',
     place: m.place || '',
     mobile: m.mobile || '',
-    note: tx.note || ''
+    note: tx.note || '',
+    receivedBy: tx.receivedBy || ''
   });
 }
 
@@ -4838,6 +5649,7 @@ function renderDirectIdCard(p, b) {
         <div style="font-size:10.5px;opacity:.9;">PILGRIM IDENTITY CARD • ${esc(p.batchTitle || b.title || '')}</div>
       </div>
       <div class="id-card-body">
+        ${p.photoDataUrl ? `<div class="id-photo-wrap"><div class="id-photo-frame"><img src="${p.photoDataUrl}" alt="${esc(p.name)}" /></div></div>` : ''}
         <div style="text-align:center;font-size:17px;font-weight:800;color:#064e3b;margin-bottom:8px;">${esc(p.name)}</div>
         <div class="id-row"><span>Place / Mobile</span><strong>${esc(p.place||'-')} • ${esc(p.mobile||'-')}</strong></div>
         <div class="id-row"><span>Passport No</span><strong>${esc(p.passportNo||'-')}</strong></div>
@@ -4875,7 +5687,76 @@ async function downloadIdCardPng(name) {
 }
 
 /* ==================== SEPARATE OFFICIAL RECEIPT & UMRAH FUND SLIP RENDERER ==================== */
-function showReceiptModal(rcp) {
+
+function setReceiptSyncStatus(mode, text) {
+  const pill = document.getElementById('receiptSyncPill');
+  if (!pill) return;
+  if (!text) { pill.style.display = 'none'; return; }
+  pill.style.display = 'inline-flex';
+  pill.classList.toggle('pending', mode === 'pending');
+  pill.textContent = text;
+}
+
+function resolveReceiptMobile(rcp) {
+  if (!rcp) return '';
+  if (rcp.mobile && String(rcp.mobile).trim()) return String(rcp.mobile).trim();
+  if (rcp.accountNo) {
+    const m = state.fundMembers.find(x => String(x.accountNo) === String(rcp.accountNo));
+    if (m && m.mobile) return String(m.mobile).trim();
+  }
+  if (rcp.pilgrimId) {
+    const p = state.pilgrims.find(x => String(x.pilgrimId) === String(rcp.pilgrimId));
+    if (p && p.mobile) return String(p.mobile).trim();
+  }
+  return '';
+}
+
+function openReceiptInstantlyAndSync(localReceipt, action, payload, fallbackType) {
+  if (localReceipt) {
+    showReceiptModal(localReceipt);
+    if (cfg.scriptUrl) {
+      setReceiptSyncStatus('pending', navigator.onLine ? '⏳ Google Sheet-ൽ സേവ് ചെയ്യുന്നു...' : '📴 ഓഫ്‌ലൈൻ ക്യൂവിൽ സേവ് ചെയ്തു');
+    } else {
+      setReceiptSyncStatus('ok', '✅ ലോക്കലായി സേവ് ചെയ്തു');
+    }
+  }
+  apiCall(action, payload, true).then(res => {
+    renderAll();
+    if (!localReceipt) return;
+    if (res && res.ok) {
+      if (res.receipt) {
+        const merged = Object.assign({}, localReceipt, res.receipt, {
+          type: res.receipt.type || fallbackType || localReceipt.type,
+          mobile: res.receipt.mobile || localReceipt.mobile || resolveReceiptMobile(localReceipt),
+          totalPaid: res.receipt.totalPaid !== undefined ? res.receipt.totalPaid : localReceipt.totalPaid,
+          balance: res.receipt.balance !== undefined ? res.receipt.balance : localReceipt.balance,
+          previousTotal: res.receipt.previousTotal !== undefined ? res.receipt.previousTotal : localReceipt.previousTotal,
+          totalAmount: res.receipt.totalAmount !== undefined ? res.receipt.totalAmount : localReceipt.totalAmount,
+          cashTotal: res.receipt.cashTotal !== undefined ? res.receipt.cashTotal : localReceipt.cashTotal,
+          bankTotal: res.receipt.bankTotal !== undefined ? res.receipt.bankTotal : localReceipt.bankTotal,
+          place: res.receipt.place || localReceipt.place || '',
+          receivedBy: res.receipt.receivedBy !== undefined ? res.receipt.receivedBy : (localReceipt.receivedBy || '')
+        });
+        if (document.getElementById('receiptModal').classList.contains('open')) {
+          const typedNum = (document.getElementById('rcpWaNumberInput')?.value || '').trim();
+          showReceiptModal(merged, true);
+          if (typedNum) document.getElementById('rcpWaNumberInput').value = typedNum;
+        }
+      }
+      if (res.queued) {
+        setReceiptSyncStatus('pending', '📴 ഓഫ്‌ലൈൻ ക്യൂവിൽ സേവ് ചെയ്തു');
+      } else if (res.localOnly) {
+        setReceiptSyncStatus('ok', '✅ ലോക്കലായി സേവ് ചെയ്തു');
+      } else {
+        setReceiptSyncStatus('ok', '☁️ Google Sheet-ൽ സേവ് ചെയ്തു');
+      }
+    } else if (res && !res.ok) {
+      setReceiptSyncStatus('pending', '⚠️ സിങ്ക് മുന്നറിയിപ്പ് — Sync അമർത്തുക');
+    }
+  });
+}
+
+function showReceiptModal(rcp, silentRefresh = false) {
   currentReceiptData = rcp;
   const isFund = rcp.type === 'UMRAH_FUND';
   const area = document.getElementById('receiptCaptureArea');
@@ -4959,6 +5840,7 @@ function showReceiptModal(rcp) {
         <div class="fslip-sign">
           <img src="${getSigUrl()}" alt="Authorized Signatory" />
           <span>Authorized Signatory</span>
+          ${rcp.receivedBy ? `<div class="fslip-received-by">Received by: ${esc(rcp.receivedBy)}</div>` : ''}
         </div>
       </div>
     `;
@@ -5030,17 +5912,60 @@ function showReceiptModal(rcp) {
         <div class="rcp-sign-box">
           <img src="${getSigUrl()}" alt="Authorized Signatory" />
           <div class="rcp-sign-label">Authorized Signatory</div>
+          ${rcp.receivedBy ? `<div class="rcp-received-by">Received by: ${esc(rcp.receivedBy)}</div>` : ''}
         </div>
       </div>
     `;
   }
+  const resolvedMob = resolveReceiptMobile(rcp);
+  currentReceiptData.mobile = resolvedMob;
+  const waInp = document.getElementById('rcpWaNumberInput');
+  if (waInp && !silentRefresh) waInp.value = resolvedMob;
+  if (!silentRefresh) setReceiptSyncStatus('ok', '');
+
+  const editBtn = document.getElementById('receiptEditMetaBtn');
+  if (editBtn) editBtn.style.display = currentRole === 'ADMIN' ? 'inline-flex' : 'none';
   openModal('receiptModal');
+  setTimeout(fitReceiptToViewport, 30);
+}
+
+function fitReceiptToViewport() {
+  const scrollBox = document.getElementById('receiptScrollBox');
+  const area = document.getElementById('receiptCaptureArea');
+  const hint = document.getElementById('receiptScrollHint');
+  if (!scrollBox || !area) return;
+  area.style.transform = '';
+  scrollBox.scrollLeft = 0;
+
+  const isWide = area.classList.contains('bakkah-receipt');
+  const overflows = isWide && (scrollBox.scrollWidth > scrollBox.clientWidth + 8);
+  if (hint) hint.style.display = overflows ? 'block' : 'none';
+}
+
+window.addEventListener('resize', () => {
+  const rm = document.getElementById('receiptModal');
+  if (rm && rm.classList.contains('open')) fitReceiptToViewport();
+});
+
+async function captureReceiptCanvas() {
+  const outer = document.getElementById('receiptScaleOuter');
+  const el = document.getElementById('receiptCaptureArea');
+  const prevTrans = el.style.transform;
+  const prevH = outer ? outer.style.height : '';
+  el.style.transform = 'none';
+  if (outer) outer.style.height = 'auto';
+  try {
+    return await html2canvas(el, { scale: 2.2, backgroundColor: '#ffffff' });
+  } finally {
+    el.style.transform = prevTrans;
+    if (outer) outer.style.height = prevH;
+    fitReceiptToViewport();
+  }
 }
 
 async function downloadReceiptImage() {
-  const el = document.getElementById('receiptCaptureArea');
   const isFund = currentReceiptData && currentReceiptData.type === 'UMRAH_FUND';
-  const canvas = await html2canvas(el, { scale: 2.2, backgroundColor: '#ffffff' });
+  const canvas = await captureReceiptCanvas();
   const a = document.createElement('a');
   const no = (currentReceiptData && currentReceiptData.receiptNo) || 'doc';
   a.download = isFund ? `Bakkah_Umrah_Fund_Slip_${no}.png` : `Bakkah_Receipt_${no}.png`;
@@ -5049,10 +5974,39 @@ async function downloadReceiptImage() {
   toast(isFund ? '🖼️ ഫണ്ട് സ്ലിപ്പ് ഇമേജ് ഡൗൺലോഡ് ചെയ്തു' : '🖼️ റസിപ്റ്റ് ഇമേജ് ഡൗൺലോഡ് ചെയ്തു');
 }
 
-async function downloadReceiptPDF() {
-  const el = document.getElementById('receiptCaptureArea');
+function buildReceiptWhatsAppText(r) {
+  const isFund = r.type === 'UMRAH_FUND';
+  const name = r.memberName || r.pilgrimName || '';
+  let msg = '';
+  if (isFund) {
+    msg = `*${state.settings.agencyName}*\n${state.settings.address}\n🎫 *UMRAH FUND PAYMENT SLIP*\n━━━━━━━━━━━━━━\n`;
+    msg += `Slip No: *${r.receiptNo}*\nDate: ${fmtDisplayDate(r.date)}\nA/C No: *#${r.accountNo}*\nName: *${name}*\n`;
+    msg += `Paid Now: *${money(r.amount)}* (${r.mode})\n`;
+    msg += `Previous Balance: ${money(r.previousTotal)}\n`;
+    msg += `*Total Umrah Fund: ${money(r.totalAmount)}*\n`;
+    if (r.receivedBy) msg += `Received by: ${r.receivedBy}\n`;
+    msg += `━━━━━━━━━━━━━━\nHelpline: ${state.settings.phones}`;
+  } else {
+    msg = `*${state.settings.agencyName}*\n${state.settings.address}\n🧾 *OFFICIAL RECEIPT*\n━━━━━━━━━━━━━━\n`;
+    msg += `Receipt No: *${r.receiptNo}*\nDate: ${fmtDisplayDate(r.date)}\nName: *${name}*\n`;
+    msg += `Towards: ${r.towards || r.batchTitle}\n`;
+    msg += `Amount Paid: *${money(r.amount)}* (${r.mode})\n`;
+    if (r.totalPaid !== undefined) msg += `Total Paid: ${money(r.totalPaid)} | Balance: ${money(r.balance)}\n`;
+    if (r.receivedBy) msg += `Received by: ${r.receivedBy}\n`;
+    msg += `━━━━━━━━━━━━━━\nThank you! Contact: ${state.settings.phones}`;
+  }
+  return msg;
+}
+
+function getActiveReceiptPhone() {
+  const inp = (document.getElementById('rcpWaNumberInput')?.value || '').trim();
+  const raw = inp || (currentReceiptData ? resolveReceiptMobile(currentReceiptData) : '');
+  return cleanPhone(raw);
+}
+
+async function buildReceiptPdfDoc() {
   const isFund = currentReceiptData && currentReceiptData.type === 'UMRAH_FUND';
-  const canvas = await html2canvas(el, { scale: 2.2, backgroundColor: '#ffffff' });
+  const canvas = await captureReceiptCanvas();
   const imgData = canvas.toDataURL('image/png');
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({
@@ -5073,32 +6027,98 @@ async function downloadReceiptPDF() {
   const y = (ph - h) / 2;
   pdf.addImage(imgData, 'PNG', x, y, w, h);
   const no = (currentReceiptData && currentReceiptData.receiptNo) || 'doc';
-  pdf.save(isFund ? `Bakkah_Umrah_Fund_Slip_${no}.pdf` : `Bakkah_Receipt_${no}.pdf`);
+  const fname = isFund ? `Bakkah_Umrah_Fund_Slip_${no}.pdf` : `Bakkah_Receipt_${no}.pdf`;
+  return { pdf, fname, isFund };
+}
+
+async function downloadReceiptPDF() {
+  const { pdf, fname, isFund } = await buildReceiptPdfDoc();
+  pdf.save(fname);
   toast(isFund ? '📄 ഫണ്ട് സ്ലിപ്പ് PDF ഡൗൺലോഡ് ചെയ്തു' : '📄 റസിപ്റ്റ് PDF ഡൗൺലോഡ് ചെയ്തു');
 }
 
 function shareReceiptWhatsApp() {
   if (!currentReceiptData) return;
-  const r = currentReceiptData;
-  const isFund = r.type === 'UMRAH_FUND';
-  const name = r.memberName || r.pilgrimName || '';
-  let msg = '';
-  if (isFund) {
-    msg = `*${state.settings.agencyName}*\n${state.settings.address}\n🎫 *UMRAH FUND PAYMENT SLIP*\n━━━━━━━━━━━━━━\n`;
-    msg += `Slip No: *${r.receiptNo}*\nDate: ${fmtDisplayDate(r.date)}\nA/C No: *#${r.accountNo}*\nName: *${name}*\n`;
-    msg += `Paid Now: *${money(r.amount)}* (${r.mode})\n`;
-    msg += `Previous Balance: ${money(r.previousTotal)}\n`;
-    msg += `*Total Umrah Fund: ${money(r.totalAmount)}*\n`;
-    msg += `━━━━━━━━━━━━━━\nHelpline: ${state.settings.phones}`;
-  } else {
-    msg = `*${state.settings.agencyName}*\n${state.settings.address}\n🧾 *OFFICIAL RECEIPT*\n━━━━━━━━━━━━━━\n`;
-    msg += `Receipt No: *${r.receiptNo}*\nDate: ${fmtDisplayDate(r.date)}\nName: *${name}*\n`;
-    msg += `Towards: ${r.towards || r.batchTitle}\n`;
-    msg += `Amount Paid: *${money(r.amount)}* (${r.mode})\n`;
-    if (r.totalPaid !== undefined) msg += `Total Paid: ${money(r.totalPaid)} | Balance: ${money(r.balance)}\n`;
-    msg += `━━━━━━━━━━━━━━\nThank you! Contact: ${state.settings.phones}`;
+  const phone = getActiveReceiptPhone();
+  const msg = buildReceiptWhatsAppText(currentReceiptData);
+  if (!phone) {
+    toast('⚠️ നമ്പർ ഇല്ലാത്തതിനാൽ WhatsApp കോൺടാക്റ്റ് തിരഞ്ഞെടുക്കുക');
   }
-  window.open(`https://wa.me/${cleanPhone(r.mobile)}?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+async function shareReceiptImageNative() {
+  if (!currentReceiptData) return;
+  const isFund = currentReceiptData.type === 'UMRAH_FUND';
+  const no = currentReceiptData.receiptNo || 'doc';
+  const fname = isFund ? `Bakkah_Umrah_Fund_Slip_${no}.png` : `Bakkah_Receipt_${no}.png`;
+  const caption = buildReceiptWhatsAppText(currentReceiptData);
+
+  try {
+    toast('🖼️ ഇമേജ് തയ്യാറാക്കുന്നു...');
+    const canvas = await captureReceiptCanvas();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], fname, { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: isFund ? `Umrah Fund Slip #${no}` : `Bakkah Receipt #${no}`,
+        text: caption,
+        files: [file]
+      });
+      toast('✅ ഷെയർ ചെയ്തു!');
+      return;
+    }
+
+    // Fallback for browsers without Web Share file support: download PNG + open that person's WhatsApp chat
+    const a = document.createElement('a');
+    a.download = fname;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    const phone = getActiveReceiptPhone();
+    toast('🖼️ ഇമേജ് ഡൗൺലോഡ് ചെയ്തു — വാട്‌സാപ്പിൽ അറ്റാച്ച് ചെയ്ത് അയക്കാം');
+    setTimeout(() => {
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(caption)}`, '_blank');
+    }, 350);
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    toast('❌ ഇമേജ് ഷെയർ ചെയ്യാൻ കഴിഞ്ഞില്ല — PNG ഡൗൺലോഡ് ഉപയോഗിക്കുക');
+  }
+}
+
+async function shareReceiptPdfNative() {
+  if (!currentReceiptData) return;
+  const no = currentReceiptData.receiptNo || 'doc';
+  const isFund = currentReceiptData.type === 'UMRAH_FUND';
+  const caption = buildReceiptWhatsAppText(currentReceiptData);
+
+  try {
+    toast('📄 PDF തയ്യാറാക്കുന്നു...');
+    const { pdf, fname } = await buildReceiptPdfDoc();
+    const blob = pdf.output('blob');
+    const file = new File([blob], fname, { type: 'application/pdf' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: isFund ? `Umrah Fund Slip #${no}` : `Bakkah Receipt #${no}`,
+        text: caption,
+        files: [file]
+      });
+      toast('✅ PDF ഷെയർ ചെയ്തു!');
+      return;
+    }
+
+    // Fallback: download PDF + open person's WhatsApp chat
+    pdf.save(fname);
+    const phone = getActiveReceiptPhone();
+    toast('📄 PDF ഡൗൺലോഡ് ചെയ്തു — വാട്‌സാപ്പിൽ അറ്റാച്ച് ചെയ്ത് അയക്കാം');
+    setTimeout(() => {
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(caption)}`, '_blank');
+    }, 350);
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    toast('❌ PDF ഷെയർ ചെയ്യാൻ കഴിഞ്ഞില്ല — PDF ഡൗൺലോഡ് ഉപയോഗിക്കുക');
+  }
 }
 
 function shareMemberFundWhatsApp(accNo) {
@@ -5358,6 +6378,9 @@ function renderSettingsFields() {
   setVal('setNextReceipt', s.nextReceiptNo);
   setVal('setNextSlip', s.nextSlipNo || '1');
   setVal('setSarRate', s.sarRate);
+  setVal('setDefaultReceivedBy', s.defaultReceivedBy || '');
+  const sigPrev = document.getElementById('setSigPreviewImg');
+  if (sigPrev) sigPrev.src = getSigUrl();
 
   const qBox = document.getElementById('syncQueueBox');
   if (qBox) {
@@ -5365,6 +6388,16 @@ function renderSettingsFields() {
       ? `<strong>സിങ്ക് സ്റ്റാറ്റസ്:</strong> ക്യൂവിൽ ബാക്കിയുള്ളവ: <strong>${syncQueue.length}</strong> &nbsp; ${syncQueue.length ? '<button class="btn btn-primary btn-xs" onclick="flushOfflineQueue()">⬆️ ഇപ്പോൾ സിങ്ക് ചെയ്യുക</button>' : '✅ എല്ലാം അപ്‌ഡേറ്റ് ആണ്'}`
       : 'ഇപ്പോൾ ലോക്കൽ / ഓഫ്‌ലൈൻ മോഡിലാണ്. മുകളിൽ Apps Script URL നൽകി സേവ് ചെയ്താൽ Google Sheets-മായി ലൈവ് സിങ്ക് ആകും.';
   }
+}
+
+
+function openDatabaseSheet() {
+  const url = (state.settings && state.settings.spreadsheetUrl) || DEFAULT_SHEET_URL;
+  if (!url) {
+    toast('Google Sheet ലിങ്ക് ലഭ്യമല്ല');
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
 }
 
 async function saveScriptUrlAndSync() {
@@ -5389,17 +6422,198 @@ async function importLegacySheetsNow() {
   }
 }
 
-function handleAssetUpload(input, fieldKey) {
+async function handleAssetUpload(input, fieldKey) {
   const file = input.files && input.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    state.settings[fieldKey] = e.target.result;
+  try {
+    const dataUrl = await compressImageFile(file, 360, 180, 'image/png', 0.9);
+    state.settings[fieldKey] = dataUrl;
     saveLocalState();
     applyBranding();
+    renderSettingsFields();
     toast('✅ ചിത്രം അപ്‌ലോഡ് ചെയ്തു! "വിവരങ്ങൾ സേവ് ചെയ്യുക" ക്ലിക്ക് ചെയ്യുക.');
+  } catch (e) {
+    toast('❌ ചിത്രം ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല');
+  }
+}
+
+/* ==================== SIGNATURE PAD & RECEIPT META EDITOR ==================== */
+let sigPadHasInk = false;
+let sigPadDrawing = false;
+let sigPadBound = false;
+
+function openSignatureModal() {
+  openModal('sigModal');
+  setTimeout(initSigPadCanvas, 40);
+}
+
+function initSigPadCanvas() {
+  const canvas = document.getElementById('sigPadCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  sigPadHasInk = false;
+
+  ctx.lineWidth = 2.8;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#0f2942';
+
+  if (sigPadBound) return;
+  sigPadBound = true;
+
+  const getPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+    return {
+      x: (pt.clientX - rect.left) * (canvas.width / rect.width),
+      y: (pt.clientY - rect.top) * (canvas.height / rect.height)
+    };
   };
-  reader.readAsDataURL(file);
+
+  const startDraw = (e) => {
+    e.preventDefault();
+    sigPadDrawing = true;
+    sigPadHasInk = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  };
+  const moveDraw = (e) => {
+    if (!sigPadDrawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  };
+  const endDraw = () => {
+    sigPadDrawing = false;
+  };
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', moveDraw);
+  window.addEventListener('mouseup', endDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: false });
+  canvas.addEventListener('touchmove', moveDraw, { passive: false });
+  canvas.addEventListener('touchend', endDraw);
+}
+
+function clearSigPad() {
+  const canvas = document.getElementById('sigPadCanvas');
+  if (!canvas) return;
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  sigPadHasInk = false;
+}
+
+function trimTransparentCanvas(canvas) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const imgData = ctx.getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = 0, maxY = 0;
+  let found = false;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (imgData[(y * w + x) * 4 + 3] > 15) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+        found = true;
+      }
+    }
+  }
+  if (!found) return null;
+  const pad = 8;
+  const sx = Math.max(0, minX - pad);
+  const sy = Math.max(0, minY - pad);
+  const sw = Math.min(w - sx, (maxX - minX) + pad * 2);
+  const sh = Math.min(h - sy, (maxY - minY) + pad * 2);
+  const out = document.createElement('canvas');
+  const scale = Math.min(1, 280 / sw, 95 / sh);
+  out.width = Math.max(1, Math.round(sw * scale));
+  out.height = Math.max(1, Math.round(sh * scale));
+  out.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
+  return out.toDataURL('image/png');
+}
+
+async function applyAndSaveSignature(dataUrl) {
+  state.settings.sigDataUrl = dataUrl || '';
+  saveLocalState();
+  renderSettingsFields();
+  const editPrev = document.getElementById('rcpEditSigPreview');
+  if (editPrev) editPrev.src = getSigUrl();
+  if (currentReceiptData && document.getElementById('receiptModal').classList.contains('open')) {
+    showReceiptModal(currentReceiptData);
+  }
+  await apiCall('saveSettings', { sigDataUrl: state.settings.sigDataUrl }, true);
+}
+
+async function saveDrawnSignature() {
+  const canvas = document.getElementById('sigPadCanvas');
+  if (!canvas || !sigPadHasInk) {
+    toast('ആദ്യം ബോക്സിൽ ഒപ്പിടുക അല്ലെങ്കിൽ ഇമേജ് അപ്‌ലോഡ് ചെയ്യുക');
+    return;
+  }
+  const trimmed = trimTransparentCanvas(canvas);
+  if (!trimmed) { toast('ഒപ്പ് കണ്ടെത്തിയില്ല'); return; }
+  closeModal('sigModal');
+  await applyAndSaveSignature(trimmed);
+  toast('✅ പുതിയ ഒപ്പ് സേവ് ചെയ്തു!');
+}
+
+async function handleSigImageUploadFromModal(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    const dataUrl = await compressImageFile(file, 280, 95, 'image/png', 0.9);
+    input.value = '';
+    closeModal('sigModal');
+    await applyAndSaveSignature(dataUrl);
+    toast('✅ പുതിയ ഒപ്പ് അപ്‌ലോഡ് ചെയ്ത് സേവ് ചെയ്തു!');
+  } catch (e) {
+    toast('❌ ഒപ്പ് ഫയൽ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല');
+  }
+}
+
+async function resetDefaultSignature(closeSigModal = false) {
+  if (closeSigModal) closeModal('sigModal');
+  await applyAndSaveSignature('');
+  toast('🔄 ഒറിജിനൽ Bakkah ഒപ്പിലേക്ക് മാറ്റി');
+}
+
+function openReceiptEditModal() {
+  if (!currentReceiptData) return;
+  document.getElementById('rcpEditReceivedBy').value = currentReceiptData.receivedBy || state.settings.defaultReceivedBy || '';
+  document.getElementById('rcpEditSigPreview').src = getSigUrl();
+  openModal('receiptEditModal');
+}
+
+async function saveReceiptMetaEdit() {
+  if (!currentReceiptData) return;
+  const recBy = (document.getElementById('rcpEditReceivedBy')?.value || '').trim();
+  currentReceiptData.receivedBy = recBy;
+
+  const isFund = currentReceiptData.type === 'UMRAH_FUND';
+  if (isFund && currentReceiptData.txId) {
+    const tx = state.fundTransactions.find(t => String(t.txId) === String(currentReceiptData.txId));
+    if (tx) tx.receivedBy = recBy;
+  } else if (!isFund && currentReceiptData.payId) {
+    const pay = state.packagePayments.find(x => String(x.payId) === String(currentReceiptData.payId));
+    if (pay) pay.receivedBy = recBy;
+  }
+  saveLocalState();
+  closeModal('receiptEditModal');
+  showReceiptModal(currentReceiptData);
+
+  if ((isFund && currentReceiptData.txId) || (!isFund && currentReceiptData.payId)) {
+    await apiCall('updatePaymentMeta', {
+      type: currentReceiptData.type,
+      txId: currentReceiptData.txId || '',
+      payId: currentReceiptData.payId || '',
+      receivedBy: recBy
+    }, true);
+  }
+  toast('✅ റസിപ്റ്റിൽ കൈപ്പറ്റിയ ആളുടെ പേര് അപ്‌ഡേറ്റ് ചെയ്തു!');
 }
 
 async function saveAgencySettings() {
@@ -5411,6 +6625,7 @@ async function saveAgencySettings() {
     nextReceiptNo: document.getElementById('setNextReceipt').value.trim() || '44',
     nextSlipNo: document.getElementById('setNextSlip').value.trim() || '1',
     sarRate: document.getElementById('setSarRate').value.trim() || '22.50',
+    defaultReceivedBy: (document.getElementById('setDefaultReceivedBy')?.value || '').trim(),
     logoDataUrl: state.settings.logoDataUrl || '',
     sigDataUrl: state.settings.sigDataUrl || ''
   };
@@ -5439,14 +6654,119 @@ async function saveSecurityCreds() {
   toast('🔑 സുരക്ഷാ വിവരങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്തു!');
 }
 
-/* ==================== MODAL HELPERS & INIT ==================== */
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+/* ==================== RICH WARNING CONFIRMATION MODAL ==================== */
+let _confirmResolver = null;
+
+function showDeleteConfirm({ title, detailHtml, warnText, okLabel }) {
+  return new Promise((resolve) => {
+    _confirmResolver = resolve;
+    document.getElementById('confirmModalTitle').textContent = title || '⚠️ ഡിലീറ്റ് ചെയ്യാൻ ഉറപ്പാണോ?';
+    document.getElementById('confirmModalDetail').innerHTML = detailHtml || '';
+    document.getElementById('confirmModalWarn').textContent = warnText || '⚠️ ഒരിക്കൽ ഡിലീറ്റ് ചെയ്താൽ ഈ വിവരങ്ങൾ തിരിച്ചെടുക്കാൻ കഴിയില്ല!';
+    document.getElementById('confirmModalOkBtn').textContent = okLabel || '🗑️ ഡിലീറ്റ് ചെയ്യുക';
+    openModal('confirmModal');
+  });
+}
+
+function resolveConfirmModal(accepted) {
+  const fn = _confirmResolver;
+  _confirmResolver = null;
+  closeModal('confirmModal');
+  if (fn) fn(Boolean(accepted));
+}
+
+/* ==================== MODAL HELPERS, MOBILE BACK-BUTTON GUARD & INIT ==================== */
+const openModalStack = [];
+let _ignoreNextPopState = false;
+let _lastExitWarnTs = 0;
+let _currentSectionId = 'dashboard';
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const alreadyOpen = el.classList.contains('open');
+  el.classList.add('open');
+  if (!alreadyOpen) {
+    const wasEmpty = openModalStack.length === 0;
+    const idx = openModalStack.indexOf(id);
+    if (idx !== -1) openModalStack.splice(idx, 1);
+    openModalStack.push(id);
+    try {
+      if (wasEmpty && history.state && history.state.bakkahLayer === 'modal') {
+        history.replaceState({ bakkahLayer: 'modal', modalId: id }, '');
+      } else {
+        history.pushState({ bakkahLayer: 'modal', modalId: id }, '');
+      }
+    } catch (e) {}
+  }
+}
+
+function closeModal(id, fromPopState = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const wasOpen = el.classList.contains('open');
+  el.classList.remove('open');
+  const idx = openModalStack.indexOf(id);
+  if (idx !== -1) openModalStack.splice(idx, 1);
+
+  // If confirmModal was dismissed via Back button, resolve as false
+  if (id === 'confirmModal' && _confirmResolver) {
+    const fn = _confirmResolver;
+    _confirmResolver = null;
+    fn(false);
+  }
+
+  if (wasOpen && !fromPopState && history.state && history.state.bakkahLayer === 'modal' && history.state.modalId === id) {
+    _ignoreNextPopState = true;
+    try { history.back(); } catch (e) { _ignoreNextPopState = false; }
+  }
+}
+
+function getHomeSectionForRole() {
+  if (currentRole === 'ADMIN') return 'dashboard';
+  if (currentRole === 'AMEER') return 'ameer';
+  return 'portal';
+}
+
+window.addEventListener('popstate', () => {
+  if (_ignoreNextPopState) {
+    _ignoreNextPopState = false;
+    return;
+  }
+
+  // 1. If any modal (Fund Slip, Receipt, Ledger, Form, Confirm, Install) is open -> close ONLY the topmost modal!
+  if (openModalStack.length > 0) {
+    const topId = openModalStack[openModalStack.length - 1];
+    closeModal(topId, true);
+    return;
+  }
+
+  // 2. If inside app & not on home tab -> go back to home tab instead of exiting!
+  if (currentRole) {
+    const homeSec = getHomeSectionForRole();
+    if (_currentSectionId && _currentSectionId !== homeSec) {
+      switchSection(homeSec);
+      try { history.pushState({ bakkahLayer: 'app', sec: homeSec }, ''); } catch (e) {}
+      return;
+    }
+    // 3. Double-back-to-exit guard on home tab so accidental taps never close the app
+    const now = Date.now();
+    if (now - _lastExitWarnTs > 2500) {
+      _lastExitWarnTs = now;
+      toast('പുറത്തുകടക്കാൻ ഒരിക്കൽ കൂടി Back അമർത്തുക');
+      try { history.pushState({ bakkahLayer: 'app', sec: homeSec }, ''); } catch (e) {}
+      return;
+    }
+  }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('authLogoImg').src = getLogoUrl();
   refreshStaffAuthUI(false);
   updateInstallUI();
+
+  try { history.replaceState({ bakkahLayer: 'root' }, ''); } catch (e) {}
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
