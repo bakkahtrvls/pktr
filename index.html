@@ -1015,7 +1015,7 @@
     <!-- Admin / Ameer Login Form -->
     <div id="staffAuthBox">
       <div id="ameerLoginNote" class="helper-banner" style="display:none;margin-bottom:11px;">
-        🚩 അഡ്മിൻ നൽകിയ <strong>അമീർ PIN മാത്രം</strong> നൽകി പ്രവേശിക്കുക — Secret Key ആവശ്യമില്ല.
+        🚩 അഡ്മിൻ നൽകിയ <strong>അമീർ PIN</strong> നൽകി പ്രവേശിക്കുക.
       </div>
       <div id="deviceVerifiedBar" class="verified-device-bar">
         <span>✅ ഉപകരണം വെരിഫൈഡ് (PIN മാത്രം നൽകുക)</span>
@@ -1040,12 +1040,12 @@
         നിങ്ങളുടെ സ്വകാര്യത ഉറപ്പാക്കാൻ <strong>മൊബൈൽ നമ്പർ / ഫണ്ട് അക്കൗണ്ട് നമ്പർ</strong> എന്നിവയ്‌ക്കൊപ്പം ഓഫീസിൽ നിന്ന് ലഭിച്ച <strong>4 അക്ക PIN</strong> കൂടി നൽകുക.
       </div>
       <div class="form-group">
-        <label class="form-label">Mobile Number അല്ലെങ്കിൽ Fund A/C No (ഉദാ: 101)</label>
-        <input id="pilgrimLoginQuery" type="text" class="form-control" placeholder="ഉദാ: 8606590701 അല്ലെങ്കിൽ 101" />
+        <label class="form-label">Mobile Number അല്ലെങ്കിൽ Fund A/C No</label>
+        <input id="pilgrimLoginQuery" type="text" class="form-control" placeholder="മൊബൈൽ നമ്പർ / ഫണ്ട് അക്കൗണ്ട് നമ്പർ" />
       </div>
       <div class="form-group">
         <label class="form-label">🔐 4-Digit Personal PIN (സ്വകാര്യ പിൻ)</label>
-        <input id="pilgrimLoginPin" type="password" inputmode="numeric" maxlength="6" class="form-control" placeholder="ഓഫീസിൽ നിന്ന് ലഭിച്ച 4 അക്ക PIN നൽകുക" />
+        <input id="pilgrimLoginPin" type="password" inputmode="numeric" maxlength="6" class="form-control" placeholder="4 അക്ക PIN നൽകുക" />
       </div>
       <button class="btn btn-primary btn-block" onclick="handlePilgrimLogin(false)" style="padding:12px;font-size:14.5px;margin-bottom:8px;">
         🔓 എന്റെ വിവരങ്ങൾ കാണുക (Open Portal)
@@ -2051,7 +2051,7 @@ function selectAuthTab(tab, el) {
   if (el) el.classList.add('active');
   document.getElementById('staffAuthBox').style.display = tab === 'PILGRIM' ? 'none' : 'block';
   document.getElementById('pilgrimAuthBox').style.display = tab === 'PILGRIM' ? 'block' : 'none';
-  document.getElementById('pinLabel').textContent = tab === 'ADMIN' ? 'Admin PIN (അഡ്മിൻ പിൻ)' : 'Ameer PIN (അമീർ പിൻ മാത്രം)';
+  document.getElementById('pinLabel').textContent = tab === 'ADMIN' ? 'Admin PIN (അഡ്മിൻ പിൻ)' : 'Ameer PIN (അമീർ പിൻ)';
   if (tab !== 'PILGRIM') refreshStaffAuthUI(false);
 }
 
@@ -4132,7 +4132,7 @@ function sendAmeerPinWA(ameerId) {
   msg += `🔐 Ameer PIN: *${a.pin}*\n`;
   msg += `━━━━━━━━━━━━━━\n`;
   if (appLink) msg += `App Link: ${appLink}\n`;
-  msg += `(ആപ്പ് തുറന്ന് "🚩 അമീർ" ടാബിൽ ഈ PIN മാത്രം നൽകിയാൽ മതി — Secret Key ആവശ്യമില്ല.)`;
+  msg += `(ആപ്പ് തുറന്ന് "🚩 അമീർ" ടാബിൽ ഈ PIN നൽകി പ്രവേശിക്കുക.)`;
   window.open(`https://wa.me/${cleanPhone(a.mobile)}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
