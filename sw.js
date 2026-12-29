@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bakkah-hajj-umrah-v24';
+const CACHE_NAME = 'bakkah-hajj-umrah-v27';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -1095,6 +1095,66 @@
       font-weight: 700;
     }
 
+
+    /* ---- ARCHIVE TOGGLE SWITCH & PAGINATION LOAD-MORE ---- */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .switch-row.is-on {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      transition: .2s;
+      border-radius: 999px;
+    }
+    .ios-slider::before {
+      content: '';
+      position: absolute;
+      height: 21px;
+      width: 21px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      transition: .2s;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .ios-switch input:checked + .ios-slider {
+      background: #059669;
+    }
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(21px);
+    }
+    .load-more-wrap {
+      text-align: center;
+      padding: 10px 0 4px;
+    }
+
     .dua-box {
       background: #f8fafc;
       border-left: 4px solid var(--primary);
@@ -1758,7 +1818,7 @@
       <div class="card">
         <div class="fund-controls">
           <div class="fund-ctrl-row1">
-            <input id="fundSearch" type="search" class="form-control" placeholder="🔍 പേര്, A/C No, സ്ഥലം, മൊബൈൽ..." oninput="renderFundSection()" />
+            <input id="fundSearch" type="search" class="form-control" placeholder="🔍 പേര്, A/C No, സ്ഥലം, മൊബൈൽ..." oninput="resetFundPaging();renderFundSection()" />
             <select id="fundFilterSelect" class="form-control" onchange="setFundFilter(this.value)" aria-label="Filter Umrah Fund Members">
               <option value="ALL">എല്ലാം</option>
               <option value="ACTIVE">✅ Active</option>
@@ -1789,8 +1849,8 @@
       <div class="card">
         <div class="toolbar">
           <div class="toolbar-left">
-            <select id="pilgrimBatchFilter" class="form-control" style="max-width:240px;" onchange="renderPilgrimsSection()"></select>
-            <input id="pilgrimSearch" type="search" class="form-control" style="max-width:240px;" placeholder="🔍 പേര്, പാസ്‌പോർട്ട്, റൂം, ബസ്..." oninput="renderPilgrimsSection()" />
+            <select id="pilgrimBatchFilter" class="form-control" style="max-width:240px;" onchange="resetPilgrimPaging();renderPilgrimsSection()"></select>
+            <input id="pilgrimSearch" type="search" class="form-control" style="max-width:240px;" placeholder="🔍 പേര്, പാസ്‌പോർട്ട്, റൂം, ബസ്..." oninput="resetPilgrimPaging();renderPilgrimsSection()" />
           </div>
           <div class="action-row" style="margin-top:0;">
             <button class="btn btn-primary btn-sm" onclick="openPilgrimModal()">+ തീർത്ഥാടകനെ ചേർക്കുക</button>
@@ -1816,7 +1876,7 @@
       <div class="card">
         <div class="toolbar">
           <h3>📒 വരവ്-ചെലവ് എൻട്രികൾ</h3>
-          <select id="accBatchFilter" class="form-control" style="max-width:230px;" onchange="renderAccountsSection()"></select>
+          <select id="accBatchFilter" class="form-control" style="max-width:230px;" onchange="resetAccountPaging();renderAccountsSection()"></select>
         </div>
         <div id="accountsTableContainer"></div>
       </div>
@@ -2061,6 +2121,82 @@
         </div>
       </div>
 
+      <!-- GOOGLE DRIVE PHOTO STORAGE & YEARLY ARCHIVE (AUTO ON/OFF + MANUAL + CUSTOM DRIVE LINKS) -->
+      <div class="grid-2">
+        <div class="card" style="border-top:4px solid var(--accent);">
+          <h3 style="margin-bottom:8px;">📸 Google Drive ഫോട്ടോ സ്റ്റോറേജ്</h3>
+          <div class="helper-banner" style="margin-bottom:10px;">
+            ✅ തീർത്ഥാടകരുടെ ഫോട്ടോ ആപ്പിൽ അപ്‌ലോഡ് ചെയ്യുമ്പോൾ തന്നെ <strong>തനിയെ Google Drive-ൽ</strong> സേവ് ആകും. വേറെ ഫോൾഡർ വേണമെങ്കിൽ താഴെ ആ Drive ഫോൾഡറിന്റെ ലിങ്ക് പേസ്റ്റ് ചെയ്യാം.
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <label class="form-label" style="margin:0;">📂 ഫോട്ടോ Google Drive ഫോൾഡർ ലിങ്ക് (ഓപ്ഷണൽ)</label>
+              <a id="openPhotoFolderLink" href="#" target="_blank" rel="noopener" class="btn btn-soft btn-xs" style="display:none;">📂 തുറക്കുക</a>
+            </div>
+            <input id="setPhotoFolderLink" type="text" class="form-control" style="margin-bottom:7px;" placeholder="https://drive.google.com/drive/folders/..." />
+            <div id="photoFolderStatus" style="font-size:11.5px;color:#475569;margin-bottom:8px;"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="savePhotoFolderBtn" type="button" class="btn btn-primary btn-xs" onclick="saveCustomDriveFolder('photo', false)">💾 ഫോൾഡർ ലിങ്ക് സേവ് ചെയ്യുക</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="saveCustomDriveFolder('photo', true)">🔄 ഡിഫോൾട്ട് ഫോൾഡർ</button>
+            </div>
+            <div id="photoFolderFeedback" style="display:none;border-radius:8px;padding:7px 9px;font-size:11.8px;font-weight:700;margin-top:8px;"></div>
+          </div>
+
+          <div id="photoMigrationBox" style="font-size:12.5px;color:#334155;margin-bottom:10px;"></div>
+          <button id="migratePhotosBtn" type="button" class="btn btn-blue btn-sm btn-block" onclick="migrateOldPhotosToDrive()">
+            ☁️ പഴയ ഫോട്ടോകൾ Google Drive-ലേക്ക് മാറ്റുക
+          </button>
+        </div>
+
+        <div class="card" style="border-top:4px solid var(--primary);">
+          <h3 style="margin-bottom:10px;">📦 വാർഷിക ആർക്കൈവ് (Yearly Archive)</h3>
+
+          <!-- Auto Yearly Archive ON/OFF Toggle -->
+          <div id="autoArchiveRow" class="switch-row">
+            <div style="min-width:0;">
+              <div style="font-size:13.2px;font-weight:800;color:#0f172a;">🔄 ഓട്ടോ വാർഷിക ആർക്കൈവ് (Auto Archive)</div>
+              <small id="autoArchiveDesc" style="color:var(--muted);font-size:11.5px;">ഓൺ ആക്കിയാൽ എല്ലാ വർഷവും ജനുവരി 1-ന് കഴിഞ്ഞ വർഷത്തെ Closed/Completed വിവരങ്ങൾ തനിയെ Archive Sheet-ലേക്ക് മാറ്റും.</small>
+            </div>
+            <label class="ios-switch" title="Auto Archive ON/OFF">
+              <input id="autoArchiveToggle" type="checkbox" onchange="toggleAutoArchive(this.checked)" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+
+          <!-- Custom Archive Drive Folder Link -->
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <label class="form-label" style="margin:0;">📂 ആർക്കൈവ് Google Drive ഫോൾഡർ ലിങ്ക് (ഓപ്ഷണൽ)</label>
+              <a id="openArchiveFolderLink" href="#" target="_blank" rel="noopener" class="btn btn-soft btn-xs" style="display:none;">📂 തുറക്കുക</a>
+            </div>
+            <input id="setArchiveFolderLink" type="text" class="form-control" style="margin-bottom:7px;" placeholder="https://drive.google.com/drive/folders/..." />
+            <div id="archiveFolderStatus" style="font-size:11.5px;color:#475569;margin-bottom:8px;"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="saveArchiveFolderBtn" type="button" class="btn btn-primary btn-xs" onclick="saveCustomDriveFolder('archive', false)">💾 ഫോൾഡർ ലിങ്ക് സേവ് ചെയ്യുക</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="saveCustomDriveFolder('archive', true)">🔄 ഡിഫോൾട്ട് ഫോൾഡർ</button>
+            </div>
+            <div id="archiveFolderFeedback" style="display:none;border-radius:8px;padding:7px 9px;font-size:11.8px;font-weight:700;margin-top:8px;"></div>
+          </div>
+
+          <!-- Manual Archive Controls -->
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:10px;">
+            <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">🗂️ മാനുവൽ ആർക്കൈവ് (Manual Archive Now)</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
+              <select id="manualArchiveYear" class="form-control" style="flex:1;min-width:155px;" onchange="renderArchiveSection()"></select>
+              <button id="manualArchiveBtn" type="button" class="btn btn-primary btn-sm" onclick="runManualArchiveNow()">📦 ഇപ്പോൾ ആർക്കൈവ് ചെയ്യുക</button>
+            </div>
+            <div id="archivePreviewInfo" style="font-size:11.8px;color:#475569;line-height:1.45;"></div>
+          </div>
+
+          <div style="font-size:11.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:7px 9px;margin-bottom:10px;">
+            🛡️ <strong>സുരക്ഷിതം:</strong> <strong>ACTIVE</strong> ഉംറ ഫണ്ട് അംഗങ്ങളെയും <strong>OPEN / ONGOING</strong> ബാച്ചുകളെയും ഒരിക്കലും ആർക്കൈവ് ചെയ്യില്ല. മറ്റൊരു Gmail-ലെ Drive ഫോൾഡർ ആണെങ്കിൽ ആ ഫോൾഡർ Google Sheet ഉള്ള Gmail-ലേക്ക് <strong>Editor</strong> ആയി Share ചെയ്യണം.
+          </div>
+
+          <div id="archivesHistoryBox"></div>
+        </div>
+      </div>
+
       <div class="card">
         <h3 style="margin-bottom:10px;">🔐 സുരക്ഷ & ലോഗൗട്ട് (Security & Logout)</h3>
         <div class="helper-banner" style="margin-bottom:12px;">
@@ -2265,8 +2401,10 @@ const DEFAULT_LOGO_B64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMoAAABg
 const DEFAULT_SIG_B64 = "data:image/png;base64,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";
 
 /* ==================== APP STATE & DEMO SEED ==================== */
-const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw07kPnV40HXdcIvDXHg9LB0i3Wf4LLjCBwizEfeJPIup6Z7HzmgneifF3DSH_3xT-R/exec'; // Live Bakkah Hajj Umrah Apps Script Web App URL
-const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1QzxsRMlsUQ176Vtelrr-eApMsWCTKPCmbpEOq78bP_4/edit';
+const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyWU23hJdLpBh5i-yFgKV_uZt1Fn2tpWc9dGXVr4O4gw4BYCDt68-YSYJnf6IArKgnn/exec'; // Live Bakkah Hajj Umrah Apps Script Web App URL
+const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1eq9fs0t7Nxkwqv77GamFiGD-DRkHyEPNCR1VqFoIkbU/edit';
+const LEGACY_SCRIPT_URLS = ['https://script.google.com/macros/s/AKfycbw07kPnV40HXdcIvDXHg9LB0i3Wf4LLjCBwizEfeJPIup6Z7HzmgneifF3DSH_3xT-R/exec'];
+const LEGACY_SHEET_IDS = ['1QzxsRMlsUQ176Vtelrr-eApMsWCTKPCmbpEOq78bP_4'];
 const STORAGE_KEY_STATE = 'bakkah_app_state_v1';
 const STORAGE_KEY_QUEUE = 'bakkah_sync_queue_v1';
 const STORAGE_KEY_CFG     = 'bakkah_app_cfg_v1';
@@ -2336,7 +2474,13 @@ function getDefaultState() {
       sarRate: '22.50',
       defaultReceivedBy: '',
       logoDataUrl: '',
-      sigDataUrl: ''
+      sigDataUrl: '',
+      photoFolderId: '',
+      photoFolderName: '',
+      archiveFolderId: '',
+      archiveFolderName: '',
+      autoArchiveEnabled: '0',
+      lastAutoArchiveYear: ''
     },
     // Pre-seeded with real structure matching their Umrah Instalment sheet for immediate testing!
     fundMembers: [
@@ -2377,7 +2521,8 @@ function getDefaultState() {
       { annId:'ANN_2', batchId:'BCH_1', date:'2026-12-29', title:'എയർപോർട്ട് റിപ്പോർട്ടിംഗ് സമയം', message:'എല്ലാ തീർത്ഥാടകരും യാത്രാ ദിവസം രാവിലെ 7 മണിക്ക് കരിപ്പൂർ എയർപോർട്ടിൽ എത്തിച്ചേരണം.', postedBy:'AMEER', sourceType:'AMEER', audience:'PILGRIM', postedByName:'Usthad Ameer' }
     ],
     attendance: [],
-    duas: DEFAULT_DUAS.map(d => Object.assign({}, d))
+    duas: DEFAULT_DUAS.map(d => Object.assign({}, d)),
+    archives: []
   };
 }
 
@@ -2390,18 +2535,44 @@ function loadLocalState() {
     const raw = localStorage.getItem(STORAGE_KEY_STATE);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return Object.assign(getDefaultState(), parsed);
+      const merged = Object.assign(getDefaultState(), parsed);
+      if (merged.settings && merged.settings.spreadsheetUrl) {
+        const curUrl = String(merged.settings.spreadsheetUrl);
+        if (LEGACY_SHEET_IDS.some(id => curUrl.includes(id))) {
+          merged.settings.spreadsheetUrl = DEFAULT_SHEET_URL;
+        }
+      }
+      return merged;
     }
   } catch (e) {}
   return getDefaultState();
 }
 function saveLocalState() {
-  try { localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state)); } catch (e) {}
+  try {
+    localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+  } catch (e) {
+    // Quota guard: if base64 photos ever overflow localStorage, store light copy without inline base64 photos
+    try {
+      const light = Object.assign({}, state, {
+        pilgrims: (state.pilgrims || []).map(p => {
+          if (p.photoDataUrl && String(p.photoDataUrl).startsWith('data:image/')) {
+            return Object.assign({}, p, { photoDataUrl: '' });
+          }
+          return p;
+        })
+      });
+      localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(light));
+    } catch (e2) {}
+  }
 }
 function loadCfg() {
   try {
     const c = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || '{}');
-    if (!c.scriptUrl && DEFAULT_SCRIPT_URL) c.scriptUrl = DEFAULT_SCRIPT_URL;
+    const savedUrl = String(c.scriptUrl || '').trim();
+    if ((!savedUrl || LEGACY_SCRIPT_URLS.includes(savedUrl)) && DEFAULT_SCRIPT_URL) {
+      c.scriptUrl = DEFAULT_SCRIPT_URL;
+      try { localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(c)); } catch (e0) {}
+    }
     return c;
   } catch (e) { return DEFAULT_SCRIPT_URL ? { scriptUrl: DEFAULT_SCRIPT_URL } : {}; }
 }
@@ -2643,6 +2814,7 @@ function mergeServerState(srv) {
   state.announcements = srv.announcements || [];
   state.attendance = srv.attendance || [];
   if (Array.isArray(srv.duas)) state.duas = srv.duas;
+  if (Array.isArray(srv.archives)) state.archives = srv.archives;
   saveLocalState();
   applyBranding();
 }
@@ -3478,7 +3650,20 @@ function renderDashboard() {
 }
 
 /* ==================== 2. UMRAH FUND MODULE ==================== */
+const LIST_PAGE_SIZE = 30;
+let fundDisplayLimit = LIST_PAGE_SIZE;
+let pilgrimDisplayLimit = LIST_PAGE_SIZE;
+let accountDisplayLimit = 40;
+
+function resetFundPaging() { fundDisplayLimit = LIST_PAGE_SIZE; }
+function loadMoreFunds() { fundDisplayLimit += LIST_PAGE_SIZE; renderFundSection(); }
+function resetPilgrimPaging() { pilgrimDisplayLimit = LIST_PAGE_SIZE; }
+function loadMorePilgrims() { pilgrimDisplayLimit += LIST_PAGE_SIZE; renderPilgrimsSection(); }
+function resetAccountPaging() { accountDisplayLimit = 40; }
+function loadMoreAccounts() { accountDisplayLimit += 40; renderAccountsSection(); }
+
 function setFundFilter(f) {
+  fundDisplayLimit = LIST_PAGE_SIZE;
   state.fundFilter = f || 'ALL';
   const sel = document.getElementById('fundFilterSelect');
   if (sel && sel.value !== state.fundFilter) sel.value = state.fundFilter;
@@ -3548,7 +3733,8 @@ function renderFundSection() {
     return;
   }
 
-  container.innerHTML = list.map(m => {
+  const visibleFunds = list.slice(0, fundDisplayLimit);
+  container.innerHTML = visibleFunds.map(m => {
     const st = String(m.status || 'ACTIVE').toUpperCase();
     const badgeCls = st === 'ACTIVE' ? 'badge-green' : (st === 'TRANSFERRED' ? 'badge-blue' : 'badge-gray');
     const target = Number(m.targetAmount) || 0;
@@ -3606,7 +3792,9 @@ function renderFundSection() {
         </div>
       </div>
     </div>`;
-  }).join('');
+  }).join('') + (list.length > visibleFunds.length
+    ? `<div class="load-more-wrap"><button class="btn btn-soft btn-sm" onclick="loadMoreFunds()">⬇️ കൂടുതൽ കാണുക (${visibleFunds.length} / ${list.length})</button></div>`
+    : '');
 }
 
 function getNextFundAccNo() {
@@ -4423,13 +4611,14 @@ function renderPilgrimsSection() {
     return;
   }
 
-  el.innerHTML = list.map(p => {
+  const visiblePilgrims = list.slice(0, pilgrimDisplayLimit);
+  el.innerHTML = visiblePilgrims.map(p => {
     const expWarn = isPassportExpiringSoon(p.passportExpiry);
     const bal = Number(p.balance) || 0;
     return `<div class="member-card">
       <div class="mc-top-row" style="align-items:flex-start;">
         <div class="mc-title-group" style="align-items:flex-start;">
-          ${p.photoDataUrl ? `<img src="${p.photoDataUrl}" alt="${esc(p.name)}" class="pilgrim-avatar-sm" />` : ''}
+          ${p.photoDataUrl ? `<img src="${p.photoDataUrl}" alt="${esc(p.name)}" class="pilgrim-avatar-sm" referrerpolicy="no-referrer" loading="lazy" />` : ''}
           <div style="min-width:0;flex:1;">
             <div class="mc-name">${esc(p.name)}</div>
             ${p.linkedFundAcc ? `<div style="margin-top:3px;"><span class="badge badge-blue">Fund #${esc(p.linkedFundAcc)} Transferred</span></div>` : ''}
@@ -4486,7 +4675,9 @@ function renderPilgrimsSection() {
         `}
       </div>
     </div>`;
-  }).join('');
+  }).join('') + (list.length > visiblePilgrims.length
+    ? `<div class="load-more-wrap"><button class="btn btn-soft btn-sm" onclick="loadMorePilgrims()">⬇️ കൂടുതൽ കാണുക (${visiblePilgrims.length} / ${list.length})</button></div>`
+    : '');
 }
 
 let tempPilgrimPhoto = '';
@@ -4527,7 +4718,7 @@ function openPilgrimModal(pilgrimId) {
   document.getElementById('formModalBody').innerHTML = `
     <div class="pilgrim-photo-box">
       <div id="plPhotoPreview" class="pilgrim-photo-preview">
-        ${tempPilgrimPhoto ? `<img src="${tempPilgrimPhoto}" alt="Photo" />` : '👤'}
+        ${tempPilgrimPhoto ? `<img src="${tempPilgrimPhoto}" alt="Photo" referrerpolicy="no-referrer" />` : '👤'}
       </div>
       <div style="flex:1;min-width:0;">
         <div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">📸 തീർത്ഥാടകന്റെ ഫോട്ടോ (ID Card Photo)</div>
@@ -4538,7 +4729,7 @@ function openPilgrimModal(pilgrimId) {
           </label>
           <button id="plPhotoClearBtn" type="button" class="btn btn-outline btn-xs" style="color:var(--danger);display:${tempPilgrimPhoto?'inline-flex':'none'};" onclick="clearPilgrimPhoto()">🗑️ നീക്കുക</button>
         </div>
-        <small style="color:var(--muted);font-size:11px;display:block;margin-top:3px;">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്താൽ ഡിജിറ്റൽ ID കാർഡിൽ തനിയെ തെളിയും.</small>
+        <small style="color:var(--muted);font-size:11px;display:block;margin-top:3px;">ഇവിടെ അപ്‌ലോഡ് ചെയ്താൽ ഫോട്ടോ തനിയെ Google Drive-ൽ സേവ് ആകും (ആപ്പ് വേഗത്തിൽ നിൽക്കും).</small>
       </div>
     </div>
     ${!p && activeFunds.length ? `
@@ -5106,12 +5297,13 @@ function renderAccountsSection() {
   sel.innerHTML = `<option value="ALL">എല്ലാ എൻട്രികളും</option><option value="">Office / General</option>` +
     state.batches.map(b => `<option value="${esc(b.batchId)}" ${cur===b.batchId?'selected':''}>${esc(b.title)}</option>`).join('');
 
-  const rows = state.accounts.filter(a => sel.value === 'ALL' || (a.batchId || '') === sel.value);
+  const rows = state.accounts.filter(a => sel.value === 'ALL' || (a.batchId || '') === sel.value).slice().reverse();
+  const visibleRows = rows.slice(0, accountDisplayLimit);
   document.getElementById('accountsTableContainer').innerHTML = `
     <div class="table-wrap"><table>
       <thead><tr><th>തീയതി</th><th>Type</th><th>Category</th><th>വിവരണം</th><th>Mode</th><th>തുക</th><th></th></tr></thead>
       <tbody>
-        ${rows.length ? rows.map(a => `<tr>
+        ${visibleRows.length ? visibleRows.map(a => `<tr>
           <td>${fmtDisplayDate(a.date)}</td>
           <td><span class="badge ${a.type==='INCOME'?'badge-green':'badge-red'}">${esc(a.type)}</span></td>
           <td>${esc(a.category)}</td>
@@ -5122,6 +5314,7 @@ function renderAccountsSection() {
         </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);">എൻട്രികൾ ഒന്നുമില്ല.</td></tr>'}
       </tbody>
     </table></div>
+    ${rows.length > visibleRows.length ? `<div class="load-more-wrap"><button class="btn btn-soft btn-xs" onclick="loadMoreAccounts()">⬇️ കൂടുതൽ കാണുക (${visibleRows.length} / ${rows.length})</button></div>` : ''}
   `;
 
   // Agents
@@ -6598,7 +6791,7 @@ function renderDirectIdCard(p, b) {
         <div style="font-size:10.5px;opacity:.9;">PILGRIM IDENTITY CARD • ${esc(p.batchTitle || b.title || '')}</div>
       </div>
       <div class="id-card-body">
-        ${p.photoDataUrl ? `<div class="id-photo-wrap"><div class="id-photo-frame"><img src="${p.photoDataUrl}" alt="${esc(p.name)}" /></div></div>` : ''}
+        ${p.photoDataUrl ? `<div class="id-photo-wrap"><div class="id-photo-frame"><img id="idCardPilgrimPhoto" src="${p.photoDataUrl}" alt="${esc(p.name)}" referrerpolicy="no-referrer" /></div></div>` : ''}
         <div style="text-align:center;font-size:17px;font-weight:800;color:#064e3b;margin-bottom:8px;">${esc(p.name)}</div>
         <div class="id-row"><span>Place / Mobile</span><strong>${esc(p.place||'-')} • ${esc(p.mobile||'-')}</strong></div>
         <div class="id-row"><span>Passport No</span><strong>${esc(p.passportNo||'-')}</strong></div>
@@ -6626,13 +6819,41 @@ function renderDirectIdCard(p, b) {
   }, 80);
 }
 
+async function hydrateDrivePhotoForCapture(imgEl) {
+  if (!imgEl) return;
+  const src = imgEl.getAttribute('src') || '';
+  if (!src || src.startsWith('data:') || !src.includes('drive.google.com')) return;
+  const url = (cfg.scriptUrl || '').trim();
+  if (!url || !navigator.onLine) return;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'getDrivePhotoBase64', payload: { url: src } })
+    });
+    const data = JSON.parse(await res.text());
+    if (data && data.ok && data.dataUrl) {
+      await new Promise(resolve => {
+        imgEl.onload = resolve;
+        imgEl.onerror = resolve;
+        imgEl.src = data.dataUrl;
+        setTimeout(resolve, 2500);
+      });
+    }
+  } catch (e) {}
+}
+
 async function downloadIdCardPng(name) {
+  toast('🪪 ID കാർഡ് തയ്യാറാക്കുന്നു...');
   const el = document.getElementById('idCardCapture');
+  const photoImg = document.getElementById('idCardPilgrimPhoto');
+  if (photoImg) await hydrateDrivePhotoForCapture(photoImg);
   const canvas = await captureElementWithImages(el, 2.4);
   const a = document.createElement('a');
   a.download = `Bakkah_ID_${name.replace(/\s+/g, '_')}.png`;
   a.href = canvas.toDataURL('image/png');
   a.click();
+  toast('🖼️ ID കാർഡ് PNG ഡൗൺലോഡ് ചെയ്തു');
 }
 
 /* ==================== SEPARATE OFFICIAL RECEIPT & UMRAH FUND SLIP RENDERER ==================== */
@@ -7525,6 +7746,314 @@ function renderSettingsFields() {
       ? `<strong>സിങ്ക് സ്റ്റാറ്റസ്:</strong> ക്യൂവിൽ ബാക്കിയുള്ളവ: <strong>${syncQueue.length}</strong> &nbsp; ${syncQueue.length ? '<button class="btn btn-primary btn-xs" onclick="flushOfflineQueue()">⬆️ ഇപ്പോൾ സിങ്ക് ചെയ്യുക</button>' : '✅ എല്ലാം അപ്‌ഡേറ്റ് ആണ്'}`
       : 'ഇപ്പോൾ ലോക്കൽ / ഓഫ്‌ലൈൻ മോഡിലാണ്. മുകളിൽ Apps Script URL നൽകി സേവ് ചെയ്താൽ Google Sheets-മായി ലൈവ് സിങ്ക് ആകും.';
   }
+  renderArchiveSection();
+}
+
+/* ==================== DRIVE PHOTO MIGRATION & YEARLY ARCHIVE UI ==================== */
+function countArchivableForYear(targetYear) {
+  const isAll = targetYear === 'ALL';
+  const cutoff = isAll ? 9999 : parseInt(targetYear, 10);
+  const getYr = (s) => { const m = String(s || '').match(/(\d{4})/); return m ? parseInt(m[1], 10) : 0; };
+
+  const closedFunds = (state.fundMembers || []).filter(m => {
+    const st = String(m.status || 'ACTIVE').toUpperCase();
+    const y = getYr(m.closedDate || m.openedDate);
+    return (st === 'CLOSED' || st === 'TRANSFERRED') && (isAll || (y > 0 && y <= cutoff));
+  });
+  const doneBatches = (state.batches || []).filter(b => {
+    const st = String(b.status || 'OPEN').toUpperCase();
+    const y = getYr(b.returnDate || b.departDate);
+    return st === 'COMPLETED' && (isAll || (y > 0 && y <= cutoff));
+  });
+  const batchIds = new Set(doneBatches.map(b => String(b.batchId)));
+  const donePilgrims = (state.pilgrims || []).filter(p => batchIds.has(String(p.batchId)));
+  return { fundCount: closedFunds.length, batchCount: doneBatches.length, pilgrimCount: donePilgrims.length };
+}
+
+function extractDriveFolderIdClient(input) {
+  const s = String(input || '').trim();
+  if (!s) return '';
+  let m = s.match(/\/folders\/([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  m = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  if (/^[a-zA-Z0-9_-]{15,}$/.test(s)) return s;
+  return '';
+}
+
+function showDriveFolderFeedback(kind, type, msg) {
+  const el = document.getElementById(kind === 'photo' ? 'photoFolderFeedback' : 'archiveFolderFeedback');
+  if (!el) return;
+  if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+  el.style.display = 'block';
+  if (type === 'ok') {
+    el.style.background = '#ecfdf5';
+    el.style.border = '1px solid #a7f3d0';
+    el.style.color = '#065f46';
+  } else {
+    el.style.background = '#fee2e2';
+    el.style.border = '1px solid #fca5a5';
+    el.style.color = '#991b1b';
+  }
+  el.textContent = msg;
+}
+
+async function saveCustomDriveFolder(kind, resetToDefault) {
+  showDriveFolderFeedback(kind, '', '');
+  if (!cfg.scriptUrl || !navigator.onLine) {
+    const m = '⚠️ Drive ഫോൾഡർ മാറ്റാൻ ഇന്റർനെറ്റ് കണക്ഷൻ ആവശ്യമാണ്.';
+    showDriveFolderFeedback(kind, 'err', m);
+    toast(m);
+    return;
+  }
+  const inputId = kind === 'photo' ? 'setPhotoFolderLink' : 'setArchiveFolderLink';
+  const btnId = kind === 'photo' ? 'savePhotoFolderBtn' : 'saveArchiveFolderBtn';
+  const rawVal = resetToDefault ? '' : (document.getElementById(inputId)?.value || '').trim();
+
+  if (!resetToDefault && rawVal && !extractDriveFolderIdClient(rawVal)) {
+    const m = '⚠️ ശരിയായ Google Drive ഫോൾഡർ ലിങ്ക് പേസ്റ്റ് ചെയ്യുക (ഉദാ: https://drive.google.com/drive/folders/...)';
+    showDriveFolderFeedback(kind, 'err', m);
+    toast(m, 3500);
+    return;
+  }
+
+  const btn = document.getElementById(btnId);
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ പരിശോധിക്കുന്നു...'; }
+
+  const payload = kind === 'photo' ? { photoFolderLink: rawVal } : { archiveFolderLink: rawVal };
+  const res = await apiCall('saveDriveFolders', payload, false);
+
+  if (btn) { btn.disabled = false; btn.textContent = '💾 ഫോൾഡർ ലിങ്ക് സേവ് ചെയ്യുക'; }
+
+  if (!res || !res.ok) {
+    const errMsg = (res && res.error) ? res.error : 'ഫോൾഡർ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല — Code_v12.js അപ്‌ഡേറ്റ് ചെയ്യുക.';
+    showDriveFolderFeedback(kind, 'err', '❌ ' + errMsg);
+    toast('❌ ' + errMsg, 4500);
+    return;
+  }
+
+  const fInfo = res.folders && (kind === 'photo' ? res.folders.photoFolder : res.folders.archiveFolder);
+  if (resetToDefault || !rawVal) {
+    if (kind === 'photo') { state.settings.photoFolderId = ''; state.settings.photoFolderName = ''; }
+    else { state.settings.archiveFolderId = ''; state.settings.archiveFolderName = ''; }
+    saveLocalState();
+    renderArchiveSection();
+    const okMsg = kind === 'photo'
+      ? '✅ ഡിഫോൾട്ട് ഫോട്ടോ ഫോൾഡറിലേക്ക് (Bakkah_Pilgrim_Photos) മാറ്റി!'
+      : '✅ ഡിഫോൾട്ട് ആർക്കൈവ് ഫോൾഡറിലേക്ക് (Bakkah_Yearly_Archives) മാറ്റി!';
+    showDriveFolderFeedback(kind, 'ok', okMsg);
+    toast(okMsg);
+  } else {
+    if (fInfo && fInfo.id) {
+      if (kind === 'photo') { state.settings.photoFolderId = fInfo.id; state.settings.photoFolderName = fInfo.name || ''; }
+      else { state.settings.archiveFolderId = fInfo.id; state.settings.archiveFolderName = fInfo.name || ''; }
+      saveLocalState();
+    }
+    renderArchiveSection();
+    const fName = (fInfo && fInfo.name) ? ` "${fInfo.name}"` : '';
+    const okMsg = `✅ Google Drive ഫോൾഡർ${fName} വിജയകരമായി കണക്ട് ചെയ്തു!`;
+    showDriveFolderFeedback(kind, 'ok', okMsg);
+    toast(okMsg, 3500);
+  }
+}
+
+function renderArchiveSection() {
+  // 0. Custom Drive Folder Link Inputs & Status
+  const s = state.settings || {};
+  const pId = String(s.photoFolderId || '').trim();
+  const pName = String(s.photoFolderName || '').trim();
+  const pInp = document.getElementById('setPhotoFolderLink');
+  const pSt = document.getElementById('photoFolderStatus');
+  const pOpen = document.getElementById('openPhotoFolderLink');
+  if (pInp && document.activeElement !== pInp) {
+    pInp.value = pId ? `https://drive.google.com/drive/folders/${pId}` : '';
+  }
+  if (pSt) {
+    pSt.innerHTML = pId
+      ? `✅ നിലവിലെ ഫോൾഡർ: <strong>${esc(pName || 'Linked Drive Folder')}</strong>`
+      : '📁 നിലവിൽ: <strong>ഡിഫോൾട്ട് (Bakkah_Pilgrim_Photos)</strong> — ഒഴിച്ചിട്ടാൽ തനിയെ സൃഷ്ടിക്കും.';
+  }
+  if (pOpen) {
+    pOpen.style.display = pId ? 'inline-flex' : 'none';
+    if (pId) pOpen.href = `https://drive.google.com/drive/folders/${pId}`;
+  }
+
+  const aId = String(s.archiveFolderId || '').trim();
+  const aName = String(s.archiveFolderName || '').trim();
+  const aInp = document.getElementById('setArchiveFolderLink');
+  const aSt = document.getElementById('archiveFolderStatus');
+  const aOpen = document.getElementById('openArchiveFolderLink');
+  if (aInp && document.activeElement !== aInp) {
+    aInp.value = aId ? `https://drive.google.com/drive/folders/${aId}` : '';
+  }
+  if (aSt) {
+    aSt.innerHTML = aId
+      ? `✅ നിലവിലെ ഫോൾഡർ: <strong>${esc(aName || 'Linked Drive Folder')}</strong>`
+      : '📁 നിലവിൽ: <strong>ഡിഫോൾട്ട് (Bakkah_Yearly_Archives)</strong> — ഒഴിച്ചിട്ടാൽ തനിയെ സൃഷ്ടിക്കും.';
+  }
+  if (aOpen) {
+    aOpen.style.display = aId ? 'inline-flex' : 'none';
+    if (aId) aOpen.href = `https://drive.google.com/drive/folders/${aId}`;
+  }
+
+  // 1. Photo Migration Status
+  const pBox = document.getElementById('photoMigrationBox');
+  const pBtn = document.getElementById('migratePhotosBtn');
+  if (pBox) {
+    const b64Count = (state.pilgrims || []).filter(p => p.photoDataUrl && String(p.photoDataUrl).startsWith('data:image/')).length;
+    const driveCount = (state.pilgrims || []).filter(p => p.photoDataUrl && String(p.photoDataUrl).includes('drive.google.com')).length;
+    pBox.innerHTML = `Google Drive-ലുള്ള ഫോട്ടോകൾ: <strong>${driveCount}</strong> &nbsp;•&nbsp; ഷീറ്റിൽ പഴയ രീതിയിലുള്ളവ: <strong style="color:${b64Count>0?'#d97706':'#065f46'};">${b64Count}</strong>`;
+    if (pBtn) {
+      pBtn.style.display = b64Count > 0 ? 'inline-flex' : 'none';
+      pBtn.textContent = `☁️ പഴയ ${b64Count} ഫോട്ടോകൾ Drive-ലേക്ക് മാറ്റുക`;
+    }
+  }
+
+  // 2. Auto Yearly Archive Toggle State
+  const isOn = String((state.settings && state.settings.autoArchiveEnabled) || '0') === '1';
+  const chk = document.getElementById('autoArchiveToggle');
+  const row = document.getElementById('autoArchiveRow');
+  const desc = document.getElementById('autoArchiveDesc');
+  if (chk) chk.checked = isOn;
+  if (row) row.classList.toggle('is-on', isOn);
+  if (desc) {
+    const lastYr = (state.settings && state.settings.lastAutoArchiveYear) ? ` (അവസാനം ചെയ്തത്: ${state.settings.lastAutoArchiveYear})` : '';
+    desc.textContent = isOn
+      ? `🟢 ഓൺ ആണ് — എല്ലാ വർഷവും ജനുവരി 1-ന് കഴിഞ്ഞ വർഷത്തെ Closed/Completed വിവരങ്ങൾ തനിയെ Archive Sheet-ലേക്ക് മാറ്റും.${lastYr}`
+      : '⚪ ഓഫ് ആണ് — ഓൺ ആക്കിയാൽ എല്ലാ വർഷവും തനിയെ ആർക്കൈവ് നടക്കും.';
+  }
+
+  // 3. Manual Archive Year Dropdown & Live Preview
+  const yrSel = document.getElementById('manualArchiveYear');
+  if (yrSel) {
+    const curYr = new Date().getFullYear();
+    const prevVal = yrSel.value;
+    const options = [
+      { v: String(curYr - 1), t: `${curYr - 1} & അതിന് മുൻപുള്ളവ (കഴിഞ്ഞ വർഷം)` },
+      { v: String(curYr), t: `${curYr} വരെയുള്ളവ (ഈ വർഷം ഉൾപ്പെടെ)` },
+      { v: 'ALL', t: 'എല്ലാ Closed / Completed വിവരങ്ങളും (All)' }
+    ];
+    if (!yrSel.options.length) {
+      yrSel.innerHTML = options.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+      yrSel.value = String(curYr - 1);
+    } else if (prevVal) {
+      yrSel.value = prevVal;
+    }
+    const counts = countArchivableForYear(yrSel.value);
+    const infoEl = document.getElementById('archivePreviewInfo');
+    if (infoEl) {
+      const tot = counts.fundCount + counts.batchCount;
+      infoEl.innerHTML = tot > 0
+        ? `തിരഞ്ഞെടുത്ത പരിധിയിൽ ആർക്കൈവ് ചെയ്യാനുള്ളവ: <strong>${counts.fundCount} Closed/Transferred ഫണ്ട് അംഗങ്ങൾ</strong>, <strong>${counts.batchCount} Completed ബാച്ചുകൾ</strong> (${counts.pilgrimCount} തീർത്ഥാടകർ).`
+        : 'ഈ പരിധിയിൽ Closed ആയ ഫണ്ട് അംഗങ്ങളോ Completed ആയ ബാച്ചുകളോ നിലവിലില്ല.';
+    }
+  }
+
+  // 4. Past Archives History
+  const histEl = document.getElementById('archivesHistoryBox');
+  if (histEl) {
+    const list = (state.archives || []).slice().reverse();
+    if (!list.length) {
+      histEl.innerHTML = '<small style="color:var(--muted);">ഇതുവരെ ആർക്കൈവ് ഫയലുകൾ ഒന്നും സൃഷ്ടിച്ചിട്ടില്ല.</small>';
+    } else {
+      histEl.innerHTML = `<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px;">📚 മുൻകാല ആർക്കൈവുകൾ (${list.length})</div>` +
+        list.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;flex-wrap:wrap;">
+          <div style="min-width:0;flex:1;">
+            <strong style="font-size:12.8px;">📦 Archive ${esc(a.year)}</strong>
+            <span class="badge ${String(a.mode)==='AUTO'?'badge-green':'badge-blue'}" style="margin-left:4px;">${esc(a.mode || 'MANUAL')}</span>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(a.archivedAt || '')} • ${esc(a.summary || '')}</div>
+          </div>
+          ${a.sheetUrl ? `<a href="${esc(a.sheetUrl)}" target="_blank" rel="noopener" class="btn btn-wa btn-xs">📊 തുറക്കുക</a>` : ''}
+        </div>`).join('');
+    }
+  }
+}
+
+async function migrateOldPhotosToDrive() {
+  if (!cfg.scriptUrl || !navigator.onLine) {
+    toast('⚠️ Drive-ലേക്ക് ഫോട്ടോ മാറ്റാൻ ഇന്റർനെറ്റ് കണക്ഷൻ ആവശ്യമാണ്');
+    return;
+  }
+  const btn = document.getElementById('migratePhotosBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Drive-ലേക്ക് അപ്‌ലോഡ് ചെയ്യുന്നു...'; }
+  const res = await apiCall('migratePhotosToDrive', {}, false);
+  if (btn) { btn.disabled = false; }
+  if (res && res.ok) {
+    renderAll();
+    if (res.failed > 0 && res.migrated === 0) {
+      toast('⚠️ Drive അനുമതിക്കായി Apps Script-ൽ Code_v11.js അപ്‌ഡേറ്റ് ചെയ്ത് setupDatabase ഒരു തവണ Run ചെയ്യുക.', 5000);
+    } else {
+      toast(`✅ ${res.migrated} ഫോട്ടോകൾ Google Drive-ലേക്ക് മാറ്റി!`);
+    }
+  } else {
+    toast('❌ ' + (res && res.error ? res.error : 'Migration failed — Code_v11.js അപ്‌ഡേറ്റ് ചെയ്യുക'), 4000);
+  }
+  renderArchiveSection();
+}
+
+async function toggleAutoArchive(enabled) {
+  if (!cfg.scriptUrl || !navigator.onLine) {
+    toast('⚠️ ഓട്ടോ ആർക്കൈവ് മാറ്റാൻ ഇന്റർനെറ്റ് കണക്ഷൻ ആവശ്യമാണ്');
+    const chk = document.getElementById('autoArchiveToggle');
+    if (chk) chk.checked = !enabled;
+    return;
+  }
+  const res = await apiCall('setAutoArchive', { enabled }, false);
+  if (!res || !res.ok) {
+    const chk = document.getElementById('autoArchiveToggle');
+    if (chk) chk.checked = !enabled;
+    toast('❌ ' + (res && res.error ? res.error : 'Apps Script-ൽ Code_v11.js അപ്‌ഡേറ്റ് ചെയ്യുക'), 4000);
+    return;
+  }
+  state.settings.autoArchiveEnabled = enabled ? '1' : '0';
+  saveLocalState();
+  renderArchiveSection();
+  if (enabled && res.triggerSynced === false) {
+    toast('✅ ഓട്ടോ ആർക്കൈവ് ഓൺ ആക്കി — ട്രിഗർ അനുമതിക്കായി Apps Script-ൽ Code_v11.js Deploy ചെയ്യുക.', 5000);
+  } else {
+    toast(enabled ? '✅ ഓട്ടോ വാർഷിക ആർക്കൈവ് ഓൺ ആക്കി!' : '⚪ ഓട്ടോ വാർഷിക ആർക്കൈവ് ഓഫ് ആക്കി!');
+  }
+}
+
+async function runManualArchiveNow() {
+  if (!cfg.scriptUrl || !navigator.onLine) {
+    toast('⚠️ മാനുവൽ ആർക്കൈവ് ചെയ്യാൻ ഇന്റർനെറ്റ് കണക്ഷൻ ആവശ്യമാണ്');
+    return;
+  }
+  const year = document.getElementById('manualArchiveYear')?.value || 'ALL';
+  const counts = countArchivableForYear(year);
+  if (counts.fundCount === 0 && counts.batchCount === 0) {
+    toast('ഈ പരിധിയിൽ ആർക്കൈവ് ചെയ്യാൻ Closed/Completed വിവരങ്ങൾ ഒന്നുമില്ല');
+    return;
+  }
+  const ok = await showDeleteConfirm({
+    title: '📦 വാർഷിക ആർക്കൈവ് ചെയ്യാൻ ഉറപ്പാണോ?',
+    detailHtml: `<strong>പരിധി: ${year === 'ALL' ? 'എല്ലാ Closed / Completed വിവരങ്ങളും' : year + ' & അതിന് മുൻപുള്ളവ'}</strong><br/>` +
+      `• Closed/Transferred ഫണ്ട് അംഗങ്ങൾ: <strong>${counts.fundCount}</strong><br/>` +
+      `• Completed ബാച്ചുകൾ: <strong>${counts.batchCount}</strong> (${counts.pilgrimCount} തീർത്ഥാടകർ)<br/><br/>` +
+      `ഇവയെല്ലാം Google Drive-ലെ <strong>Bakkah_Yearly_Archives</strong> ഫോൾഡറിൽ പുതിയ Archive Google Sheet ആയി സേവ് ചെയ്ത ശേഷമാണ് ലൈവ് ഷീറ്റിൽ നിന്ന് മാറ്റുക.`,
+    warnText: '🛡️ ACTIVE ഉംറ ഫണ്ട് അംഗങ്ങൾക്കും OPEN ബാച്ചുകൾക്കും ഒരു മാറ്റവും വരില്ല!',
+    okLabel: '📦 ആർക്കൈവ് ചെയ്യുക'
+  });
+  if (!ok) return;
+
+  const btn = document.getElementById('manualArchiveBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ ആർക്കൈവ് ചെയ്യുന്നു...'; }
+  const res = await apiCall('runManualArchive', { year }, false);
+  if (btn) { btn.disabled = false; btn.textContent = '📦 ഇപ്പോൾ ആർക്കൈവ് ചെയ്യുക'; }
+
+  if (!res || !res.ok) {
+    toast('❌ ' + (res && res.error ? res.error : 'Archive പരാജയപ്പെട്ടു — Code_v11.js അപ്‌ഡേറ്റ് ചെയ്യുക'), 4500);
+    return;
+  }
+  if (res.nothingToArchive) {
+    toast('ℹ️ ' + res.message);
+    return;
+  }
+  renderAll();
+  toast('✅ ആർക്കൈവ് പൂർത്തിയായി! പുതിയ Archive Sheet താഴെ ലിസ്റ്റിൽ ചേർത്തു.', 4500);
 }
 
 
