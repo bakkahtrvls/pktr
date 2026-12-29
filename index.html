@@ -152,21 +152,64 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    .pill-status {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.16);
+    .topbar-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
       color: #fff;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,.22);
+      border: 1px solid rgba(255,255,255,.26);
+      position: relative;
+      transition: background .15s ease, transform .12s ease;
     }
-    .pill-status.offline { background: #b45309; }
-    .pill-status.queued { background: #d97706; }
+    .topbar-icon-btn:active {
+      transform: scale(0.93);
+      background: rgba(255,255,255,.25);
+    }
+    .topbar-icon-btn svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+    .sync-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid #064e3b;
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.9);
+      pointer-events: none;
+    }
+    .topbar-icon-btn.is-synced .sync-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.95);
+      animation: none;
+    }
+    .topbar-icon-btn.is-unsynced .sync-dot,
+    .topbar-icon-btn.is-syncing .sync-dot {
+      background: #f97316;
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.98);
+      animation: syncDotBlink 0.9s ease-in-out infinite;
+    }
+    .topbar-icon-btn.is-syncing svg {
+      animation: syncIconSpin 1s linear infinite;
+    }
+    @keyframes syncDotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.22; transform: scale(0.78); }
+    }
+    @keyframes syncIconSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
 
     /* ---- BOTTOM NAV ---- */
     .bottom-nav {
@@ -1640,8 +1683,21 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button id="syncStatusBtn" class="pill-status" onclick="manualSync()">🔄 Sync</button>
-      <button class="pill-status" onclick="lockApp()" title="വൈപ്പ് ചെയ്യാതെ ലോക്ക് ചെയ്ത് പുറത്തുകടക്കുക">🔒 ലോക്ക്</button>
+      <button id="syncStatusBtn" class="topbar-icon-btn is-synced" onclick="manualSync()" title="സിങ്ക് (Sync)" aria-label="സിങ്ക്">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+        <span class="sync-dot" aria-hidden="true"></span>
+      </button>
+      <button id="lockAppBtn" class="topbar-icon-btn" onclick="lockApp()" title="വൈപ്പ് ചെയ്യാതെ ലോക്ക് ചെയ്ത് പുറത്തുകടക്കുക" aria-label="ലോക്ക്">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -2497,9 +2553,13 @@ function isPassportExpiringSoon(expiryStr) {
 }
 
 /* ==================== API & OFFLINE SYNC ENGINE ==================== */
+let inFlightSyncs = 0;
+let lastSyncFailed = false;
+
 async function apiCall(action, payload = {}, isMutation = true) {
   const url = (cfg.scriptUrl || '').trim();
   if (!url) {
+    updateSyncBadge();
     return { ok: true, localOnly: true };
   }
   if (!navigator.onLine) {
@@ -2508,8 +2568,11 @@ async function apiCall(action, payload = {}, isMutation = true) {
       saveQueue();
       toast('ഓഫ്‌ലൈനിലാണ് — ലോക്കലായി സേവ് ചെയ്തു, നെറ്റ് വരുമ്പോൾ സിങ്ക് ആകും.');
     }
+    updateSyncBadge();
     return { ok: true, queued: true };
   }
+  inFlightSyncs++;
+  updateSyncBadge('syncing');
   try {
     const res = await fetch(url, {
       method: 'POST',
@@ -2527,16 +2590,21 @@ async function apiCall(action, payload = {}, isMutation = true) {
     try {
       data = JSON.parse(rawText);
     } catch (parseErr) {
+      lastSyncFailed = true;
       return {
         ok: false,
         error: 'Apps Script സെർവർ ശരിയായ മറുപടി നൽകിയില്ല. Web App Deploy-ൽ "Who has access: Anyone" ആണെന്ന് ഉറപ്പാക്കുക.'
       };
     }
-    if (data && data.ok && data.state) {
-      mergeServerState(data.state);
+    if (data && data.ok) {
+      lastSyncFailed = false;
+      if (data.state) mergeServerState(data.state);
+    } else {
+      lastSyncFailed = true;
     }
     return data;
   } catch (err) {
+    lastSyncFailed = true;
     if (isMutation) {
       syncQueue.push({ action, payload, ts: Date.now() });
       saveQueue();
@@ -2544,6 +2612,9 @@ async function apiCall(action, payload = {}, isMutation = true) {
       return { ok: true, queued: true };
     }
     return { ok: false, error: err.message || 'Network error' };
+  } finally {
+    inFlightSyncs = Math.max(0, inFlightSyncs - 1);
+    updateSyncBadge();
   }
 }
 
@@ -2614,12 +2685,33 @@ async function manualSync() {
 function updateSyncBadge(mode) {
   const btn = document.getElementById('syncStatusBtn');
   if (!btn) return;
-  btn.classList.remove('offline', 'queued');
-  if (mode === 'syncing') { btn.textContent = '⏳ Syncing...'; return; }
-  if (!cfg.scriptUrl) { btn.textContent = '📱 Local Mode'; return; }
-  if (!navigator.onLine) { btn.classList.add('offline'); btn.textContent = '📴 Offline (' + syncQueue.length + ')'; return; }
-  if (syncQueue.length > 0) { btn.classList.add('queued'); btn.textContent = '⬆️ Sync (' + syncQueue.length + ')'; return; }
-  btn.textContent = '☁️ Synced';
+  btn.classList.remove('is-synced', 'is-unsynced', 'is-syncing');
+  let tip = 'സിങ്ക് പൂർത്തിയായി (Synced)';
+
+  if (mode === 'syncing' || inFlightSyncs > 0) {
+    btn.classList.add('is-syncing');
+    tip = 'സിങ്ക് ചെയ്തുകൊണ്ടിരിക്കുന്നു...';
+  } else if (!cfg.scriptUrl) {
+    btn.classList.add('is-unsynced');
+    tip = 'ലോക്കൽ മോഡ് — Google Sheets സിങ്ക് ആയിട്ടില്ല';
+  } else if (!navigator.onLine) {
+    btn.classList.add('is-unsynced');
+    tip = syncQueue.length > 0
+      ? `ഓഫ്‌ലൈൻ — സിങ്ക് ചെയ്യാൻ ${syncQueue.length} എൻട്രികൾ ബാക്കി`
+      : 'ഓഫ്‌ലൈൻ — സിങ്ക് ആയിട്ടില്ല';
+  } else if (syncQueue.length > 0) {
+    btn.classList.add('is-unsynced');
+    tip = `സിങ്ക് ചെയ്യാൻ ${syncQueue.length} എൻട്രികൾ ബാക്കി`;
+  } else if (lastSyncFailed) {
+    btn.classList.add('is-unsynced');
+    tip = 'സിങ്ക് പൂർത്തിയായില്ല — വീണ്ടും ശ്രമിക്കാൻ തൊടുക';
+  } else {
+    btn.classList.add('is-synced');
+    tip = 'സിങ്ക് പൂർത്തിയായി (Synced)';
+  }
+
+  btn.title = tip;
+  btn.setAttribute('aria-label', tip);
 }
 
 window.addEventListener('online', () => { updateSyncBadge(); flushOfflineQueue(); fetchLiveSarRate(false); });
@@ -3295,7 +3387,6 @@ function renderAll() {
   renderPilgrimsSection();
   renderAccountsSection();
   renderAmeerSection();
-  renderNusukPortalBox();
   renderDuasSection();
   renderNusukPortalBox();
   fetchLiveSarRate(false);
