@@ -454,10 +454,13 @@
       display: block;
     }
     .receipt-scale-outer {
-      width: max-content;
-      min-width: 100%;
+      width: 100%;
       margin: 0 auto;
       display: block;
+    }
+    .receipt-scale-outer.is-wide {
+      width: max-content;
+      min-width: 100%;
     }
     .bakkah-receipt {
       margin: 0 auto;
@@ -670,10 +673,11 @@
       margin-bottom: 6px;
     }
     .fslip-logo-pill img {
-      max-height: 46px;
+      height: 44px;
+      width: auto;
       max-width: 170px;
-      object-fit: contain;
       display: block;
+      margin: 0 auto;
     }
     .fslip-agency {
       font-size: 14px;
@@ -812,9 +816,9 @@
       text-align: center;
     }
     .fslip-sign img {
-      max-height: 34px;
-      max-width: 110px;
-      object-fit: contain;
+      height: 32px;
+      width: auto;
+      max-width: 115px;
       display: block;
       margin: 0 auto 2px;
     }
@@ -1060,19 +1064,23 @@
       #receiptModal .modal-box { padding: 12px 10px; border-radius: 16px; }
       #receiptModal .modal-head { margin-bottom: 8px; padding-bottom: 8px; }
       #receiptModal .modal-head h3 { font-size: 14px; }
-      .fslip-header { padding: 10px 12px 9px; }
-      .fslip-logo-pill img { max-height: 38px; }
-      .fslip-badge-bar { font-size: 10.5px; padding: 5px 10px; flex-wrap: wrap; gap: 3px; }
-      .fslip-body { padding: 10px 11px; }
-      .fslip-member-name { font-size: 14px; }
+      .fslip-header { padding: 10px 10px 9px; }
+      .fslip-logo-pill img { height: 36px; width: auto; }
+      .fslip-addr { font-size: 10px; word-break: break-word; }
+      .fslip-badge-bar { font-size: 10.5px; padding: 5px 9px; flex-wrap: wrap; gap: 3px; }
+      .fslip-body { padding: 10px 10px; }
+      .fslip-member-name { font-size: 14px; word-break: break-word; }
       .fslip-paid-hero { padding: 9px; margin-bottom: 9px; }
       .fslip-paid-amt { font-size: 24px; }
-      .fslip-summary-tbl { font-size: 11.5px; }
+      .fslip-summary-tbl { font-size: 11.5px; width: 100%; }
       .fslip-summary-tbl td { padding: 5px 3px; word-break: break-word; }
-      .fslip-total-row td { font-size: 13px; padding: 7px 5px; }
+      .fslip-summary-tbl td:last-child { white-space: nowrap; }
+      .fslip-total-row td { font-size: 12.5px; padding: 7px 4px; }
       .fslip-split-note { font-size: 10.5px; flex-wrap: wrap; gap: 6px; }
-      .fslip-footer { padding: 8px 11px 10px; gap: 8px; }
-      .fslip-foot-note { font-size: 9.5px; max-width: 175px; }
+      .fslip-footer { padding: 8px 10px 10px; gap: 8px; }
+      .fslip-foot-note { font-size: 9.5px; flex: 1; min-width: 0; max-width: none; }
+      .fslip-sign { flex-shrink: 0; }
+      .fslip-sign img { height: 28px; width: auto; }
     }
 
     /* ---- RICH WARNING CONFIRM MODAL ---- */
@@ -1298,52 +1306,39 @@
       color: #92400e;
       border-color: #fde68a;
     }
-    .rcp-wa-bar {
+    .rcp-wa-hero-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      flex-wrap: wrap;
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 11px;
-      padding: 8px 10px;
-      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+      transition: transform .12s ease, background .15s ease;
     }
-    .rcp-wa-bar label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #166534;
-      white-space: nowrap;
-    }
-    .rcp-wa-bar input {
-      flex: 1;
-      min-width: 140px;
-      padding: 6px 9px;
-      border: 1.5px solid #86efac;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      background: #fff;
-      color: #0f172a;
-      outline: none;
-    }
-    .rcp-wa-bar input:focus {
-      border-color: #16a34a;
-    }
-    .rcp-primary-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
+    .rcp-wa-hero-btn:hover { background: #15803d; }
+    .rcp-wa-hero-btn:active { transform: scale(0.98); }
+    .rcp-wa-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
     }
     .rcp-secondary-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     @media (max-width: 440px) {
-      .rcp-primary-actions { grid-template-columns: 1fr; }
       .rcp-secondary-actions { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1437,7 +1432,7 @@
     </div>
     <div class="topbar-actions">
       <button id="syncStatusBtn" class="pill-status" onclick="manualSync()">🔄 Sync</button>
-      <button class="pill-status" onclick="lockApp()" title="ആപ്പ് ലോക്ക് ചെയ്യുക (Lock App)">🔒</button>
+      <button class="pill-status" onclick="lockApp()" title="വൈപ്പ് ചെയ്യാതെ ലോക്ക് ചെയ്ത് പുറത്തുകടക്കുക">🔒 ലോക്ക്</button>
     </div>
   </header>
 
@@ -1893,21 +1888,18 @@
       </div>
     </div>
 
-    <div class="rcp-wa-bar">
-      <label for="rcpWaNumberInput">📱 അയക്കേണ്ട നമ്പർ:</label>
-      <input id="rcpWaNumberInput" type="tel" inputmode="tel" placeholder="വാട്‌സാപ്പ് നമ്പർ നൽകുക" />
-    </div>
-
-    <div class="rcp-primary-actions">
-      <button class="btn btn-wa" onclick="shareReceiptWhatsApp()">💬 അയാളുടെ WhatsApp-ൽ അയക്കുക</button>
-      <button class="btn btn-primary" onclick="shareReceiptImageNative()">📤 സ്ലിപ്പ് / റസിപ്റ്റ് ഇമേജ് ഷെയർ</button>
+    <button id="rcpWaHeroBtn" class="rcp-wa-hero-btn" onclick="sendReceiptImageToWhatsApp()">
+      💬 WhatsApp-ലേക്ക് ഇമേജ് അയക്കുക
+    </button>
+    <div class="rcp-wa-hint">
+      ഇമേജ് കോപ്പി & ഗാലറിയിൽ ഡൗൺലോഡ് ആയ ശേഷം അയാളുടെ വാട്‌സാപ്പ് തുറക്കും (കീബോർഡിൽ Paste / ഗാലറിയിൽ ആദ്യ ഇമേജ്)
     </div>
 
     <div class="rcp-secondary-actions">
-      <button class="btn btn-soft btn-sm" onclick="downloadReceiptImage()">🖼️ PNG ഡൗൺലോഡ്</button>
+      <button id="receiptEditMetaBtn" class="btn btn-soft btn-sm" onclick="openReceiptEditModal()">✍️ ഒപ്പ് / കൈപ്പറ്റിയ ആൾ</button>
+      <button class="btn btn-primary btn-sm" onclick="shareReceiptImageNative()">📤 ഇമേജ് ഷെയർ</button>
+      <button class="btn btn-outline btn-sm" onclick="downloadReceiptImage()">🖼️ PNG ഡൗൺലോഡ്</button>
       <button class="btn btn-gold btn-sm" onclick="downloadReceiptPDF()">📄 PDF ഡൗൺലോഡ്</button>
-      <button class="btn btn-blue btn-sm" onclick="shareReceiptPdfNative()">📨 PDF ഷെയർ</button>
-      <button id="receiptEditMetaBtn" class="btn btn-outline btn-sm" onclick="openReceiptEditModal()">✍️ ഒപ്പ് / കൈപ്പറ്റിയ ആൾ</button>
       <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
       <button class="btn btn-outline btn-sm" onclick="closeModal('receiptModal')">← തിരികെ</button>
     </div>
@@ -1976,17 +1968,17 @@
   </div>
 </div>
 
-<!-- ==================== QUICK EDIT RECEIPT RECEIVER & SIGNATURE MODAL ==================== -->
+<!-- ==================== QUICK EDIT RECEIPT / SLIP SIGNATURE, RECEIVER & NUMBER MODAL ==================== -->
 <div class="modal-backdrop" id="receiptEditModal">
   <div class="modal-box" style="max-width:420px;">
     <div class="modal-head">
-      <h3>✍️ ഒപ്പും കൈപ്പറ്റിയ ആളും</h3>
+      <h3 id="rcpEditModalTitle">✍️ ഒപ്പും കൈപ്പറ്റിയ ആളും</h3>
       <button class="modal-close" onclick="closeModal('receiptEditModal')">&times;</button>
     </div>
     <div class="form-group">
       <label class="form-label">കൈപ്പറ്റിയ ആളുടെ പേര് (Received By)</label>
       <input id="rcpEditReceivedBy" class="form-control" placeholder="ഉദാ: Noushad VP / Office Staff" />
-      <small style="color:var(--muted);font-size:11px;">ഒഴിച്ചിട്ടാൽ റസിപ്റ്റിൽ പേര് കാണിക്കില്ല.</small>
+      <small style="color:var(--muted);font-size:11px;">സ്ലിപ്പിലും റസിപ്റ്റിലും ഒപ്പിന് താഴെ ഈ പേര് കാണിക്കും. ഒഴിച്ചിട്ടാൽ കാണിക്കില്ല.</small>
     </div>
     <div class="form-group">
       <label class="form-label">നിലവിലെ ഒപ്പ് (Authorized Signatory)</label>
@@ -1995,7 +1987,11 @@
         <button type="button" class="btn btn-soft btn-xs" onclick="openSignatureModal()">✍️ ഒപ്പ് മാറ്റുക / വരയ്ക്കുക</button>
       </div>
     </div>
-    <button type="button" class="btn btn-primary btn-block" onclick="saveReceiptMetaEdit()">✅ റസിപ്റ്റിൽ അപ്‌ഡേറ്റ് ചെയ്യുക</button>
+    <div class="form-group">
+      <label class="form-label">📱 വാട്‌സാപ്പ് നമ്പർ (ഈ തവണ അയക്കാൻ — ഓപ്ഷണൽ)</label>
+      <input id="rcpEditMobile" type="tel" inputmode="tel" class="form-control" placeholder="10 digit number" />
+    </div>
+    <button type="button" class="btn btn-primary btn-block" onclick="saveReceiptMetaEdit()">✅ സ്ലിപ്പിൽ / റസിപ്റ്റിൽ അപ്‌ഡേറ്റ് ചെയ്യുക</button>
   </div>
 </div>
 
@@ -2009,8 +2005,9 @@ const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw07kPnV40HX
 const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1QzxsRMlsUQ176Vtelrr-eApMsWCTKPCmbpEOq78bP_4/edit';
 const STORAGE_KEY_STATE = 'bakkah_app_state_v1';
 const STORAGE_KEY_QUEUE = 'bakkah_sync_queue_v1';
-const STORAGE_KEY_CFG   = 'bakkah_app_cfg_v1';
-const STORAGE_KEY_BF    = 'bakkah_bf_locks_v1';
+const STORAGE_KEY_CFG     = 'bakkah_app_cfg_v1';
+const STORAGE_KEY_BF      = 'bakkah_bf_locks_v1';
+const STORAGE_KEY_SESSION = 'bakkah_active_session_v1';
 const BF_MAX_ATTEMPTS   = 5;
 const BF_LOCK_MS        = 15 * 60 * 1000; // 15 minutes
 
@@ -2124,6 +2121,21 @@ function loadQueue() {
 function saveQueue() {
   localStorage.setItem(STORAGE_KEY_QUEUE, JSON.stringify(syncQueue));
   updateSyncBadge();
+}
+function loadSavedSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_SESSION);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function saveActiveSession(sess) {
+  try {
+    if (!sess || !sess.role) return;
+    localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(Object.assign({ savedAt: Date.now() }, sess)));
+  } catch (e) {}
+}
+function clearSavedSession() {
+  try { localStorage.removeItem(STORAGE_KEY_SESSION); } catch (e) {}
 }
 
 /* ==================== UTILITIES ==================== */
@@ -2322,6 +2334,17 @@ async function flushOfflineQueue() {
 }
 
 async function manualSync() {
+  if (currentRole === 'PILGRIM') {
+    if (!activePortalSession) {
+      toast('നിങ്ങളുടെ വിവരങ്ങൾ കാണാൻ Mobile / A/C No-ഉം PIN-ഉം നൽകുക.');
+      return;
+    }
+    updateSyncBadge('syncing');
+    const ok = await lookupPilgrimPortal(false, true);
+    updateSyncBadge();
+    if (ok) toast('✅ നിങ്ങളുടെ വിവരങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്തു!');
+    return;
+  }
   if (!cfg.scriptUrl) {
     toast('ഓഫ്‌ലൈൻ മോഡിലാണ്. Google Sheets കണക്ട് ചെയ്യാൻ Settings തുറക്കുക.');
     return;
@@ -2613,11 +2636,15 @@ async function backgroundVerifyAndSync(expectedRole, prevSecret) {
 
   if (expectedRole === 'AMEER' && srvAmeer) {
     currentAmeer = srvAmeer;
+    const saved = loadSavedSession();
+    if (saved && saved.role === 'AMEER') {
+      saved.ameer = srvAmeer;
+      saveActiveSession(saved);
+    }
   }
   applyBranding();
   renderAll();
   updateSyncBadge();
-  try { history.pushState({ bakkahLayer: 'app', sec: getHomeSectionForRole() }, ''); } catch (e) {}
 }
 
 async function handleStaffLogin() {
@@ -2642,6 +2669,7 @@ async function handleStaffLogin() {
       clearLocalRateLimit('ameer', 'login');
       currentRole = 'AMEER';
       currentAmeer = { ameerId: cachedAmeer.ameerId, name: cachedAmeer.name, mobile: cachedAmeer.mobile, batchId: cachedAmeer.batchId || 'ALL', batchTitle: cachedAmeer.batchTitle || 'All Batches' };
+      saveActiveSession({ role: 'AMEER', pin: activeSessionPin, ameer: currentAmeer });
       enterApp();
       backgroundVerifyAndSync('AMEER', cfg.secretKey || '');
       return;
@@ -2684,6 +2712,7 @@ async function handleStaffLogin() {
       }
       clearLocalRateLimit('ameer', 'login');
     }
+    saveActiveSession({ role: 'AMEER', pin: activeSessionPin, ameer: currentAmeer });
     enterApp();
     return;
   }
@@ -2717,6 +2746,7 @@ async function handleStaffLogin() {
     saveCfg();
     currentRole = 'ADMIN';
     currentAmeer = null;
+    saveActiveSession({ role: 'ADMIN', pin: activeSessionPin });
     enterApp();
     backgroundVerifyAndSync('ADMIN', prevSecret);
     return;
@@ -2765,6 +2795,7 @@ async function handleStaffLogin() {
     currentAmeer = null;
   }
 
+  saveActiveSession({ role: 'ADMIN', pin: activeSessionPin });
   enterApp();
 }
 
@@ -2808,6 +2839,7 @@ function enterApp() {
   else switchSection('portal');
   renderAll();
   updateSyncBadge();
+  try { history.pushState({ bakkahLayer: 'app', sec: getHomeSectionForRole() }, ''); } catch (e) {}
 }
 
 function clearSensitiveDomAndMemory() {
@@ -2832,9 +2864,10 @@ function clearSensitiveDomAndMemory() {
   });
 }
 
-// Fast Lock: keeps device Secret Key & offline cache intact; next unlock only needs PIN!
-function lockApp() {
-  const wasPilgrim = currentRole === 'PILGRIM';
+// Soft Lock / Exit WITHOUT wiping data: clears active session so next open requires PIN!
+function lockApp(silent = false) {
+  const prevRole = currentRole || authTab || 'ADMIN';
+  clearSavedSession();
   currentRole = null;
   currentAmeer = null;
   clearSensitiveDomAndMemory();
@@ -2846,10 +2879,16 @@ function lockApp() {
   closeModal('receiptModal', true);
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('authScreen').style.display = 'flex';
-  refreshStaffAuthUI(false);
+
+  // Highlight the tab the user was previously using
+  const tabBtns = document.querySelectorAll('.role-tab');
+  const tabIdx = prevRole === 'AMEER' ? 1 : (prevRole === 'PILGRIM' ? 2 : 0);
+  selectAuthTab(prevRole, tabBtns[tabIdx] || tabBtns[0]);
   updateInstallUI();
   showAuthError('');
-  toast(wasPilgrim ? '🔒 പോർട്ടൽ ലോക്ക് ചെയ്തു' : '🔒 ആപ്പ് ലോക്ക് ചെയ്തു — തുറക്കാൻ PIN നൽകുക');
+  if (!silent) {
+    toast('🔒 ലോക്ക് ചെയ്തു (ഡാറ്റ സുരക്ഷിതമാണ്) — ഇനി തുറക്കുമ്പോൾ PIN നൽകുക');
+  }
 }
 
 // Full Logout & Wipe Data (inside Settings): wipes Secret Key + all cached data!
@@ -2871,7 +2910,8 @@ function logoutApp(forceFullWipe = false) {
     );
   }
 
-  // Wipe Secret Key + active PIN so next login asks for Secret Key + PIN!
+  // Wipe active session + Secret Key + active PIN so next login asks for Secret Key + PIN!
+  clearSavedSession();
   const savedScriptUrl = forceFullWipe ? DEFAULT_SCRIPT_URL : (cfg.scriptUrl || DEFAULT_SCRIPT_URL || '');
   cfg = savedScriptUrl ? { scriptUrl: savedScriptUrl } : {};
   try {
@@ -2950,7 +2990,7 @@ function buildBottomNav() {
   } else {
     items = [
       { id: 'portal', ico: '🕋', lbl: 'തീർത്ഥാടക പോർട്ടൽ' },
-      { id: 'lock_app', ico: '🔒', lbl: 'തിരികെ' }
+      { id: 'lock_app', ico: '🔒', lbl: 'ലോക്ക് / പുറത്തുകടക്കുക' }
     ];
   }
   nav.innerHTML = items.map(it =>
@@ -4576,6 +4616,11 @@ async function submitChangePilgrimPin() {
   }
 
   activePortalSession.pin = newPin;
+  const savedP = loadSavedSession();
+  if (savedP && savedP.role === 'PILGRIM') {
+    savedP.pin = newPin;
+    saveActiveSession(savedP);
+  }
   if (document.getElementById('portalLookupPin')) document.getElementById('portalLookupPin').value = newPin;
   closeModal('formModal');
   toast('✅ നിങ്ങളുടെ പുതിയ PIN വിജയകരമായി സേവ് ചെയ്തു!');
@@ -5224,7 +5269,7 @@ async function deleteAnnouncement(annId) {
 }
 
 /* ==================== 7. PILGRIM PORTAL ==================== */
-async function lookupPilgrimPortal(fromLoginScreen = false) {
+async function lookupPilgrimPortal(fromLoginScreen = false, silentBackground = false) {
   const q = document.getElementById('portalLookupInput').value.trim();
   const pin = (document.getElementById('portalLookupPin')?.value || '').trim();
   const isAdminPreview = currentRole === 'ADMIN';
@@ -5249,10 +5294,19 @@ async function lookupPilgrimPortal(fromLoginScreen = false) {
   }
 
   if (cfg.scriptUrl && navigator.onLine && !isAdminPreview) {
-    toast('PIN പരിശോധിച്ച് വിവരങ്ങൾ ശേഖരിക്കുന്നു...');
+    if (!silentBackground) toast('PIN പരിശോധിച്ച് വിവരങ്ങൾ ശേഖരിക്കുന്നു...');
     const res = await apiCall('getPilgrimPortal', { query: q, pin }, false);
     if (!res || !res.ok) {
       const errMsg = (res && res.error) ? res.error : 'തെറ്റായ നമ്പറോ PIN-ഓ ആണ്.';
+      const isNetworkErr = !res || !res.error || /network|failed to fetch|load failed|timeout/i.test(errMsg);
+      if (silentBackground) {
+        if (!isNetworkErr) {
+          lockApp(true);
+          showAuthError(errMsg);
+          toast('❌ ' + errMsg);
+        }
+        return false;
+      }
       toast('❌ ' + errMsg);
       if (fromLoginScreen) showAuthError(errMsg);
       else area.innerHTML = `<div class="warn-banner" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;">❌ ${esc(errMsg)}</div>`;
@@ -5330,13 +5384,22 @@ async function lookupPilgrimPortal(fromLoginScreen = false) {
     return false;
   }
 
-  if (!isAdminPreview) {
-    activePortalSession = { query: q, pin };
-  }
-
   // Sort fundTransactions chronologically per member & cache for click actions
   data.fundTransactions = (data.fundTransactions || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
   data.packagePayments = (data.packagePayments || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  if (!isAdminPreview) {
+    activePortalSession = { query: q, pin };
+    saveActiveSession({ role: 'PILGRIM', query: q, pin, portalData: data });
+  }
+
+  renderPortalData(data, isAdminPreview);
+  return true;
+}
+
+function renderPortalData(data, isAdminPreview) {
+  const area = document.getElementById('portalPersonalArea');
+  if (!area || !data) return;
   window._portalCache = data;
 
   let html = !isAdminPreview
@@ -5679,7 +5742,7 @@ function renderDirectIdCard(p, b) {
 
 async function downloadIdCardPng(name) {
   const el = document.getElementById('idCardCapture');
-  const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
+  const canvas = await captureElementWithImages(el, 2.4);
   const a = document.createElement('a');
   a.download = `Bakkah_ID_${name.replace(/\s+/g, '_')}.png`;
   a.href = canvas.toDataURL('image/png');
@@ -5738,9 +5801,8 @@ function openReceiptInstantlyAndSync(localReceipt, action, payload, fallbackType
           receivedBy: res.receipt.receivedBy !== undefined ? res.receipt.receivedBy : (localReceipt.receivedBy || '')
         });
         if (document.getElementById('receiptModal').classList.contains('open')) {
-          const typedNum = (document.getElementById('rcpWaNumberInput')?.value || '').trim();
+          if (currentReceiptData && currentReceiptData.mobile) merged.mobile = currentReceiptData.mobile;
           showReceiptModal(merged, true);
-          if (typedNum) document.getElementById('rcpWaNumberInput').value = typedNum;
         }
       }
       if (res.queued) {
@@ -5919,9 +5981,8 @@ function showReceiptModal(rcp, silentRefresh = false) {
   }
   const resolvedMob = resolveReceiptMobile(rcp);
   currentReceiptData.mobile = resolvedMob;
-  const waInp = document.getElementById('rcpWaNumberInput');
-  if (waInp && !silentRefresh) waInp.value = resolvedMob;
   if (!silentRefresh) setReceiptSyncStatus('ok', '');
+  updateReceiptWaButtonLabel(resolvedMob);
 
   const editBtn = document.getElementById('receiptEditMetaBtn');
   if (editBtn) editBtn.style.display = currentRole === 'ADMIN' ? 'inline-flex' : 'none';
@@ -5929,8 +5990,19 @@ function showReceiptModal(rcp, silentRefresh = false) {
   setTimeout(fitReceiptToViewport, 30);
 }
 
+function updateReceiptWaButtonLabel(mob) {
+  const btn = document.getElementById('rcpWaHeroBtn');
+  if (!btn) return;
+  const rawDigits = String(mob || '').replace(/\D/g, '');
+  const displayMob = rawDigits.length >= 10 ? rawDigits.slice(-10) : rawDigits;
+  btn.textContent = displayMob
+    ? `💬 ${displayMob}-ലേക്ക് ഇമേജ് അയക്കുക`
+    : '💬 WhatsApp-ലേക്ക് ഇമേജ് അയക്കുക';
+}
+
 function fitReceiptToViewport() {
   const scrollBox = document.getElementById('receiptScrollBox');
+  const outer = document.getElementById('receiptScaleOuter');
   const area = document.getElementById('receiptCaptureArea');
   const hint = document.getElementById('receiptScrollHint');
   if (!scrollBox || !area) return;
@@ -5938,6 +6010,7 @@ function fitReceiptToViewport() {
   scrollBox.scrollLeft = 0;
 
   const isWide = area.classList.contains('bakkah-receipt');
+  if (outer) outer.classList.toggle('is-wide', isWide);
   const overflows = isWide && (scrollBox.scrollWidth > scrollBox.clientWidth + 8);
   if (hint) hint.style.display = overflows ? 'block' : 'none';
 }
@@ -5947,6 +6020,83 @@ window.addEventListener('resize', () => {
   if (rm && rm.classList.contains('open')) fitReceiptToViewport();
 });
 
+// Ensures every <img> (Logo, Signature, Pilgrim Photo) is fully decoded and pre-drawn onto <canvas>
+// inside html2canvas's cloned DOM — 100% fixes the blank logo issue on Android Chrome!
+async function captureElementWithImages(el, scale = 2.2) {
+  const liveImgs = Array.from(el.querySelectorAll('img'));
+  await Promise.all(liveImgs.map(async (img) => {
+    if (!img.complete) {
+      await new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+        setTimeout(resolve, 1500);
+      });
+    }
+    if (img.decode) {
+      try { await img.decode(); } catch (e) {}
+    }
+  }));
+
+  const snapshots = liveImgs.map((img) => {
+    const rect = img.getBoundingClientRect();
+    let w = Math.round(rect.width);
+    let h = Math.round(rect.height);
+    const nw = img.naturalWidth || 0;
+    const nh = img.naturalHeight || 0;
+    if ((w <= 0 || h <= 0) && nw > 0 && nh > 0) {
+      h = 44;
+      w = Math.round((nw / nh) * h);
+    }
+    const objFit = window.getComputedStyle(img).objectFit || 'contain';
+    return { img, w, h, nw, nh, objFit };
+  });
+
+  return await html2canvas(el, {
+    scale,
+    backgroundColor: '#ffffff',
+    useCORS: true,
+    allowTaint: true,
+    imageTimeout: 15000,
+    onclone: (clonedDoc) => {
+      const clonedRoot = clonedDoc.getElementById(el.id);
+      if (!clonedRoot) return;
+      const clonedImgs = Array.from(clonedRoot.querySelectorAll('img'));
+      clonedImgs.forEach((cImg, idx) => {
+        const snap = snapshots[idx];
+        if (!snap || !snap.nw || !snap.nh || !snap.w || !snap.h) return;
+        const c = clonedDoc.createElement('canvas');
+        const dpr = Math.max(2, scale);
+        c.width = Math.max(1, Math.round(snap.w * dpr));
+        c.height = Math.max(1, Math.round(snap.h * dpr));
+        c.style.width = snap.w + 'px';
+        c.style.height = snap.h + 'px';
+        c.style.display = 'block';
+        c.style.margin = '0 auto';
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        if (snap.objFit === 'cover') {
+          const imgRatio = snap.nw / snap.nh;
+          const boxRatio = c.width / c.height;
+          let sx = 0, sy = 0, sw = snap.nw, sh = snap.nh;
+          if (imgRatio > boxRatio) {
+            sw = snap.nh * boxRatio;
+            sx = (snap.nw - sw) / 2;
+          } else {
+            sh = snap.nw / boxRatio;
+            sy = (snap.nh - sh) / 2;
+          }
+          ctx.drawImage(snap.img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        } else {
+          ctx.drawImage(snap.img, 0, 0, c.width, c.height);
+        }
+        if (cImg.parentNode) cImg.parentNode.replaceChild(c, cImg);
+      });
+    }
+  });
+}
+
 async function captureReceiptCanvas() {
   const outer = document.getElementById('receiptScaleOuter');
   const el = document.getElementById('receiptCaptureArea');
@@ -5955,7 +6105,7 @@ async function captureReceiptCanvas() {
   el.style.transform = 'none';
   if (outer) outer.style.height = 'auto';
   try {
-    return await html2canvas(el, { scale: 2.2, backgroundColor: '#ffffff' });
+    return await captureElementWithImages(el, 2.4);
   } finally {
     el.style.transform = prevTrans;
     if (outer) outer.style.height = prevH;
@@ -5999,9 +6149,68 @@ function buildReceiptWhatsAppText(r) {
 }
 
 function getActiveReceiptPhone() {
-  const inp = (document.getElementById('rcpWaNumberInput')?.value || '').trim();
-  const raw = inp || (currentReceiptData ? resolveReceiptMobile(currentReceiptData) : '');
+  const raw = currentReceiptData ? resolveReceiptMobile(currentReceiptData) : '';
   return cleanPhone(raw);
+}
+
+async function sendReceiptImageToWhatsApp() {
+  if (!currentReceiptData) return;
+  let phone = getActiveReceiptPhone();
+  if (!phone) {
+    const entered = prompt('ഈ അംഗത്തിന്റെ വാട്‌സാപ്പ് നമ്പർ നൽകുക:', '');
+    if (entered === null) return;
+    currentReceiptData.mobile = entered.trim();
+    updateReceiptWaButtonLabel(currentReceiptData.mobile);
+    phone = cleanPhone(currentReceiptData.mobile);
+  }
+
+  const isFund = currentReceiptData.type === 'UMRAH_FUND';
+  const no = currentReceiptData.receiptNo || 'doc';
+  const fname = isFund ? `Bakkah_Umrah_Fund_Slip_${no}.png` : `Bakkah_Receipt_${no}.png`;
+
+  try {
+    toast('🖼️ ഇമേജ് തയ്യാറാക്കുന്നു...');
+    const canvas = await captureReceiptCanvas();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('Image creation failed');
+
+    // 1. Copy PNG image directly to clipboard (for instant 1-tap paste from mobile keyboard / Gboard)
+    let copiedToClipboard = false;
+    try {
+      if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        copiedToClipboard = true;
+      }
+    } catch (clipErr) {
+      copiedToClipboard = false;
+    }
+
+    // 2. Also download PNG to device Downloads/Gallery so it appears FIRST in WhatsApp Attachment Gallery!
+    try {
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = fname;
+      a.href = objUrl;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+    } catch (dlErr) {}
+
+    toast(
+      copiedToClipboard
+        ? '✅ ഇമേജ് കോപ്പി & ഡൗൺലോഡ് ചെയ്തു! വാട്‌സാപ്പിൽ കീബോർഡിൽ നിന്ന് Paste ചെയ്യുകയോ ഗാലറിയിലെ ആദ്യ ഇമേജ് അയക്കുകയോ ചെയ്യാം.'
+        : '✅ ഇമേജ് ഗാലറിയിൽ ഡൗൺലോഡ് ചെയ്തു! വാട്‌സാപ്പിൽ അറ്റാച്ച്മെന്റിൽ ആദ്യം കാണുന്ന ഇമേജ് അയക്കാം.'
+    );
+
+    // 3. Open that exact person's WhatsApp chat immediately
+    const waUrl = phone ? `https://wa.me/${phone}` : `https://wa.me/`;
+    setTimeout(() => {
+      window.open(waUrl, '_blank');
+    }, 400);
+  } catch (err) {
+    toast('❌ ഇമേജ് തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല');
+  }
 }
 
 async function buildReceiptPdfDoc() {
@@ -6583,15 +6792,26 @@ async function resetDefaultSignature(closeSigModal = false) {
 
 function openReceiptEditModal() {
   if (!currentReceiptData) return;
+  const isFund = currentReceiptData.type === 'UMRAH_FUND';
+  const titleEl = document.getElementById('rcpEditModalTitle');
+  if (titleEl) {
+    titleEl.textContent = isFund
+      ? '✍️ ഫണ്ട് സ്ലിപ്പ് — ഒപ്പും കൈപ്പറ്റിയ ആളും'
+      : '✍️ റസിപ്റ്റ് — ഒപ്പും കൈപ്പറ്റിയ ആളും';
+  }
   document.getElementById('rcpEditReceivedBy').value = currentReceiptData.receivedBy || state.settings.defaultReceivedBy || '';
   document.getElementById('rcpEditSigPreview').src = getSigUrl();
+  const mobEl = document.getElementById('rcpEditMobile');
+  if (mobEl) mobEl.value = resolveReceiptMobile(currentReceiptData);
   openModal('receiptEditModal');
 }
 
 async function saveReceiptMetaEdit() {
   if (!currentReceiptData) return;
   const recBy = (document.getElementById('rcpEditReceivedBy')?.value || '').trim();
+  const mobVal = (document.getElementById('rcpEditMobile')?.value || '').trim();
   currentReceiptData.receivedBy = recBy;
+  if (mobVal) currentReceiptData.mobile = mobVal;
 
   const isFund = currentReceiptData.type === 'UMRAH_FUND';
   if (isFund && currentReceiptData.txId) {
@@ -6613,7 +6833,7 @@ async function saveReceiptMetaEdit() {
       receivedBy: recBy
     }, true);
   }
-  toast('✅ റസിപ്റ്റിൽ കൈപ്പറ്റിയ ആളുടെ പേര് അപ്‌ഡേറ്റ് ചെയ്തു!');
+  toast(isFund ? '✅ ഫണ്ട് സ്ലിപ്പ് അപ്‌ഡേറ്റ് ചെയ്തു!' : '✅ റസിപ്റ്റ് അപ്‌ഡേറ്റ് ചെയ്തു!');
 }
 
 async function saveAgencySettings() {
@@ -6644,7 +6864,13 @@ async function saveSecurityCreds() {
 
   const res = await apiCall('changeCredentials', { newSecretKey, newAdminPin, newAmeerPin }, true);
   if (newSecretKey) { state.settings.secretKey = newSecretKey; cfg.secretKey = newSecretKey; }
-  if (newAdminPin) { state.settings.adminPin = newAdminPin; if (currentRole === 'ADMIN') activeSessionPin = newAdminPin; }
+  if (newAdminPin) {
+    state.settings.adminPin = newAdminPin;
+    if (currentRole === 'ADMIN') {
+      activeSessionPin = newAdminPin;
+      saveActiveSession({ role: 'ADMIN', pin: newAdminPin });
+    }
+  }
   if (newAmeerPin) { state.settings.ameerPin = newAmeerPin; }
   saveLocalState();
   saveCfg();
@@ -6761,6 +6987,48 @@ window.addEventListener('popstate', () => {
   }
 });
 
+function tryAutoRestoreSession() {
+  const saved = loadSavedSession();
+  if (!saved || !saved.role) return false;
+  if (!cfg.scriptUrl && DEFAULT_SCRIPT_URL) cfg.scriptUrl = DEFAULT_SCRIPT_URL;
+
+  if (saved.role === 'ADMIN' && saved.pin && cfg.secretKey) {
+    currentRole = 'ADMIN';
+    currentAmeer = null;
+    activeSessionPin = String(saved.pin);
+    enterApp();
+    backgroundVerifyAndSync('ADMIN', cfg.secretKey);
+    return true;
+  }
+
+  if (saved.role === 'AMEER' && saved.pin) {
+    currentRole = 'AMEER';
+    currentAmeer = saved.ameer || null;
+    activeSessionPin = String(saved.pin);
+    enterApp();
+    backgroundVerifyAndSync('AMEER', cfg.secretKey || '');
+    return true;
+  }
+
+  if (saved.role === 'PILGRIM' && saved.query && saved.pin) {
+    currentRole = 'PILGRIM';
+    activePortalSession = { query: saved.query, pin: saved.pin };
+    enterApp();
+    const inpQ = document.getElementById('portalLookupInput');
+    const inpP = document.getElementById('portalLookupPin');
+    if (inpQ) inpQ.value = saved.query;
+    if (inpP) inpP.value = saved.pin;
+    if (saved.portalData) {
+      renderPortalData(saved.portalData, false);
+    }
+    if (navigator.onLine && cfg.scriptUrl) {
+      lookupPilgrimPortal(false, true);
+    }
+    return true;
+  }
+  return false;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('authLogoImg').src = getLogoUrl();
   refreshStaffAuthUI(false);
@@ -6772,8 +7040,11 @@ document.addEventListener('DOMContentLoaded', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
+  // Stay logged in automatically for Admin, Ameer, and Pilgrims until they press the Lock button!
+  const restored = tryAutoRestoreSession();
+
   // Show Install App popup immediately on first open when running inside browser (not installed PWA)
-  if (!isStandalonePWA() && !sessionStorage.getItem('bakkah_install_popup_dismissed')) {
+  if (!restored && !isStandalonePWA() && !sessionStorage.getItem('bakkah_install_popup_dismissed')) {
     setTimeout(() => {
       if (!isStandalonePWA() && !currentRole) {
         openInstallPopup();
