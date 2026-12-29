@@ -383,6 +383,100 @@
     .money-strip strong { font-size: 14px; color: var(--text); }
     .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
+    /* ---- POLISHED MEMBER & PILGRIM CARD HEADER + ACTION GRIDS ---- */
+    .mc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mc-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .mc-name {
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .mc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mc-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .mc-meta-chip.pin {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+      font-weight: 700;
+    }
+    .mc-closed-note {
+      font-size: 11.5px;
+      color: #075985;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin-top: 7px;
+    }
+    .mc-actions-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .mc-btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .mc-btn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .mc-actions-wrap .btn {
+      width: 100%;
+      padding: 7px 8px;
+      font-size: 11.8px;
+      border-radius: 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-danger-soft {
+      background: #fff5f5;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+
     .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
     th { background: #f8fafc; color: #334155; font-weight: 700; text-align: left; padding: 9px 10px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
@@ -903,22 +997,34 @@
     /* ---- TOAST & SPINNER ---- */
     #toast {
       position: fixed;
-      top: 16px;
+      top: calc(14px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: #0f172a;
+      transform: translateX(-50%) translateY(calc(-100% - 36px));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
       color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 12.8px;
       font-weight: 700;
+      line-height: 1.4;
       z-index: 999;
-      transition: transform .25s ease;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      max-width: 92vw;
+      transition: transform .24s ease, opacity .22s ease, visibility .24s ease;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: max-content;
+      max-width: min(92vw, 390px);
       text-align: center;
+      cursor: pointer;
     }
-    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .progress-bar {
       height: 7px;
@@ -1351,7 +1457,7 @@
 </head>
 <body>
 
-<div id="toast"></div>
+<div id="toast" onclick="hideToast()" role="status" aria-live="polite"></div>
 
 <!-- ==================== AUTH / LOCK SCREEN ==================== -->
 <div id="authScreen">
@@ -2139,12 +2245,24 @@ function clearSavedSession() {
 }
 
 /* ==================== UTILITIES ==================== */
-function toast(msg) {
+function hideToast() {
   const el = document.getElementById('toast');
+  if (!el) return;
+  clearTimeout(window._toastTimer);
+  clearTimeout(window._toastClearTimer);
+  el.classList.remove('show');
+  window._toastClearTimer = setTimeout(() => {
+    if (!el.classList.contains('show')) el.textContent = '';
+  }, 260);
+}
+function toast(msg, duration = 2600) {
+  const el = document.getElementById('toast');
+  if (!el || !msg) return;
+  clearTimeout(window._toastTimer);
+  clearTimeout(window._toastClearTimer);
   el.textContent = msg;
   el.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  window._toastTimer = setTimeout(() => hideToast(), duration);
 }
 function esc(s) {
   return String(s == null ? '' : s)
@@ -3179,17 +3297,20 @@ function renderFundSection() {
     const pct = target > 0 ? Math.min(100, Math.round((tot / target) * 100)) : 0;
 
     return `<div class="member-card">
-      <div class="member-head">
-        <div style="display:flex;gap:9px;align-items:flex-start;">
+      <div class="mc-top-row">
+        <div class="mc-title-group">
           <span class="acc-badge">#${esc(m.accountNo)}</span>
-          <div>
-            <div style="font-size:15px;font-weight:800;">${esc(m.name)}</div>
-            <div style="font-size:12px;color:var(--muted);">📍 ${esc(m.place || '-')} &nbsp;•&nbsp; 📞 ${esc(m.mobile || '-')} ${currentRole==='ADMIN' && m.portalPin ? `&nbsp;•&nbsp; <span class="badge badge-amber">🔐 PIN: ${esc(m.portalPin)}</span>` : ''}</div>
-            ${m.closedReason ? `<div style="font-size:11.5px;color:#075985;margin-top:2px;">ℹ️ ${esc(m.closedReason)} (${fmtDisplayDate(m.closedDate)})</div>` : ''}
-          </div>
+          <div class="mc-name">${esc(m.name)}</div>
         </div>
-        <span class="badge ${badgeCls}">${esc(st)}</span>
+        <span class="badge ${badgeCls}" style="flex-shrink:0;">${esc(st)}</span>
       </div>
+
+      <div class="mc-meta-row">
+        <span class="mc-meta-chip">📍 ${esc(m.place || '-')}</span>
+        <span class="mc-meta-chip">📞 ${esc(m.mobile || '-')}</span>
+        ${currentRole==='ADMIN' && m.portalPin ? `<span class="mc-meta-chip pin">🔐 PIN: ${esc(m.portalPin)}</span>` : ''}
+      </div>
+      ${m.closedReason ? `<div class="mc-closed-note">ℹ️ ${esc(m.closedReason)} (${fmtDisplayDate(m.closedDate)})</div>` : ''}
 
       <div class="money-strip">
         <div><small>CASH</small><strong>${money(m.cashTotal)}</strong></div>
@@ -3204,18 +3325,26 @@ function renderFundSection() {
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
       ` : ''}
 
-      <div class="action-row">
+      <div class="mc-actions-wrap">
         ${st === 'ACTIVE' ? `
-          <button class="btn btn-primary btn-xs" onclick="openFundPaymentModal('${esc(m.accountNo)}')">💰 + തവണ അടയ്ക്കുക</button>
-          <button class="btn btn-blue btn-xs" onclick="openTransferToPackageModal('${esc(m.accountNo)}')">✈️ പാക്കേജിലേക്ക് മാറ്റുക</button>
-          <button class="btn btn-outline btn-xs" onclick="toggleCloseFund('${esc(m.accountNo)}', false)">🔒 ക്ലോസ് ചെയ്യുക</button>
-        ` : `
-          <button class="btn btn-outline btn-xs" onclick="toggleCloseFund('${esc(m.accountNo)}', true)">🔓 Re-open</button>
-        `}
-        <button class="btn btn-soft btn-xs" onclick="openFundLedgerModal('${esc(m.accountNo)}')">📒 ലെഡ്ജർ & PDF</button>
-        <button class="btn btn-wa btn-xs" onclick="sendFundPinWA('${esc(m.accountNo)}')">🔑 PIN WhatsApp</button>
-        <button class="btn btn-outline btn-xs" onclick="openFundMemberModal('${esc(m.accountNo)}')">✏️ Edit</button>
-        <button class="btn btn-outline btn-xs" style="color:var(--danger);" onclick="deleteFundMember('${esc(m.accountNo)}')">🗑️</button>
+          <div class="mc-btn-grid-2">
+            <button class="btn btn-primary" onclick="openFundPaymentModal('${esc(m.accountNo)}')">💰 + തവണ അടയ്ക്കുക</button>
+            <button class="btn btn-blue" onclick="openTransferToPackageModal('${esc(m.accountNo)}')">✈️ പാക്കേജിലേക്ക്</button>
+          </div>
+        ` : ''}
+        <div class="mc-btn-grid-2">
+          <button class="btn btn-soft" onclick="openFundLedgerModal('${esc(m.accountNo)}')">📒 ലെഡ്ജർ & PDF</button>
+          <button class="btn btn-wa" onclick="sendFundPinWA('${esc(m.accountNo)}')">🔑 PIN WhatsApp</button>
+        </div>
+        <div class="mc-btn-grid-3">
+          ${st === 'ACTIVE' ? `
+            <button class="btn btn-outline" onclick="toggleCloseFund('${esc(m.accountNo)}', false)">🔒 ക്ലോസ്</button>
+          ` : `
+            <button class="btn btn-outline" onclick="toggleCloseFund('${esc(m.accountNo)}', true)">🔓 Re-open</button>
+          `}
+          <button class="btn btn-outline" onclick="openFundMemberModal('${esc(m.accountNo)}')">✏️ Edit</button>
+          <button class="btn btn-danger-soft" onclick="deleteFundMember('${esc(m.accountNo)}')">🗑️ Delete</button>
+        </div>
       </div>
     </div>`;
   }).join('');
@@ -4035,27 +4164,30 @@ function renderPilgrimsSection() {
     const expWarn = isPassportExpiringSoon(p.passportExpiry);
     const bal = Number(p.balance) || 0;
     return `<div class="member-card">
-      <div class="member-head">
-        <div style="display:flex;gap:10px;align-items:flex-start;">
+      <div class="mc-top-row" style="align-items:flex-start;">
+        <div class="mc-title-group" style="align-items:flex-start;">
           ${p.photoDataUrl ? `<img src="${p.photoDataUrl}" alt="${esc(p.name)}" class="pilgrim-avatar-sm" />` : ''}
-          <div>
-          <div style="font-size:15px;font-weight:800;">
-            ${esc(p.name)}
-            ${p.linkedFundAcc ? `<span class="badge badge-blue">Fund #${esc(p.linkedFundAcc)} Transferred</span>` : ''}
-          </div>
-          <div style="font-size:12px;color:var(--muted);">
-            ✈️ ${esc(p.batchTitle || '-')} &nbsp;•&nbsp; 📍 ${esc(p.place || '-')} &nbsp;•&nbsp; 📞 ${esc(p.mobile || '-')} ${currentRole==='ADMIN' && p.portalPin ? `&nbsp;•&nbsp; <span class="badge badge-amber">🔐 PIN: ${esc(p.portalPin)}</span>` : ''}
-          </div>
-          <div style="font-size:12px;margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="badge ${expWarn?'badge-red':'badge-gray'}">🛂 ${esc(p.passportNo||'No PP')} ${p.passportExpiry?('('+fmtDisplayDate(p.passportExpiry)+')'):''} ${expWarn?'⚠️ <6M!':''}</span>
-            <span class="badge ${p.visaStatus==='Approved'?'badge-green':'badge-amber'}">Visa: ${esc(p.visaStatus)}</span>
-            <span class="badge ${p.ticketStatus==='Issued'?'badge-green':'badge-amber'}">Ticket: ${esc(p.ticketStatus)}</span>
-            ${p.makkahRoom ? `<span class="badge badge-blue">🕋 Room ${esc(p.makkahRoom)}</span>` : ''}
-            ${p.madinahRoom ? `<span class="badge badge-blue">🌴 Room ${esc(p.madinahRoom)}</span>` : ''}
-            ${p.busNo ? `<span class="badge badge-gray">🚌 ${esc(p.busNo)}</span>` : ''}
-          </div>
+          <div style="min-width:0;flex:1;">
+            <div class="mc-name">${esc(p.name)}</div>
+            ${p.linkedFundAcc ? `<div style="margin-top:3px;"><span class="badge badge-blue">Fund #${esc(p.linkedFundAcc)} Transferred</span></div>` : ''}
           </div>
         </div>
+      </div>
+
+      <div class="mc-meta-row">
+        <span class="mc-meta-chip">✈️ ${esc(p.batchTitle || '-')}</span>
+        <span class="mc-meta-chip">📍 ${esc(p.place || '-')}</span>
+        <span class="mc-meta-chip">📞 ${esc(p.mobile || '-')}</span>
+        ${currentRole==='ADMIN' && p.portalPin ? `<span class="mc-meta-chip pin">🔐 PIN: ${esc(p.portalPin)}</span>` : ''}
+      </div>
+
+      <div style="font-size:12px;margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;">
+        <span class="badge ${expWarn?'badge-red':'badge-gray'}">🛂 ${esc(p.passportNo||'No PP')} ${p.passportExpiry?('('+fmtDisplayDate(p.passportExpiry)+')'):''} ${expWarn?'⚠️ <6M!':''}</span>
+        <span class="badge ${p.visaStatus==='Approved'?'badge-green':'badge-amber'}">Visa: ${esc(p.visaStatus)}</span>
+        <span class="badge ${p.ticketStatus==='Issued'?'badge-green':'badge-amber'}">Ticket: ${esc(p.ticketStatus)}</span>
+        ${p.makkahRoom ? `<span class="badge badge-blue">🕋 Room ${esc(p.makkahRoom)}</span>` : ''}
+        ${p.madinahRoom ? `<span class="badge badge-blue">🌴 Room ${esc(p.madinahRoom)}</span>` : ''}
+        ${p.busNo ? `<span class="badge badge-gray">🚌 ${esc(p.busNo)}</span>` : ''}
       </div>
 
       <div class="money-strip">
@@ -4064,18 +4196,24 @@ function renderPilgrimsSection() {
         <div><small>BALANCE</small><strong style="color:${bal>0?'var(--danger)':'var(--primary)'};">${money(bal)}</strong></div>
       </div>
 
-      <div class="action-row">
+      <div class="mc-actions-wrap">
         ${currentRole === 'ADMIN' ? `
-          <button class="btn btn-primary btn-xs" onclick="openPackagePayModal('${esc(p.pilgrimId)}')">💰 + പണം അടയ്ക്കുക</button>
-          <button class="btn btn-soft btn-xs" onclick="openPilgrimPaymentsModal('${esc(p.pilgrimId)}')">🧾 Receipts</button>
-          <button class="btn btn-wa btn-xs" onclick="sendPilgrimReminderWA('${esc(p.pilgrimId)}')">💬 Reminder</button>
-          <button class="btn btn-outline btn-xs" onclick="sendPilgrimPinWA('${esc(p.pilgrimId)}')">🔑 PIN WA</button>
-        ` : ''}
-        <button class="btn btn-blue btn-xs" onclick="openDigitalIdModal('${esc(p.pilgrimId)}')">🪪 Digital ID Card</button>
-        ${currentRole === 'ADMIN' ? `
-          <button class="btn btn-outline btn-xs" onclick="openPilgrimModal('${esc(p.pilgrimId)}')">✏️ Edit</button>
-          <button class="btn btn-outline btn-xs" style="color:var(--danger);" onclick="deletePilgrim('${esc(p.pilgrimId)}')">🗑️</button>
-        ` : ''}
+          <div class="mc-btn-grid-2">
+            <button class="btn btn-primary" onclick="openPackagePayModal('${esc(p.pilgrimId)}')">💰 + പണം അടയ്ക്കുക</button>
+            <button class="btn btn-soft" onclick="openPilgrimPaymentsModal('${esc(p.pilgrimId)}')">🧾 Receipts</button>
+          </div>
+          <div class="mc-btn-grid-2">
+            <button class="btn btn-blue" onclick="openDigitalIdModal('${esc(p.pilgrimId)}')">🪪 Digital ID Card</button>
+            <button class="btn btn-wa" onclick="sendPilgrimReminderWA('${esc(p.pilgrimId)}')">💬 Reminder</button>
+          </div>
+          <div class="mc-btn-grid-3">
+            <button class="btn btn-outline" onclick="sendPilgrimPinWA('${esc(p.pilgrimId)}')">🔑 PIN WA</button>
+            <button class="btn btn-outline" onclick="openPilgrimModal('${esc(p.pilgrimId)}')">✏️ Edit</button>
+            <button class="btn btn-danger-soft" onclick="deletePilgrim('${esc(p.pilgrimId)}')">🗑️ Delete</button>
+          </div>
+        ` : `
+          <button class="btn btn-blue" onclick="openDigitalIdModal('${esc(p.pilgrimId)}')">🪪 Digital ID Card</button>
+        `}
       </div>
     </div>`;
   }).join('');
@@ -6199,8 +6337,8 @@ async function sendReceiptImageToWhatsApp() {
 
     toast(
       copiedToClipboard
-        ? '✅ ഇമേജ് കോപ്പി & ഡൗൺലോഡ് ചെയ്തു! വാട്‌സാപ്പിൽ കീബോർഡിൽ നിന്ന് Paste ചെയ്യുകയോ ഗാലറിയിലെ ആദ്യ ഇമേജ് അയക്കുകയോ ചെയ്യാം.'
-        : '✅ ഇമേജ് ഗാലറിയിൽ ഡൗൺലോഡ് ചെയ്തു! വാട്‌സാപ്പിൽ അറ്റാച്ച്മെന്റിൽ ആദ്യം കാണുന്ന ഇമേജ് അയക്കാം.'
+        ? '✅ ഇമേജ് കോപ്പി & ഡൗൺലോഡ് ചെയ്തു — വാട്‌സാപ്പിൽ Paste / ഗാലറിയിൽ നിന്ന് അയക്കാം'
+        : '✅ ഇമേജ് ഗാലറിയിൽ ഡൗൺലോഡ് ചെയ്തു — വാട്‌സാപ്പിൽ ആദ്യ ഇമേജ് അയക്കാം'
     );
 
     // 3. Open that exact person's WhatsApp chat immediately
