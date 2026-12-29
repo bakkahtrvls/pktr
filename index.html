@@ -2324,10 +2324,12 @@ function compressImageFile(file, maxW, maxH, mime, quality) {
 }
 
 function getLogoUrl() {
-  return (state.settings && state.settings.logoDataUrl) ? state.settings.logoDataUrl : DEFAULT_LOGO_B64;
+  const v = (state.settings && state.settings.logoDataUrl) ? String(state.settings.logoDataUrl).trim() : '';
+  return (v.startsWith('data:image/') || v.startsWith('http') || v.startsWith('./')) ? v : DEFAULT_LOGO_B64;
 }
 function getSigUrl() {
-  return (state.settings && state.settings.sigDataUrl) ? state.settings.sigDataUrl : DEFAULT_SIG_B64;
+  const v = (state.settings && state.settings.sigDataUrl) ? String(state.settings.sigDataUrl).trim() : '';
+  return (v.startsWith('data:image/') || v.startsWith('http') || v.startsWith('./')) ? v : DEFAULT_SIG_B64;
 }
 function numberToIndianWords(num) {
   num = Math.round(Number(num) || 0);
@@ -6159,7 +6161,9 @@ window.addEventListener('resize', () => {
 });
 
 // Guarantees Logo, Signature, Pilgrim Photo & QR NEVER go blank in PNG/PDF on Android/iOS/Desktop:
-// html2canvas renders layout & text, then every <img> is composited directly onto the final output canvas!
+// 1. html2canvas renders layout & text with <img> slots kept empty (visibility:hidden).
+// 2. A BRAND-NEW clean finalCanvas (identity transform, zero residual html2canvas scale/clip) copies outCanvas
+//    and composites every decoded <img> at exact pixel coordinates!
 async function captureElementWithImages(el, scale = 2.4) {
   const liveImgs = Array.from(el.querySelectorAll('img'));
   await Promise.all(liveImgs.map(async (img) => {
@@ -6167,7 +6171,7 @@ async function captureElementWithImages(el, scale = 2.4) {
       await new Promise(resolve => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
-        setTimeout(resolve, 2000);
+        setTimeout(resolve, 2500);
       });
     }
     if (img.decode) {
@@ -6211,19 +6215,29 @@ async function captureElementWithImages(el, scale = 2.4) {
       clonedImgs.forEach((cImg, idx) => {
         const snap = snapshots[idx];
         if (snap && snap.canComposite) {
-          cImg.style.opacity = '0';
+          cImg.style.visibility = 'hidden';
         }
       });
     }
   });
 
-  // Post-composite every decoded image directly onto outCanvas at exact pixel coordinates
+  // Create a brand-new canvas with a clean identity transform (html2canvas leaves ctx.scale(scale, scale) active on outCanvas!)
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = outCanvas.width;
+  finalCanvas.height = outCanvas.height;
+  const fctx = finalCanvas.getContext('2d');
+  fctx.setTransform(1, 0, 0, 1, 0, 0);
+  fctx.globalAlpha = 1;
+  fctx.globalCompositeOperation = 'source-over';
+  fctx.fillStyle = '#ffffff';
+  fctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+  fctx.drawImage(outCanvas, 0, 0);
+
   if (rootRect.width > 0 && rootRect.height > 0) {
-    const ctx = outCanvas.getContext('2d');
-    const scaleX = outCanvas.width / rootRect.width;
-    const scaleY = outCanvas.height / rootRect.height;
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    const scaleX = finalCanvas.width / rootRect.width;
+    const scaleY = finalCanvas.height / rootRect.height;
+    fctx.imageSmoothingEnabled = true;
+    fctx.imageSmoothingQuality = 'high';
 
     snapshots.forEach((snap) => {
       if (!snap.canComposite) return;
@@ -6243,7 +6257,7 @@ async function captureElementWithImages(el, scale = 2.4) {
             sh = snap.nw / boxRatio;
             sy = (snap.nh - sh) / 2;
           }
-          ctx.drawImage(snap.img, sx, sy, sw, sh, dx, dy, dw, dh);
+          fctx.drawImage(snap.img, sx, sy, sw, sh, dx, dy, dw, dh);
         } else {
           const imgRatio = snap.nw / snap.nh;
           const boxRatio = dw / dh;
@@ -6255,13 +6269,13 @@ async function captureElementWithImages(el, scale = 2.4) {
             drawW = dh * imgRatio;
             drawX = dx + (dw - drawW) / 2;
           }
-          ctx.drawImage(snap.img, drawX, drawY, drawW, drawH);
+          fctx.drawImage(snap.img, drawX, drawY, drawW, drawH);
         }
       } catch (drawErr) {}
     });
   }
 
-  return outCanvas;
+  return finalCanvas;
 }
 
 async function captureReceiptCanvas() {
