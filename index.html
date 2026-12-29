@@ -1753,7 +1753,16 @@ async function apiCall(action, payload = {}, isMutation = true) {
         payload
       })
     });
-    const data = await res.json();
+    const rawText = await res.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch (parseErr) {
+      return {
+        ok: false,
+        error: 'Apps Script സെർവർ ശരിയായ മറുപടി നൽകിയില്ല. Web App Deploy-ൽ "Who has access: Anyone" ആണെന്ന് ഉറപ്പാക്കുക.'
+      };
+    }
     if (data && data.ok && data.state) {
       mergeServerState(data.state);
     }
@@ -2070,7 +2079,9 @@ async function handleStaffLogin() {
     if (cfg.scriptUrl && navigator.onLine) {
       toast('അമീർ PIN പരിശോധിക്കുന്നു...');
       const res = await apiCall('getAll', {}, false);
-      if (!res || !res.ok || res.role !== 'AMEER') {
+      const srvRole = res && (res.role || (res.state && res.state.role));
+      const srvAmeer = res && (res.currentAmeer || (res.state && res.state.currentAmeer));
+      if (!res || !res.ok || srvRole !== 'AMEER') {
         activeSessionPin = '';
         const errMsg = (res && res.error) ? res.error : 'തെറ്റായ അമീർ PIN ആണ്.';
         showAuthError(errMsg);
@@ -2079,7 +2090,7 @@ async function handleStaffLogin() {
       }
       clearLocalRateLimit('ameer', 'login');
       currentRole = 'AMEER';
-      currentAmeer = res.currentAmeer || { ameerId: 'MASTER_AMEER', name: 'Group Ameer', batchId: 'ALL', batchTitle: 'All Batches' };
+      currentAmeer = srvAmeer || { ameerId: 'MASTER_AMEER', name: 'Group Ameer', batchId: 'ALL', batchTitle: 'All Batches' };
     } else {
       const matched = (state.ameers || []).find(a => String(a.status || 'ACTIVE').toUpperCase() === 'ACTIVE' && String(a.pin || '').trim() === pin);
       const masterPin = String(state.settings.ameerPin || '2222').trim();
@@ -2125,7 +2136,8 @@ async function handleStaffLogin() {
   if (cfg.scriptUrl && navigator.onLine) {
     toast('പരിശോധിക്കുന്നു...');
     const res = await apiCall('getAll', {}, false);
-    if (!res || !res.ok || res.role !== 'ADMIN') {
+    const srvRole = res && (res.role || (res.state && res.state.role));
+    if (!res || !res.ok || srvRole !== 'ADMIN') {
       activeSessionPin = '';
       cfg.secretKey = prevSecret;
       const errMsg = (res && res.error) ? res.error : 'തെറ്റായ Admin PIN / Secret Key ആണ്.';
