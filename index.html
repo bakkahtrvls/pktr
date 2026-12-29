@@ -1017,13 +1017,12 @@
       <div id="ameerLoginNote" class="helper-banner" style="display:none;margin-bottom:11px;">
         🚩 അഡ്മിൻ നൽകിയ <strong>അമീർ PIN</strong> നൽകി പ്രവേശിക്കുക.
       </div>
-      <div id="deviceVerifiedBar" class="verified-device-bar">
-        <span>✅ ഉപകരണം വെരിഫൈഡ് (PIN മാത്രം നൽകുക)</span>
-        <button type="button" onclick="showSecretKeyInput()">Secret Key മാറ്റുക</button>
+      <div id="deviceVerifiedBar" class="verified-device-bar" style="justify-content:center;">
+        <span>✅ ഉപകരണം വെരിഫൈഡ് — PIN മാത്രം നൽകുക</span>
       </div>
       <div class="form-group" id="secretKeyGroup">
         <label class="form-label">Secret Key (അഡ്മിൻ ആദ്യ ലോഗിന് മാത്രം)</label>
-        <input id="loginSecret" type="password" class="form-control" placeholder="Secret Key നൽകുക (Default: BAKKAH2026)" />
+        <input id="loginSecret" type="password" class="form-control" placeholder="Secret Key നൽകുക" />
       </div>
       <div class="form-group">
         <label class="form-label" id="pinLabel">Admin PIN (അഡ്മിൻ പിൻ)</label>
@@ -1224,7 +1223,7 @@
         <div class="toolbar">
           <h3>📋 അമീർ ഹെഡ്‌കൗണ്ട് / അറ്റൻഡൻസ്</h3>
           <div class="action-row" style="margin-top:0;">
-            <select id="attBatchSelect" class="form-control" style="width:auto;" onchange="renderAttendanceList()"></select>
+            <select id="attBatchSelect" class="form-control" style="width:auto;min-width:165px;" onchange="renderAttendanceList()"></select>
             <select id="attCheckpoint" class="form-control" style="width:auto;" onchange="renderAttendanceList()">
               <option value="Airport">✈️ Airport</option>
               <option value="Bus Boarding">🚌 Bus Boarding</option>
@@ -4155,7 +4154,9 @@ function renderAmeerSection() {
   const visPilgrims = getVisiblePilgrimsForRole();
   const sel = document.getElementById('attBatchSelect');
   const cur = sel.value || (visBatches[0] ? visBatches[0].batchId : '');
-  sel.innerHTML = visBatches.map(b => `<option value="${esc(b.batchId)}" ${cur===b.batchId?'selected':''}>${esc(b.title)}</option>`).join('');
+  sel.innerHTML = visBatches.length
+    ? visBatches.map(b => `<option value="${esc(b.batchId)}" ${cur===b.batchId?'selected':''}>✈️ ${esc(b.title)}</option>`).join('')
+    : '<option value="">✈️ ബാച്ച് ഇല്ല (ആദ്യം ചേർക്കുക)</option>';
   renderAttendanceList();
 
   // Announcements split cleanly: OFFICE vs AMEER
@@ -4290,9 +4291,11 @@ function toggleAtt(pid) {
 
 async function saveCurrentAttendance() {
   const batchId = document.getElementById('attBatchSelect').value;
+  if (!batchId) { toast('ആദ്യം "✈️ ബാച്ചുകൾ" ടാബിൽ ഒരു ബാച്ച് ചേർക്കുക'); return; }
   const checkpoint = document.getElementById('attCheckpoint').value;
   const date = todayISO();
   const records = Object.keys(tempAttendance).map(pid => ({ pilgrimId: pid, status: tempAttendance[pid] }));
+  if (!records.length) { toast('ഈ ബാച്ചിൽ തീർത്ഥാടകർ ഇല്ല'); return; }
   records.forEach(r => {
     const id = `${batchId}__${checkpoint}__${date}__${r.pilgrimId}`;
     const idx = state.attendance.findIndex(a => a.attId === id);
