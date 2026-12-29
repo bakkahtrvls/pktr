@@ -2385,10 +2385,17 @@ function renderAll() {
 
 /* ==================== 1. DASHBOARD ==================== */
 function renderDashboard() {
-  const activeFunds = state.fundMembers.filter(m => String(m.status).toUpperCase() === 'ACTIVE');
-  const activeFundTotal = activeFunds.reduce((s, m) => s + (Number(m.totalAmount) || 0), 0);
-  const allFundCash = state.fundMembers.reduce((s, m) => s + (Number(m.cashTotal) || 0), 0);
-  const allFundBank = state.fundMembers.reduce((s, m) => s + (Number(m.bankTotal) || 0), 0);
+  const activeFunds = state.fundMembers.filter(m => String(m.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+  const closedFunds = state.fundMembers.filter(m => String(m.status || '').toUpperCase() === 'CLOSED');
+  const transFunds  = state.fundMembers.filter(m => String(m.status || '').toUpperCase() === 'TRANSFERRED');
+
+  const activeCash = activeFunds.reduce((s, m) => s + (Number(m.cashTotal) || 0), 0);
+  const activeBank = activeFunds.reduce((s, m) => s + (Number(m.bankTotal) || 0), 0);
+  const activeFundTotal = activeCash + activeBank;
+  const closedTotal = closedFunds.reduce((s, m) => s + (Number(m.totalAmount) || 0), 0);
+  const transTotal  = transFunds.reduce((s, m) => s + (Number(m.totalAmount) || 0), 0);
+  const deductedTotal = closedTotal + transTotal;
+
   const pkgCollected = state.pilgrims.reduce((s, p) => s + (Number(p.paidAmount) || 0), 0);
   const pkgPending = state.pilgrims.reduce((s, p) => s + Math.max(0, Number(p.balance) || 0), 0);
 
@@ -2396,12 +2403,12 @@ function renderDashboard() {
     <div class="kpi-card">
       <div class="kpi-label">ഉംറ ഫണ്ട് (Active Balance)</div>
       <div class="kpi-val">${money(activeFundTotal)}</div>
-      <div class="kpi-sub">${activeFunds.length} Active / ${state.fundMembers.length} Total</div>
+      <div class="kpi-sub">${activeFunds.length} Active • ${closedFunds.length} Closed • ${transFunds.length} Pkg</div>
     </div>
     <div class="kpi-card blue">
-      <div class="kpi-label">ഫണ്ട് Cash / Bank</div>
-      <div class="kpi-val" style="font-size:15.5px;">C: ${money(allFundCash)}<br/>B: ${money(allFundBank)}</div>
-      <div class="kpi-sub">Grand: ${money(allFundCash + allFundBank)}</div>
+      <div class="kpi-label">ഫണ്ട് Cash / Bank (Active)</div>
+      <div class="kpi-val" style="font-size:15.5px;">C: ${money(activeCash)}<br/>B: ${money(activeBank)}</div>
+      <div class="kpi-sub">${deductedTotal > 0 ? `കുറച്ചത് (Closed/Pkg): ${money(deductedTotal)}` : `Active ആകെ: ${money(activeFundTotal)}`}</div>
     </div>
     <div class="kpi-card gold">
       <div class="kpi-label">പാക്കേജ് കളക്ഷൻ</div>
@@ -2469,13 +2476,15 @@ function renderFundSection() {
   const actCash = active.reduce((s, m) => s + (Number(m.cashTotal) || 0), 0);
   const actBank = active.reduce((s, m) => s + (Number(m.bankTotal) || 0), 0);
   const actTotal = actCash + actBank;
+  const closedTotal = closed.reduce((s, m) => s + (Number(m.totalAmount) || 0), 0);
+  const transTotal = trans.reduce((s, m) => s + (Number(m.totalAmount) || 0), 0);
   const grandAll = all.reduce((s, m) => s + (Number(m.totalAmount) || 0), 0);
 
   document.getElementById('fundKpis').innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">Active ഫണ്ട് ആകെ തുക</div>
       <div class="kpi-val">${money(actTotal)}</div>
-      <div class="kpi-sub">ആകെ ചരിത്രം: ${money(grandAll)}</div>
+      <div class="kpi-sub">Closed: ${money(closedTotal)} • Pkg: ${money(transTotal)}</div>
     </div>
     <div class="kpi-card blue">
       <div class="kpi-label">Cash in Hand (Active)</div>
@@ -5104,6 +5113,7 @@ function exportUmrahFundListPDF(filterMode = 'ALL') {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const s = state.settings;
+  const mode = String(filterMode || 'ALL').toUpperCase();
 
   // Header Logo & Title
   try { doc.addImage(getLogoUrl(), 'PNG', 14, 10, 42, 20); } catch (e) {}
@@ -5121,28 +5131,60 @@ function exportUmrahFundListPDF(filterMode = 'ALL') {
 
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
-  doc.text(`UMRAH FUND MEMBERS LIST (${filterMode})`, 14, 40);
+  doc.text(`UMRAH FUND MEMBERS LIST (${mode})`, 14, 40);
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
   doc.text(`Generated: ${fmtDisplayDate(todayISO())}`, 196, 40, { align: 'right' });
 
   const list = state.fundMembers
-    .filter(m => filterMode === 'ALL' || String(m.status).toUpperCase() === filterMode)
+    .filter(m => mode === 'ALL' || String(m.status || 'ACTIVE').toUpperCase() === mode)
     .sort((a, b) => (parseInt(a.accountNo, 10) || 0) - (parseInt(b.accountNo, 10) || 0));
 
-  const totCash = list.reduce((sum, m) => sum + (Number(m.cashTotal) || 0), 0);
-  const totBank = list.reduce((sum, m) => sum + (Number(m.bankTotal) || 0), 0);
-  const totGrand = totCash + totBank;
+  const sumByStatus = (rows) => ({
+    cash: rows.reduce((acc, m) => acc + (Number(m.cashTotal) || 0), 0),
+    bank: rows.reduce((acc, m) => acc + (Number(m.bankTotal) || 0), 0),
+    total: rows.reduce((acc, m) => acc + ((Number(m.cashTotal) || 0) + (Number(m.bankTotal) || 0)), 0),
+    count: rows.length
+  });
 
-  // Summary strip
+  const activeRows = list.filter(m => String(m.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+  const closedRows = list.filter(m => String(m.status || '').toUpperCase() === 'CLOSED');
+  const transRows  = list.filter(m => String(m.status || '').toUpperCase() === 'TRANSFERRED');
+
+  const actSum = sumByStatus(activeRows);
+  const clsSum = sumByStatus(closedRows);
+  const trSum  = sumByStatus(transRows);
+  const allSum = sumByStatus(list);
+
+  // Top Summary strip (shows ONLY ACTIVE balance clearly when mode === 'ALL')
   doc.setFillColor(236, 253, 245);
-  doc.roundedRect(14, 44, 182, 13, 2, 2, 'F');
+  doc.roundedRect(14, 44, 182, mode === 'ALL' ? 18 : 13, 2, 2, 'F');
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.5);
-  doc.text(`Members: ${list.length}`, 18, 52);
-  doc.text(`Cash in Hand: Rs. ${totCash.toLocaleString('en-IN')}`, 56, 52);
-  doc.text(`Cash at Bank: Rs. ${totBank.toLocaleString('en-IN')}`, 110, 52);
-  doc.text(`Grand Total: Rs. ${totGrand.toLocaleString('en-IN')}`, 192, 52, { align: 'right' });
+  doc.setFontSize(9.2);
+
+  if (mode === 'ALL') {
+    doc.setTextColor(6, 78, 59);
+    doc.text(`Active Members: ${actSum.count}`, 18, 50.5);
+    doc.text(`Active Cash: Rs. ${actSum.cash.toLocaleString('en-IN')}`, 56, 50.5);
+    doc.text(`Active Bank: Rs. ${actSum.bank.toLocaleString('en-IN')}`, 104, 50.5);
+    doc.text(`Active Balance: Rs. ${actSum.total.toLocaleString('en-IN')}`, 192, 50.5, { align: 'right' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.8);
+    doc.setTextColor(71, 85, 105);
+    doc.text(
+      `Closed (Deducted): Rs. ${clsSum.total.toLocaleString('en-IN')} (${clsSum.count})  |  Transferred to Package (Deducted): Rs. ${trSum.total.toLocaleString('en-IN')} (${trSum.count})  |  Historical Total: Rs. ${allSum.total.toLocaleString('en-IN')} (${allSum.count})`,
+      18, 57.5
+    );
+    doc.setTextColor(0, 0, 0);
+  } else {
+    doc.setTextColor(6, 78, 59);
+    doc.text(`Members: ${allSum.count}`, 18, 52);
+    doc.text(`Cash: Rs. ${allSum.cash.toLocaleString('en-IN')}`, 56, 52);
+    doc.text(`Bank: Rs. ${allSum.bank.toLocaleString('en-IN')}`, 106, 52);
+    doc.text(`${mode} Total: Rs. ${allSum.total.toLocaleString('en-IN')}`, 192, 52, { align: 'right' });
+    doc.setTextColor(0, 0, 0);
+  }
 
   const body = list.map(m => [
     String(m.accountNo),
@@ -5155,16 +5197,58 @@ function exportUmrahFundListPDF(filterMode = 'ALL') {
     String(m.status || 'ACTIVE')
   ]);
 
-  body.push([
-    '', 'GRAND TOTAL', '', '',
-    totCash.toLocaleString('en-IN'),
-    totBank.toLocaleString('en-IN'),
-    totGrand.toLocaleString('en-IN'),
-    ''
-  ]);
+  const summaryStartIdx = body.length;
+  const rowStyles = {};
+
+  if (mode === 'ALL') {
+    body.push([
+      '', 'ACTIVE BALANCE TOTAL (Available)', '', `${actSum.count}`,
+      actSum.cash.toLocaleString('en-IN'),
+      actSum.bank.toLocaleString('en-IN'),
+      actSum.total.toLocaleString('en-IN'),
+      'ACTIVE'
+    ]);
+    rowStyles[summaryStartIdx] = [209, 250, 229]; // soft green
+
+    body.push([
+      '', 'CLOSED ACCOUNTS (Deducted)', '', `${clsSum.count}`,
+      clsSum.cash.toLocaleString('en-IN'),
+      clsSum.bank.toLocaleString('en-IN'),
+      clsSum.total.toLocaleString('en-IN'),
+      'CLOSED'
+    ]);
+    rowStyles[summaryStartIdx + 1] = [241, 245, 249]; // soft slate
+
+    body.push([
+      '', 'TRANSFERRED TO PACKAGE (Deducted)', '', `${trSum.count}`,
+      trSum.cash.toLocaleString('en-IN'),
+      trSum.bank.toLocaleString('en-IN'),
+      trSum.total.toLocaleString('en-IN'),
+      'PKG'
+    ]);
+    rowStyles[summaryStartIdx + 2] = [224, 242, 254]; // soft blue
+
+    body.push([
+      '', 'HISTORICAL ALL-TIME TOTAL', '', `${allSum.count}`,
+      allSum.cash.toLocaleString('en-IN'),
+      allSum.bank.toLocaleString('en-IN'),
+      allSum.total.toLocaleString('en-IN'),
+      'ALL'
+    ]);
+    rowStyles[summaryStartIdx + 3] = [226, 232, 240]; // slate gray
+  } else {
+    body.push([
+      '', `${mode} TOTAL`, '', `${allSum.count}`,
+      allSum.cash.toLocaleString('en-IN'),
+      allSum.bank.toLocaleString('en-IN'),
+      allSum.total.toLocaleString('en-IN'),
+      mode
+    ]);
+    rowStyles[summaryStartIdx] = [226, 232, 240];
+  }
 
   doc.autoTable({
-    startY: 61,
+    startY: mode === 'ALL' ? 66 : 61,
     head: [['A/C', 'Name', 'Place', 'Mobile', 'Cash', 'Bank', 'Total (Rs)', 'Status']],
     body,
     theme: 'grid',
@@ -5172,14 +5256,15 @@ function exportUmrahFundListPDF(filterMode = 'ALL') {
     styles: { fontSize: 8, cellPadding: 2.5 },
     columnStyles: { 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right', fontStyle: 'bold' } },
     didParseCell: function(data) {
-      if (data.row.index === body.length - 1) {
+      const fill = rowStyles[data.row.index];
+      if (data.section === 'body' && fill) {
         data.cell.styles.fontStyle = 'bold';
-        data.cell.styles.fillColor = [226, 232, 240];
+        data.cell.styles.fillColor = fill;
       }
     }
   });
 
-  doc.save(`Bakkah_Umrah_Fund_List_${filterMode}_${todayISO()}.pdf`);
+  doc.save(`Bakkah_Umrah_Fund_List_${mode}_${todayISO()}.pdf`);
   toast('📄 ഉംറ ഫണ്ട് ലിസ്റ്റ് PDF ഡൗൺലോഡ് ചെയ്തു');
 }
 
