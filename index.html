@@ -2069,19 +2069,26 @@
         <div class="grid-3">
           <div class="form-group">
             <label class="form-label">New Secret Key</label>
-            <input id="setNewSecret" class="form-control" placeholder="മാറ്റണമെങ്കിൽ മാത്രം നൽകുക" />
+            <input id="setNewSecret" type="text" autocomplete="off" class="form-control" placeholder="മാറ്റണമെങ്കിൽ മാത്രം നൽകുക" />
           </div>
           <div class="form-group">
-            <label class="form-label">New Admin PIN</label>
-            <input id="setNewAdminPin" type="password" inputmode="numeric" class="form-control" placeholder="ഉദാ: 1234" />
+            <label class="form-label">New Admin PIN (3-6 അക്കങ്ങൾ)</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input id="setNewAdminPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="form-control" placeholder="ഉദാ: 0786 / 1234" />
+              <button type="button" class="btn btn-outline btn-xs" style="height:38px;min-width:38px;" onclick="togglePinFieldVis('setNewAdminPin', this)" title="PIN കാണുക/മറയ്ക്കുക">👁️</button>
+            </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Master Ameer PIN (Fallback)</label>
-            <input id="setNewAmeerPin" type="password" inputmode="numeric" class="form-control" placeholder="ഉദാ: 2222" />
+            <label class="form-label">Master Ameer PIN (3-6 അക്കങ്ങൾ)</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input id="setNewAmeerPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="form-control" placeholder="ഉദാ: 2222" />
+              <button type="button" class="btn btn-outline btn-xs" style="height:38px;min-width:38px;" onclick="togglePinFieldVis('setNewAmeerPin', this)" title="PIN കാണുക/മറയ്ക്കുക">👁️</button>
+            </div>
           </div>
         </div>
+        <div id="secCredStatus" style="display:none;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px;"></div>
         <div class="action-row" style="margin-bottom:14px;">
-          <button class="btn btn-gold btn-sm" onclick="saveSecurityCreds()">🔑 PIN / Secret Key മാറ്റുക</button>
+          <button id="saveSecCredsBtn" class="btn btn-gold btn-sm" onclick="saveSecurityCreds()">🔑 PIN / Secret Key മാറ്റുക</button>
         </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
@@ -7776,28 +7783,108 @@ async function saveAgencySettings() {
   toast('✅ സെറ്റിംഗ്സ് സേവ് ചെയ്തു');
 }
 
-async function saveSecurityCreds() {
-  const newSecretKey = document.getElementById('setNewSecret').value.trim();
-  const newAdminPin = document.getElementById('setNewAdminPin').value.trim();
-  const newAmeerPin = document.getElementById('setNewAmeerPin').value.trim();
-  if (!newSecretKey && !newAdminPin && !newAmeerPin) { toast('മാറ്റേണ്ട വിവരം നൽകുക'); return; }
+function togglePinFieldVis(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const isPwd = inp.type === 'password';
+  inp.type = isPwd ? 'text' : 'password';
+  if (btn) btn.textContent = isPwd ? '🙈' : '👁️';
+}
 
-  const res = await apiCall('changeCredentials', { newSecretKey, newAdminPin, newAmeerPin }, true);
-  if (newSecretKey) { state.settings.secretKey = newSecretKey; cfg.secretKey = newSecretKey; }
+function showSecCredStatus(type, msg) {
+  const box = document.getElementById('secCredStatus');
+  if (!box) return;
+  if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
+  box.style.display = 'block';
+  if (type === 'ok') {
+    box.style.background = '#ecfdf5';
+    box.style.border = '1px solid #a7f3d0';
+    box.style.color = '#065f46';
+  } else {
+    box.style.background = '#fee2e2';
+    box.style.border = '1px solid #fca5a5';
+    box.style.color = '#991b1b';
+  }
+  box.textContent = msg;
+}
+
+async function saveSecurityCreds() {
+  showSecCredStatus('', '');
+  const newSecretKey = (document.getElementById('setNewSecret')?.value || '').trim();
+  const newAdminPin = (document.getElementById('setNewAdminPin')?.value || '').trim();
+  const newAmeerPin = (document.getElementById('setNewAmeerPin')?.value || '').trim();
+
+  if (!newSecretKey && !newAdminPin && !newAmeerPin) {
+    toast('മാറ്റേണ്ട PIN അല്ലെങ്കിൽ Secret Key നൽകുക');
+    return;
+  }
+  if (newSecretKey && newSecretKey.length < 4) {
+    const m = '⚠️ Secret Key കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ എങ്കിലും വേണം.';
+    showSecCredStatus('err', m); toast(m); return;
+  }
+  if (newAdminPin && !/^\d{3,6}$/.test(newAdminPin)) {
+    const m = '⚠️ Admin PIN 3 മുതൽ 6 അക്കങ്ങൾ വരെ (നമ്പറുകൾ മാത്രം) ആയിരിക്കണം.';
+    showSecCredStatus('err', m); toast(m); return;
+  }
+  if (newAmeerPin && !/^\d{3,6}$/.test(newAmeerPin)) {
+    const m = '⚠️ Master Ameer PIN 3 മുതൽ 6 അക്കങ്ങൾ വരെ (നമ്പറുകൾ മാത്രം) ആയിരിക്കണം.';
+    showSecCredStatus('err', m); toast(m); return;
+  }
+
+  if (cfg.scriptUrl && !navigator.onLine) {
+    const m = '⚠️ PIN / Secret Key മാറ്റാൻ ഇന്റർനെറ്റ് കണക്ഷൻ ആവശ്യമാണ്. ഓൺലൈൻ ആയ ശേഷം ശ്രമിക്കുക.';
+    showSecCredStatus('err', m); toast(m); return;
+  }
+
+  const btn = document.getElementById('saveSecCredsBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ മാറ്റുന്നു...'; }
+
+  // Pass isMutation=false so credential changes NEVER get stuck in offline queue with mismatched PINs
+  const res = await apiCall('changeCredentials', { newSecretKey, newAdminPin, newAmeerPin }, false);
+
+  if (btn) { btn.disabled = false; btn.textContent = '🔑 PIN / Secret Key മാറ്റുക'; }
+
+  if (!res || !res.ok) {
+    const errMsg = (res && res.error) ? res.error : 'സെർവറിൽ PIN അപ്‌ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ലോഗിൻ ചെയ്ത് ശ്രമിക്കുക.';
+    showSecCredStatus('err', '❌ ' + errMsg);
+    toast('❌ ' + errMsg, 4000);
+    return;
+  }
+
+  const confirmedSecret = (res.state && res.state.settings && res.state.settings.secretKey) ? String(res.state.settings.secretKey).trim() : newSecretKey;
+  const confirmedAdminPin = (res.state && res.state.settings && res.state.settings.adminPin) ? String(res.state.settings.adminPin).trim() : newAdminPin;
+  const confirmedAmeerPin = (res.state && res.state.settings && res.state.settings.ameerPin) ? String(res.state.settings.ameerPin).trim() : newAmeerPin;
+
+  if (newSecretKey) {
+    state.settings.secretKey = confirmedSecret || newSecretKey;
+    cfg.secretKey = state.settings.secretKey;
+  }
   if (newAdminPin) {
-    state.settings.adminPin = newAdminPin;
+    state.settings.adminPin = confirmedAdminPin || newAdminPin;
     if (currentRole === 'ADMIN') {
-      activeSessionPin = newAdminPin;
-      saveActiveSession({ role: 'ADMIN', pin: newAdminPin });
+      activeSessionPin = state.settings.adminPin;
+      saveActiveSession({ role: 'ADMIN', pin: activeSessionPin });
     }
   }
-  if (newAmeerPin) { state.settings.ameerPin = newAmeerPin; }
+  if (newAmeerPin) {
+    state.settings.ameerPin = confirmedAmeerPin || newAmeerPin;
+  }
+
+  clearLocalRateLimit('staff', 'login');
+  clearLocalRateLimit('ameer', 'login');
   saveLocalState();
   saveCfg();
+
   document.getElementById('setNewSecret').value = '';
   document.getElementById('setNewAdminPin').value = '';
   document.getElementById('setNewAmeerPin').value = '';
-  toast('🔑 സുരക്ഷാ വിവരങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്തു!');
+
+  const leadZeroWarn = (newAdminPin && newAdminPin.startsWith('0') && confirmedAdminPin && confirmedAdminPin !== newAdminPin)
+    ? ` (ശ്രദ്ധിക്കുക: Google Sheet-ൽ Code_v10.js അപ്‌ഡേറ്റ് ചെയ്യാത്തതിനാൽ "${confirmedAdminPin}" ആയാണ് സേവ് ആയത് — Code_v10.js അപ്‌ഡേറ്റ് ചെയ്യുക!)`
+    : '';
+  const okMsg = '✅ സുരക്ഷാ വിവരങ്ങൾ Google Sheet-ലും ആപ്പിലും വിജയകരമായി മാറ്റി!' + leadZeroWarn;
+  showSecCredStatus(leadZeroWarn ? 'err' : 'ok', okMsg);
+  toast(okMsg, leadZeroWarn ? 5500 : 3200);
 }
 
 
