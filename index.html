@@ -1337,6 +1337,60 @@
     }
 
 
+    /* ---- RE-OPEN FUND 3-OPTION CARDS ---- */
+    .reopen-opt-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .reopen-opt-card.selected {
+      border-color: var(--primary);
+      background: #ecfdf5;
+      box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
+    }
+    .reopen-opt-card.disabled {
+      opacity: 0.56;
+      background: #f8fafc;
+      cursor: not-allowed;
+    }
+    .reopen-opt-card input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .reopen-opt-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .reopen-opt-desc {
+      font-size: 11.8px;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .reopen-cash-tag {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.8px;
+      font-weight: 700;
+    }
+    .reopen-cash-tag.in { background: #dcfce7; color: #166534; }
+    .reopen-cash-tag.no { background: #e0f2fe; color: #075985; }
+    .reopen-cash-tag.warn { background: #fef3c7; color: #92400e; }
+
     /* ---- COMPACT UMRAH FUND TOOLBAR ---- */
     .fund-controls {
       display: flex;
@@ -3785,7 +3839,7 @@ function renderFundSection() {
           ${st === 'ACTIVE' ? `
             <button class="btn btn-outline" onclick="toggleCloseFund('${esc(m.accountNo)}', false)">🔒 ക്ലോസ്</button>
           ` : `
-            <button class="btn btn-outline" onclick="toggleCloseFund('${esc(m.accountNo)}', true)">🔓 Re-open</button>
+            <button class="btn btn-outline" onclick="openReopenFundModal('${esc(m.accountNo)}')">🔓 Re-open</button>
           `}
           <button class="btn btn-outline" onclick="openFundMemberModal('${esc(m.accountNo)}')">✏️ Edit</button>
           <button class="btn btn-danger-soft" onclick="deleteFundMember('${esc(m.accountNo)}')">🗑️ Delete</button>
@@ -4163,21 +4217,303 @@ function recalcLocalFundMember(accNo) {
 }
 
 async function toggleCloseFund(accNo, reopen) {
+  if (reopen) {
+    openReopenFundModal(accNo);
+    return;
+  }
   const m = state.fundMembers.find(x => String(x.accountNo) === String(accNo));
   if (!m) return;
-  let reason = '';
-  if (!reopen) {
-    reason = prompt('ഫണ്ട് ക്ലോസ് ചെയ്യാനുള്ള കാരണം (ഉദാ: ഉംറക്ക് പോയി / പണം തിരികെ നൽകി):', 'ഉംറ പൂർത്തിയാക്കി ക്ലോസ് ചെയ്തു');
-    if (reason === null) return;
-  }
-  m.status = reopen ? 'ACTIVE' : 'CLOSED';
-  m.closedDate = reopen ? '' : todayISO();
-  m.closedReason = reopen ? '' : reason;
+  const reason = prompt('ഫണ്ട് ക്ലോസ് ചെയ്യാനുള്ള കാരണം (ഉദാ: ഉംറക്ക് പോയി / പണം തിരികെ നൽകി):', 'ഉംറ പൂർത്തിയാക്കി ക്ലോസ് ചെയ്തു');
+  if (reason === null) return;
+  m.status = 'CLOSED';
+  m.closedDate = todayISO();
+  m.closedReason = reason;
   saveLocalState();
   renderAll();
-  await apiCall('closeFundAccount', { accountNo: accNo, reopen, reason, date: todayISO() }, true);
+  await apiCall('closeFundAccount', { accountNo: accNo, reopen: false, reason, date: todayISO() }, true);
   renderAll();
-  toast(reopen ? 'അക്കൗണ്ട് വീണ്ടും Active ആക്കി' : 'ഫണ്ട് അക്കൗണ്ട് ക്ലോസ് ചെയ്തു');
+  toast('🔒 ഫണ്ട് അക്കൗണ്ട് ക്ലോസ് ചെയ്തു');
+}
+
+function openReopenFundModal(accNo) {
+  const m = state.fundMembers.find(x => String(x.accountNo) === String(accNo));
+  if (!m) return;
+
+  const st = String(m.status || 'CLOSED').toUpperCase();
+  const linkedPilgrims = (state.pilgrims || []).filter(p =>
+    (m.linkedPilgrimId && String(p.pilgrimId) === String(m.linkedPilgrimId)) ||
+    String(p.linkedFundAcc || '').trim() === String(accNo)
+  );
+  const canCancelTransfer = st === 'TRANSFERRED' || linkedPilgrims.length > 0;
+  const defaultMode = canCancelTransfer ? 'CANCEL_TRANSFER' : 'RESTORE_ACCOUNT';
+  const nextAccNo = getNextFundAccNo();
+  const linkedBatchNames = linkedPilgrims.map(p => p.batchTitle).filter(Boolean).join(', ');
+
+  document.getElementById('formModalTitle').textContent = `🔓 Re-open ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക — #${m.accountNo}`;
+  document.getElementById('formModalBody').innerHTML = `
+    <div class="helper-banner" style="margin-bottom:12px;">
+      <strong>#${esc(m.accountNo)} — ${esc(m.name)}</strong> (${esc(m.place || '-')})<br/>
+      നിലവിലെ സ്റ്റാറ്റസ്: <strong>${esc(st)}</strong> &nbsp;|&nbsp;
+      പഴയ തുക: <strong>${money(m.totalAmount)}</strong> (Cash: ${money(m.cashTotal)}, Bank: ${money(m.bankTotal)})
+      ${linkedBatchNames ? `<br/>✈️ ലിങ്ക് ചെയ്ത ബാച്ച്: <strong>${esc(linkedBatchNames)}</strong>` : ''}
+    </div>
+
+    <div style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:8px;">
+      ഏത് രീതിയിലാണ് അക്കൗണ്ട് Re-open ചെയ്യേണ്ടത്? തിരഞ്ഞെടുക്കുക:
+    </div>
+
+    <!-- OPTION 1: CANCEL TRANSFER -->
+    <label id="reoptCard_CANCEL_TRANSFER" class="reopen-opt-card ${defaultMode==='CANCEL_TRANSFER'?'selected':''} ${!canCancelTransfer?'disabled':''}" onclick="${canCancelTransfer ? "selectReopenMode('CANCEL_TRANSFER')" : ''}">
+      <input type="radio" name="reopenMode" value="CANCEL_TRANSFER" ${defaultMode==='CANCEL_TRANSFER'?'checked':''} ${!canCancelTransfer?'disabled':''} onchange="selectReopenMode('CANCEL_TRANSFER')" />
+      <div style="min-width:0;flex:1;">
+        <div class="reopen-opt-title">1. ട്രാൻസ്ഫർ റദ്ദാക്കുക (Cancel Transfer)</div>
+        <div class="reopen-opt-desc">
+          ${canCancelTransfer
+            ? `പാക്കേജിലേക്ക് മാറ്റിയ ${money(m.totalAmount)} റദ്ദാക്കി പഴയ അക്കൗണ്ട് (#${esc(m.accountNo)}) വീണ്ടും Active ആക്കും. ഡബിൾ കൗണ്ട് ഉണ്ടാകില്ല.`
+            : 'ഈ അക്കൗണ്ട് പാക്കേജിലേക്ക് ട്രാൻസ്ഫർ ചെയ്തതല്ല (Closed അക്കൗണ്ട് ആണ്).'}
+        </div>
+        <span class="reopen-cash-tag ${canCancelTransfer?'in':'warn'}">${canCancelTransfer ? '✅ Cash തിരികെ ഫണ്ടിലേക്ക് കയറും' : '🔒 ട്രാൻസ്ഫർ ചെയ്ത അക്കൗണ്ടുകൾക്ക് മാത്രം'}</span>
+      </div>
+    </label>
+
+    <!-- OPTION 2: NEW FUND ACCOUNT -->
+    <label id="reoptCard_NEW_ACCOUNT" class="reopen-opt-card ${defaultMode==='NEW_ACCOUNT'?'selected':''}" onclick="selectReopenMode('NEW_ACCOUNT')">
+      <input type="radio" name="reopenMode" value="NEW_ACCOUNT" ${defaultMode==='NEW_ACCOUNT'?'checked':''} onchange="selectReopenMode('NEW_ACCOUNT')" />
+      <div style="min-width:0;flex:1;">
+        <div class="reopen-opt-title">2. പുതിയ ഫണ്ട് അക്കൗണ്ട് തുടങ്ങുക (New Fund Account)</div>
+        <div class="reopen-opt-desc">
+          പഴയ അക്കൗണ്ട് (#${esc(m.accountNo)}) അതുപോലെ ${esc(st)} ആയി തന്നെ സൂക്ഷിച്ച്, <strong>₹0 മുതൽ</strong> പുതിയ അക്കൗണ്ട് നമ്പറിൽ (#${esc(nextAccNo)}) ഫണ്ട് തുടങ്ങും.
+        </div>
+        <span class="reopen-cash-tag no">🛡️ പഴയ Cash തിരികെ കയറില്ല (₹0 Fresh Start)</span>
+      </div>
+    </label>
+
+    <!-- OPTION 3: RESTORE ACCOUNT -->
+    <label id="reoptCard_RESTORE_ACCOUNT" class="reopen-opt-card ${defaultMode==='RESTORE_ACCOUNT'?'selected':''}" onclick="selectReopenMode('RESTORE_ACCOUNT')">
+      <input type="radio" name="reopenMode" value="RESTORE_ACCOUNT" ${defaultMode==='RESTORE_ACCOUNT'?'checked':''} onchange="selectReopenMode('RESTORE_ACCOUNT')" />
+      <div style="min-width:0;flex:1;">
+        <div class="reopen-opt-title">3. അക്കൗണ്ട് തിരികെ കൊണ്ടുവരിക (Restore Account)</div>
+        <div class="reopen-opt-desc">
+          അബദ്ധത്തിൽ ക്ലോസ് ചെയ്തതോ പഴയ ബാലൻസിൽ തുടരേണ്ടതോ ആയ ഈ അക്കൗണ്ട് (#${esc(m.accountNo)}) പഴയ ${money(m.totalAmount)} സഹിതം വീണ്ടും Active ആക്കും.
+          ${canCancelTransfer ? '<br/><strong style="color:#b45309;">⚠️ ശ്രദ്ധിക്കുക: ഇത് പാക്കേജ് ട്രാൻസ്ഫർ റദ്ദാക്കില്ല — ട്രാൻസ്ഫർ റദ്ദാക്കാൻ ഓപ്ഷൻ 1 തിരഞ്ഞെടുക്കുക.</strong>' : ''}
+        </div>
+        <span class="reopen-cash-tag in">✅ Cash തിരികെ ഫണ്ടിലേക്ക് കയറും</span>
+      </div>
+    </label>
+
+    <!-- SUB-OPTIONS FOR OPTION 1 -->
+    <div id="reopenOpt1Sub" style="display:${defaultMode==='CANCEL_TRANSFER'?'block':'none'};background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:8px 0 12px;">
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.2px;cursor:pointer;color:#1e293b;">
+        <input id="reoptRemovePilgrim" type="checkbox" checked style="margin-top:2px;" />
+        <span><strong>തീർത്ഥാടക രജിസ്‌ട്രേഷനും നീക്കം ചെയ്യുക:</strong> ബാച്ചിൽ മറ്റ് പണമടവുകളൊന്നും ഇല്ലെങ്കിൽ തീർത്ഥാടക ലിസ്റ്റിൽ നിന്നും ഒഴിവാക്കുക.</span>
+      </label>
+    </div>
+
+    <!-- SUB-OPTIONS FOR OPTION 2 -->
+    <div id="reopenOpt2Sub" style="display:${defaultMode==='NEW_ACCOUNT'?'block':'none'};background:#f0fdf4;border:1px solid #a7f3d0;border-radius:10px;padding:11px;margin:8px 0 12px;">
+      <div style="font-size:12.2px;font-weight:800;color:#065f46;margin-bottom:8px;">✨ പുതിയ ഉംറ ഫണ്ട് അക്കൗണ്ട് വിവരങ്ങൾ</div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label">പുതിയ Account No *</label>
+          <input id="reoptNewAccNo" class="form-control" value="${esc(nextAccNo)}" />
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label">ലക്ഷ്യ തുക (Target ₹)</label>
+          <input id="reoptNewTarget" type="number" class="form-control" value="${esc(m.targetAmount || 85000)}" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label">ആദ്യ തവണ തുക (ഓപ്ഷണൽ ₹)</label>
+          <input id="reoptInitAmt" type="number" class="form-control" placeholder="0 (പിന്നീട് അടയ്ക്കാം)" />
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label">Payment Mode</label>
+          <select id="reoptInitMode" class="form-control">
+            <option value="CASH">CASH</option>
+            <option value="BANK">BANK</option>
+            <option value="UPI">UPI</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label class="form-label">✍️ കൈപ്പറ്റിയ ആൾ (Received By — ഓപ്ഷണൽ)</label>
+        <input id="reoptReceivedBy" class="form-control" value="${esc(state.settings.defaultReceivedBy || '')}" placeholder="തുക കൈപ്പറ്റിയ ആളുടെ പേര്" />
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:6px;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('formModal')">❌ റദ്ദാക്കുക</button>
+      <button id="reopenSubmitBtn" type="button" class="btn btn-primary" onclick="submitReopenFundOption('${esc(m.accountNo)}')">✅ തുടരുക</button>
+    </div>
+  `;
+  openModal('formModal');
+  selectReopenMode(defaultMode);
+}
+
+function selectReopenMode(mode) {
+  ['CANCEL_TRANSFER', 'NEW_ACCOUNT', 'RESTORE_ACCOUNT'].forEach(k => {
+    const card = document.getElementById('reoptCard_' + k);
+    if (card) card.classList.toggle('selected', k === mode);
+    const radio = card ? card.querySelector('input[type="radio"]') : null;
+    if (radio && !radio.disabled) radio.checked = (k === mode);
+  });
+  const s1 = document.getElementById('reopenOpt1Sub');
+  const s2 = document.getElementById('reopenOpt2Sub');
+  if (s1) s1.style.display = mode === 'CANCEL_TRANSFER' ? 'block' : 'none';
+  if (s2) s2.style.display = mode === 'NEW_ACCOUNT' ? 'block' : 'none';
+
+  const btn = document.getElementById('reopenSubmitBtn');
+  if (btn) {
+    if (mode === 'CANCEL_TRANSFER') btn.textContent = '🔄 ട്രാൻസ്ഫർ റദ്ദാക്കി Active ആക്കുക';
+    else if (mode === 'NEW_ACCOUNT') btn.textContent = '✨ പുതിയ ഫണ്ട് അക്കൗണ്ട് തുടങ്ങുക';
+    else btn.textContent = '🔓 അക്കൗണ്ട് തിരികെ കൊണ്ടുവരിക';
+  }
+}
+
+async function submitReopenFundOption(accNo) {
+  const checked = document.querySelector('input[name="reopenMode"]:checked');
+  const mode = checked ? checked.value : 'RESTORE_ACCOUNT';
+  const m = state.fundMembers.find(x => String(x.accountNo) === String(accNo));
+  if (!m) return;
+
+  // OPTION 1: CANCEL_TRANSFER
+  if (mode === 'CANCEL_TRANSFER') {
+    const removeIfEmpty = Boolean(document.getElementById('reoptRemovePilgrim')?.checked);
+    const linkedPilgrims = (state.pilgrims || []).filter(p =>
+      (m.linkedPilgrimId && String(p.pilgrimId) === String(m.linkedPilgrimId)) ||
+      String(p.linkedFundAcc || '').trim() === String(accNo)
+    );
+
+    linkedPilgrims.forEach(pl => {
+      const pid = String(pl.pilgrimId);
+      let remainingOtherPays = 0;
+      state.packagePayments = (state.packagePayments || []).filter(pay => {
+        if (String(pay.pilgrimId) !== pid) return true;
+        const isFundTransfer =
+          String(pay.mode || '').toUpperCase().includes('FUND') ||
+          String(pay.towards || '').toUpperCase().includes('UMRAH FUND A/C ' + String(accNo).toUpperCase());
+        if (isFundTransfer) return false;
+        remainingOtherPays++;
+        return true;
+      });
+
+      if (removeIfEmpty && remainingOtherPays === 0) {
+        state.pilgrims = state.pilgrims.filter(x => String(x.pilgrimId) !== pid);
+      } else {
+        pl.linkedFundAcc = '';
+        const plPays = state.packagePayments.filter(pay => String(pay.pilgrimId) === pid);
+        const paid = plPays.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const fundTr = plPays.filter(x => String(x.mode || '').toUpperCase().includes('FUND')).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        pl.fundTransferred = fundTr;
+        pl.paidAmount = paid;
+        pl.balance = (Number(pl.packageFee) || 0) - paid;
+      }
+    });
+
+    m.status = 'ACTIVE';
+    m.closedDate = '';
+    m.closedReason = '';
+    m.linkedBatchId = '';
+    m.linkedPilgrimId = '';
+    recalcLocalFundMember(accNo);
+
+    saveLocalState();
+    closeModal('formModal');
+    renderAll();
+    toast(`✅ ട്രാൻസ്ഫർ റദ്ദാക്കി! #${accNo}-ന്റെ ${money(m.totalAmount)} ഉംറ ഫണ്ടിലേക്ക് തിരികെ കയറി.`);
+    const res = await apiCall('reopenFundAccount', { accountNo: accNo, mode: 'CANCEL_TRANSFER', removePilgrimIfNoOtherPays: removeIfEmpty }, true);
+    if (res && !res.ok && String(res.error || '').includes('Unknown action')) {
+      toast('⚠️ Apps Script-ൽ Code_v13.js അപ്‌ഡേറ്റ് ചെയ്യുക!', 4000);
+    } else {
+      renderAll();
+    }
+    return;
+  }
+
+  // OPTION 2: NEW_ACCOUNT (old cash stays closed/deducted, brand new ₹0 account created!)
+  if (mode === 'NEW_ACCOUNT') {
+    const newAccNo = (document.getElementById('reoptNewAccNo')?.value || '').trim();
+    if (!newAccNo) { toast('പുതിയ Account No നൽകുക'); return; }
+    if (state.fundMembers.some(x => String(x.accountNo) === newAccNo)) {
+      toast(`❌ Account No #${newAccNo} നിലവിലുണ്ട് — വേറെ നമ്പർ നൽകുക`);
+      return;
+    }
+    const targetAmount = Number(document.getElementById('reoptNewTarget')?.value) || 0;
+    const initialAmount = Number(document.getElementById('reoptInitAmt')?.value) || 0;
+    const initialMode = document.getElementById('reoptInitMode')?.value || 'CASH';
+    const receivedBy = (document.getElementById('reoptReceivedBy')?.value || '').trim();
+    const oldStatus = String(m.status || 'CLOSED').toUpperCase();
+    const openDate = todayISO();
+
+    const newMember = {
+      accountNo: newAccNo,
+      name: m.name,
+      place: m.place || '',
+      mobile: m.mobile || '',
+      targetAmount,
+      cashTotal: 0,
+      bankTotal: 0,
+      totalAmount: 0,
+      status: 'ACTIVE',
+      openedDate: openDate,
+      closedDate: '',
+      closedReason: '',
+      linkedBatchId: '',
+      linkedPilgrimId: '',
+      portalPin: m.portalPin || genRandomPin(),
+      notes: `Previous A/C #${accNo} (${oldStatus})`
+    };
+    state.fundMembers.push(newMember);
+
+    let localReceipt = null;
+    if (initialAmount > 0) {
+      localReceipt = addFundTxLocally(newMember, openDate, initialAmount, initialMode, 'Opening Installment (New A/C)', receivedBy);
+    }
+    saveLocalState();
+    closeModal('formModal', Boolean(localReceipt));
+    renderAll();
+
+    const payload = {
+      accountNo: accNo,
+      mode: 'NEW_ACCOUNT',
+      newAccountNo: newAccNo,
+      targetAmount,
+      date: openDate,
+      initialAmount,
+      initialMode,
+      receivedBy,
+      receiptNo: localReceipt ? localReceipt.receiptNo : ''
+    };
+    toast(`✨ പഴയ തുക മാറ്റാതെ പുതിയ അക്കൗണ്ട് #${newAccNo} തുടങ്ങി!`);
+    if (localReceipt) {
+      openReceiptInstantlyAndSync(localReceipt, 'reopenFundAccount', payload, 'UMRAH_FUND');
+    } else {
+      const res = await apiCall('reopenFundAccount', payload, true);
+      if (res && !res.ok && String(res.error || '').includes('Unknown action')) {
+        toast('⚠️ Apps Script-ൽ Code_v13.js അപ്‌ഡേറ്റ് ചെയ്യുക!', 4000);
+      } else {
+        renderAll();
+      }
+    }
+    return;
+  }
+
+  // OPTION 3: RESTORE_ACCOUNT (old balance returns to Active Fund)
+  m.status = 'ACTIVE';
+  m.closedDate = '';
+  m.closedReason = '';
+  recalcLocalFundMember(accNo);
+  saveLocalState();
+  closeModal('formModal');
+  renderAll();
+  toast(`🔓 #${accNo} തിരികെ കൊണ്ടുവന്നു (${money(m.totalAmount)} Active ഫണ്ടിൽ ചേർന്നു)`);
+  const res = await apiCall('reopenFundAccount', { accountNo: accNo, mode: 'RESTORE_ACCOUNT' }, true);
+  if (res && !res.ok && String(res.error || '').includes('Unknown action')) {
+    toast('⚠️ Apps Script-ൽ Code_v13.js അപ്‌ഡേറ്റ് ചെയ്യുക!', 4000);
+  } else {
+    renderAll();
+  }
 }
 
 async function deleteFundMember(accNo) {
